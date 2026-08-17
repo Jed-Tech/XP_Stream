@@ -58,7 +58,7 @@ For `xp_stream`:
 Current CurseForge strategy for `xp_stream`:
 
 - NeoForge uses the plugin's ModDevGradle integration.
-- Fabric uses a manual CurseForge publication that derives the Minecraft game-version metadata from `minecraft_version`.
+- Fabric uses a manual CurseForge publication that derives the Minecraft game-version metadata from `fabric_minecraft_version`.
 
 This split exists because the current Fabric Loom integration in `curseforge-publish` expects a `remapJar` task, while this repo's unobfuscated Fabric setup does not use `remapJar`.
 

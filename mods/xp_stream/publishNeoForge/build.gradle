@@ -4,7 +4,7 @@
 // Tokens: MODRINTH_TOKEN (env/CI only).
 
 plugins {
-    id "com.modrinth.minotaur" version "2.+"
+    id "com.modrinth.minotaur" version "2.9.0"
 }
 
 def modId = "xp_stream"
@@ -13,7 +13,7 @@ file("${project.projectDir}/../gradle.properties").withInputStream { parentProps
 def modVersion = parentProps.getProperty("mod_version", "0.0.0")
 def modName = parentProps.getProperty("mod_name", modId)
 def modrinthProjectId = parentProps.getProperty("modrinth_project_id", "").trim()
-def mcVersion = rootProject.findProperty("minecraft_version") ?: "26.1-snapshot-7"
+def mcVersion = rootProject.findProperty("neoforge_minecraft_version") ?: "26.1-snapshot-7"
 
 def getChangelogSection = {
     def changelogFile = rootProject.file("mods/xp_stream/CHANGELOG.md")
@@ -42,6 +42,7 @@ if (modrinthProjectId) {
         projectId = modrinthProjectId
         versionNumber = modVersion
         versionName = "${modName} ${modVersion} (NeoForge) for ${mcVersion}"
+        versionType = "release"
         changelog = getChangelogSection()
         uploadFile = project(":mods:${modId}:neoforge").tasks.jar
         gameVersions = [mcVersion]

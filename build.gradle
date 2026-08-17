@@ -25,8 +25,8 @@ allprojects {
                 project.version = project.findProperty("mod_version") ?: "0.0.0"
             }
         }
-        // Branch-scoped versions (loader build scripts read project.minecraft_version etc.)
-        ["minecraft_version", "fabric_loader_version", "fabric_api_version", "neoforge_version", "neoforge_dependency_minimum", "moddevgradle_version"].each { key ->
+        // Branch-scoped versions (loader build scripts read their loader-specific properties).
+        ["fabric_minecraft_version", "fabric_loader_version", "fabric_api_version", "neoforge_minecraft_version", "neoforge_version", "neoforge_dependency_minimum", "moddevgradle_version"].each { key ->
             def v = rootProject.findProperty(key)
             if (v != null) project.ext.set(key, v)
         }

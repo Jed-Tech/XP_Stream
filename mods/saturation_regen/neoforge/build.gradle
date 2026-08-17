@@ -4,7 +4,7 @@ plugins {
 }
 
 base {
-    archivesName = project.archives_base_name + "-neoforge-${project.minecraft_version}"
+    archivesName = project.archives_base_name + "-neoforge-${project.neoforge_minecraft_version}"
 }
 
 neoForge {
@@ -37,14 +37,14 @@ processResources {
     inputs.property "version", project.version
     inputs.property "neoforge_version", project.neoforge_version
     inputs.property "neoforge_dependency_minimum", project.neoforge_dependency_minimum
-    inputs.property "minecraft_version", project.minecraft_version
+    inputs.property "minecraft_version", project.neoforge_minecraft_version
     filesMatching("META-INF/neoforge.mods.toml") {
         expand "version": project.version,
                "mod_id": project.mod_id,
                "mod_name": project.mod_name,
                "neoforge_version": project.neoforge_version,
                "neoforge_dependency_minimum": project.neoforge_dependency_minimum,
-               "minecraft_version": project.minecraft_version
+               "minecraft_version": project.neoforge_minecraft_version
     }
 }
 

@@ -61,7 +61,7 @@ For **each** mod under `mods/<mod_id>/`:
 
 ## Development pins vs player-facing ranges
 
-- **`gradle.properties`** (`minecraft_version`, `neoforge_version`, Fabric Loom, loader, etc.): pin to the **newest resolvable** game + loader pair you need for **compile and CI** (often a specific pre, RC, or GA id). This is **not** the same as the broad `[MC_FAMILY]-` range in `mods.toml`.
+- **`gradle.properties`** (`fabric_minecraft_version`, `neoforge_minecraft_version`, `neoforge_version`, Fabric Loader/API, etc.): pin each loader to the **newest resolvable** game + loader pair you need for **compile and CI** (often a specific pre, RC, or GA id). This is **not** the same as the broad `[MC_FAMILY]-` range in `mods.toml`.
 - **Loader metadata** (above): stays **broad** so players on nearby builds of the same family are not rejected unnecessarily.
 
 When the game GA’s, update pins toward GA and re-smoke-test; **do not** narrow `minecraft` in `neoforge.mods.toml` unless you have a concrete incompatibility.

@@ -51,7 +51,8 @@ This document is the single plan we follow to migrate XP_Stream into a multi-mod
 
 ### Per-branch (root) — `gradle.properties` at repo root
 
-- `minecraft_version`
+- `fabric_minecraft_version`
+- `neoforge_minecraft_version`
 - `fabric_loader_version`, `fabric_loom_version`, `fabric_api_version`
 - `neoforge_version`, `moddevgradle_version`
 - Java toolchain (e.g. `org.gradle.java.home` or toolchain version)
