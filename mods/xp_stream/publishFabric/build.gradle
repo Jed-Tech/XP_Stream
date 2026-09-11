@@ -1,5 +1,4 @@
 import io.github.themrmilchmann.gradle.publish.curseforge.ChangelogFormat
-import io.github.themrmilchmann.gradle.publish.curseforge.GameVersion
 import io.github.themrmilchmann.gradle.publish.curseforge.ReleaseType
 
 // Publishes one Modrinth version (Fabric) + one CurseForge file per mod release. One file per version.
@@ -18,21 +17,8 @@ def modName = parentProps.getProperty("mod_name", modId)
 def modrinthProjectId = parentProps.getProperty("modrinth_project_id", "").trim()
 def curseforgeProjectId = parentProps.getProperty("curseforge_project_id", "").trim()
 def mcVersion = rootProject.findProperty("fabric_minecraft_version") ?: "26.1-snapshot-7"
-
-def deriveCurseForgeMinecraftVersion = { String version ->
-    // CurseForge game versions are family-level labels, so snapshot/pre/rc suffixes map
-    // to the matching base Minecraft version rather than being rejected during config.
-    def matcher = (version =~ /^(\d+)\.(\d+)(?:\.(\d+))?(?:[-.].+)?$/)
-    if (!matcher.matches()) {
-        throw new GradleException("Unsupported CurseForge Minecraft version format: ${version}")
-    }
-
-    def one = matcher.group(1)
-    def major = matcher.group(2)
-    def patch = matcher.group(3)
-    def slug = patch ? "${one}-${major}-${patch}" : "${one}-${major}"
-    new GameVersion("minecraft-${one}-${major}", slug)
-}
+def curseforgeFabricGameVersionType = rootProject.findProperty("curseforge_fabric_game_version_type")?.trim()
+def curseforgeFabricGameVersionSlug = rootProject.findProperty("curseforge_fabric_game_version_slug")?.trim()
 
 def getChangelogSection = {
     def changelogFile = rootProject.file("mods/xp_stream/CHANGELOG.md")
@@ -71,13 +57,19 @@ if (modrinthProjectId) {
 
 // CurseForge: one file (Fabric)
 if (curseforgeProjectId) {
+    if (!curseforgeFabricGameVersionType || !curseforgeFabricGameVersionSlug) {
+        throw new GradleException("Set curseforge_fabric_game_version_type and curseforge_fabric_game_version_slug before publishing to CurseForge")
+    }
+
     curseforge {
         apiToken = System.getenv("CURSEFORGE_TOKEN")
         publications {
             register("fabric") {
                 projectId = curseforgeProjectId
                 gameVersion("modloader", "fabric")
-                gameVersions.add(deriveCurseForgeMinecraftVersion(mcVersion))
+                gameVersion(curseforgeFabricGameVersionType, curseforgeFabricGameVersionSlug)
+                gameVersion("environment", "client")
+                gameVersion("environment", "server")
                 artifacts.register("main") {
                     from(project(":mods:${modId}:fabric").tasks.named("jar"))
                     displayName = "${modName} ${modVersion} (Fabric) for ${mcVersion}"
