@@ -17,10 +17,10 @@ When the user asks to upgrade Minecraft using this playbook, the AI agent must w
 
 4. State the proposed `0.0.1` version bump for every affected mod. If functionality must change, explain why and obtain user approval before proposing a minor-version bump.
 5. Ask only the questions needed to settle pins, compatibility floors, loader scope, mod versions, or functionality changes. Do not edit version configuration, code, metadata, or changelogs until the user approves the proposal.
-6. Implement the approved update. If one loader has no usable runtime, upgrade only the available loader and preserve the unavailable loader's pin and metadata.
+6. Implement the approved update. Whenever a mod version is bumped, add its provisional changelog entry in the same change and clearly mark build and client validation as pending. If one loader has no usable runtime, upgrade only the available loader and preserve the unavailable loader's pin and metadata.
 7. Give the user the exact build commands from this document and wait for their terminal results. Resolve reported failures before moving on.
 8. Give the user the exact client smoke-test commands from this document and wait for their result. Do not claim validation passed without confirmation.
-9. After successful tests, update the affected changelogs, then summarize publish readiness and ask the user what to do next. Never publish without an explicit decision from the user.
+9. After successful tests, finalize the affected changelog entries by replacing provisional language with the confirmed test results. Then summarize publish readiness and ask the user what to do next. Never publish without an explicit decision from the user.
 
 The agent must keep compile pins, player-facing compatibility ranges, and publishing metadata distinct. It must not assume that Fabric and NeoForge release compatible builds at the same time.
 
@@ -30,6 +30,7 @@ The agent must keep compile pins, player-facing compatibility ranges, and publis
 - Keep compile pins, player-facing compatibility ranges, and publishing metadata as separate decisions.
 - Do not claim broad compatibility without testing representative builds in the target family.
 - Ask the user to run builds and client smoke tests in their terminal. Provide the exact commands.
+- Treat each mod version bump and its provisional changelog entry as one operation. A provisional entry must state that validation is pending and must not claim compatibility has been confirmed.
 - After the change is validated, review publishing readiness with the user; do not publish unless they explicitly decide to do so.
 
 ## 1. Investigate the target line
@@ -72,6 +73,8 @@ For a Minecraft compatibility/version-only bump, increment every affected mod ve
 
 This applies even when only one loader is currently upgraded. The mod version is shared by its Fabric and NeoForge artifacts, so a later rebuild of the other loader uses the same bumped version.
 
+Create a provisional entry in that mod's `CHANGELOG.md` at the same time as the version bump. Describe the intended target and explicitly label build and client validation as pending. Do not use wording such as “works with,” “tested against,” or “supported” until validation is complete.
+
 If the upgrade also changes mod functionality, configuration, or user-visible behavior, stop and obtain user approval before raising the minor (`1.x`) version level.
 
 ## 4. Update version configuration and metadata
@@ -80,7 +83,7 @@ Apply the selected per-loader development pins, compatibility ranges, and loader
 
 Use `fabric_minecraft_version` and `neoforge_minecraft_version` for loader-specific Minecraft pins. Propagate both from root `build.gradle`; every build, artifact-name, and publishing script must read the property for its own loader.
 
-Update all affected mod versions in `mods/<mod_id>/gradle.properties`.
+Update all affected mod versions in `mods/<mod_id>/gradle.properties` and add the matching provisional entries to `mods/<mod_id>/CHANGELOG.md` in the same change. Publication configuration requires an entry matching the current mod version, and keeping these changes together prevents ordinary builds from failing during project configuration.
 
 Review these files for each affected loader:
 
@@ -127,9 +130,24 @@ Ask the user to confirm the mod loads and its core behavior works:
 
 Repeat targeted tests for any behavior risks identified during investigation.
 
-## 7. Update per-mod changelogs
+## 7. Finalize per-mod changelogs
 
-After builds and smoke tests pass, add a new entry at the top of each affected mod's `CHANGELOG.md`. Keep it simple and user-facing.
+The provisional entry was created with the version bump. Before validation, keep it simple, factual, and explicit about its status:
+
+```markdown
+## [<new-mod-version>] - <YYYY-MM-DD>
+
+### Changed
+- Prepared <mod name> to build against Minecraft `<target line>`.
+
+### Compatibility (validation pending)
+- **Fabric:** target Minecraft `<target>`; build and client validation pending
+- **NeoForge:** target Minecraft `<target>`, NeoForge `<target>`; build and client validation pending
+```
+
+Include only loaders being updated. A provisional changelog entry is not publish-ready and must not be treated as compatibility evidence.
+
+After builds and smoke tests pass, replace the provisional language with confirmed, user-facing notes:
 
 ```markdown
 ## [<new-mod-version>] - <YYYY-MM-DD>

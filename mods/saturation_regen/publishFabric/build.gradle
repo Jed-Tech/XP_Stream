@@ -5,8 +5,8 @@ import io.github.themrmilchmann.gradle.publish.curseforge.ReleaseType
 // Tokens: MODRINTH_TOKEN, CURSEFORGE_TOKEN (env/CI only).
 
 plugins {
-    id "com.modrinth.minotaur" version "2.9.0"
-    id "io.github.themrmilchmann.curseforge-publish" version "0.9.0"
+    id "com.modrinth.minotaur"
+    id "io.github.themrmilchmann.curseforge-publish"
 }
 
 def modId = "saturation_regen"
@@ -48,6 +48,7 @@ if (modrinthProjectId) {
         versionNumber = modVersion
         versionName = "${modName} ${modVersion} (Fabric) for ${mcVersion}"
         versionType = "release"
+        environment = "server_only"
         changelog = getChangelogSection()
         uploadFile = project(":mods:${modId}:fabric").tasks.jar
         gameVersions = [mcVersion]
@@ -68,8 +69,6 @@ if (curseforgeProjectId) {
                 projectId = curseforgeProjectId
                 gameVersion("modloader", "fabric")
                 gameVersion(curseforgeFabricGameVersionType, curseforgeFabricGameVersionSlug)
-                gameVersion("environment", "client")
-                gameVersion("environment", "server")
                 artifacts.register("main") {
                     from(project(":mods:${modId}:fabric").tasks.named("jar"))
                     displayName = "${modName} ${modVersion} (Fabric) for ${mcVersion}"

@@ -12,16 +12,25 @@ Common commands:
 - Publish `xp_stream`: `just xp-stream-publish`
 - Publish `saturation_regen`: `just saturation-regen-publish`
 - Check publish readiness with the parameterized recipe: `just publish-check xp_stream`
+- Check one exact loader/platform path: `just publish-check xp_stream fabric modrinth`
 - Publish one mod with **both** loaders (default): `just publish xp_stream` (same as `just publish xp_stream all`)
 - Publish **one** loader only: `just publish xp_stream fabric` or `just publish xp_stream neoforge`
 - Publish **one** platform only for a loader: `just publish xp_stream fabric curseforge` or `just publish saturation_regen neoforge modrinth`
 
 Recommended live-release flow:
 
-1. Run preflight for the exact mod and loader you intend to publish.
-2. Publish one loader at a time rather than both loaders in one command.
-3. If a run partially succeeds, retry only the missing platform task.
-4. Verify the released file on Modrinth and CurseForge after Gradle succeeds.
+1. Run preflight for the exact mod, loader, and platform you intend to publish.
+2. Publish one mod, one loader, and one platform at a time.
+3. Verify the released file immediately after each Gradle task succeeds.
+4. If a run fails, fix or retry only that exact platform task; do not rerun an upload that already succeeded.
+
+Example sequence for one mod:
+
+1. `just publish-check xp_stream fabric modrinth`
+2. `just publish xp_stream fabric modrinth`, then verify Modrinth
+3. `just publish-check xp_stream fabric curseforge`
+4. `just publish xp_stream fabric curseforge`, then verify CurseForge
+5. Repeat those steps for `neoforge`
 
 Lower-level Gradle tasks:
 
@@ -40,8 +49,10 @@ Modrinth and CurseForge take release notes from **`mods/<mod_id>/CHANGELOG.md`**
 
 These choices are intentional and are the current standard for this repo:
 
-- Modrinth plugin: `com.modrinth.minotaur`
-- CurseForge plugin: `io.github.themrmilchmann.curseforge-publish`
+- Modrinth plugin: `com.modrinth.minotaur` `2.10.0`
+- CurseForge plugin: `io.github.themrmilchmann.curseforge-publish` `0.11.0`
+
+The plugin versions are pinned once in root `settings.gradle`; publication projects apply them without repeating versions.
 
 Why these plugins:
 
@@ -49,6 +60,8 @@ Why these plugins:
 - They fit the per-mod and per-loader task model used by this repo.
 - They work with tokens supplied through environment variables or CI secrets.
 - CurseForge uses a mixed strategy for `xp_stream`: NeoForge uses the ModDevGradle integration, while Fabric keeps a manual publication that derives CurseForge game versions from `fabric_minecraft_version`.
+- Minotaur publishes both mods with the `server_only` environment, meaning server-side functionality that also works in singleplayer.
+- CurseForge Publish uses its native environment model. Its default client-and-server catalog entries cover dedicated servers and client-hosted singleplayer without the old raw game-version workaround.
 
 Not selected right now:
 
@@ -94,23 +107,27 @@ Before a real publish, run the preflight check:
 
 - `just xp-stream-publish-check`
 - `just publish-check xp_stream`
-- `just publish-check xp_stream fabric`
-- `just publish-check saturation_regen neoforge`
+- `just publish-check xp_stream fabric modrinth`
+- `just publish-check xp_stream fabric curseforge`
+- `just publish-check saturation_regen neoforge modrinth`
+- `just publish-check saturation_regen neoforge curseforge`
 
 The preflight check verifies:
 
 - the target mod exists
-- the loader argument is valid
+- the loader and platform arguments are valid
 - `mod_id`, `mod_name`, and `mod_version` are present
-- `modrinth_project_id` and `curseforge_project_id` are present
-- `MODRINTH_TOKEN` and `CURSEFORGE_TOKEN` are set
+- the matching changelog section exists
+- the selected platform's project ID and token are present
+- Modrinth accepts the token and lists the selected Minecraft version and loader
+- CurseForge accepts the token and lists the selected Minecraft catalog type/slug and required environments
+- the exact Gradle task or tasks that would run
 
 It does not upload anything.
 
-It also does **not** verify:
+It does **not** verify:
 
 - whether the version already exists on Modrinth or CurseForge
-- whether CurseForge currently accepts the target Minecraft version slug
 - whether the remote upload will avoid transient API or timeout failures
 
 ## Partial Failure Handling
@@ -144,7 +161,8 @@ NeoForge CurseForge task locations differ by mod:
 ## Notes
 
 - Publishing is currently a manual/local workflow in this repo. There is no repo-managed GitHub Actions publishing pipeline yet.
-- CurseForge uses family-level Minecraft version labels. Snapshot, pre-release, and release-candidate builds may need to map to the base Minecraft family slug that CurseForge currently exposes.
-- For the `26.2` family, CurseForge uses slug `26-2`. Builds like `26.2`, `26.2-pre-*`, and `26.2-rc-*` should map to that family label rather than inventing a `26-2-0` slug.
+- CurseForge uses family-level Minecraft version labels. Always use the live catalog type/slug verified by preflight rather than deriving a label from the display name alone.
+- For Minecraft `26.3` GA, the CurseForge pair is type `minecraft-26-3`, slug `26-3`.
+- Minotaur requires a Modrinth personal access token with version-creation permission; do not use a GitHub token.
 - Modrinth prints a clear success URL after upload. CurseForge may succeed more quietly, so if Gradle succeeds without a CurseForge error, verify on the project page when needed.
 - Use `Docs/release_checklist.md` as the step-by-step operator flow for version bump, publish, and GitHub release work.

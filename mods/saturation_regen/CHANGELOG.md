@@ -5,6 +5,16 @@ All notable changes to **Saturation Regen** are documented in this file. Entries
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.3] - 2026-09-25
+
+### Changed
+- Built and tested Saturation Regen against Minecraft `26.3` with Fabric Loader `0.19.5` and NeoForge `26.3.0.16-beta`.
+- Updated the NeoForge mod icon metadata for Minecraft `26.3`.
+
+### Compatibility
+- **Fabric:** Minecraft `26.3`, Fabric Loader `0.19.5`
+- **NeoForge:** Minecraft `26.3`, NeoForge `26.3.0.16-beta`
+
 ## [1.0.2] - 2026-09-11
 
 ### Changed

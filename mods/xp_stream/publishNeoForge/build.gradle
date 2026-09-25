@@ -4,7 +4,7 @@
 // Tokens: MODRINTH_TOKEN (env/CI only).
 
 plugins {
-    id "com.modrinth.minotaur" version "2.9.0"
+    id "com.modrinth.minotaur"
 }
 
 def modId = "xp_stream"
@@ -43,6 +43,7 @@ if (modrinthProjectId) {
         versionNumber = modVersion
         versionName = "${modName} ${modVersion} (NeoForge) for ${mcVersion}"
         versionType = "release"
+        environment = "server_only"
         changelog = getChangelogSection()
         uploadFile = project(":mods:${modId}:neoforge").tasks.jar
         gameVersions = [mcVersion]

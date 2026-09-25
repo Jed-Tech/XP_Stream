@@ -9,7 +9,7 @@ displayName = "${mod_name}"
 description = "Server-side XP pickup smoothing that keeps the vanilla orb feel."
 authors = ["Jed-Tech"]
 license = "CC-BY-NC-ND-4.0"
-logoFile = "xp_stream_logo.png"
+iconFile = "xp_stream_logo.png"
 
 [[dependencies.${mod_id}]]
 modId = "neoforge"
@@ -21,7 +21,7 @@ side = "BOTH"
 [[dependencies.${mod_id}]]
 modId = "minecraft"
 mandatory = true
-versionRange = "[26.2-,)"
+versionRange = "[26.3-,)"
 ordering = "NONE"
 side = "BOTH"
 

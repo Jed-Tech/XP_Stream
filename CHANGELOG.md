@@ -4,7 +4,23 @@ All notable changes to the **XP_Stream repository** (workspace, tooling, shared 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
-## [Unreleased]
+## [2026-09-25]
+
+### Changed
+- Upgraded the workspace to Minecraft `26.3` GA with Fabric Loader `0.19.5`, Fabric Loom `1.18.2`, Fabric API `0.161.0+26.3`, NeoForge `26.3.0.16-beta`, ModDevGradle `2.0.147`, and Gradle `9.7.1`.
+- Bumped XP Stream to `1.1.8` and Saturation Regen to `1.0.3`; both mods were built and client-tested on Fabric and NeoForge.
+- Updated NeoForge mod metadata to use `iconFile` and the Minecraft `26.3` compatibility family.
+- Upgraded Minotaur to `2.10.0` and CurseForge Publish to `0.11.0`, centralized their plugin pins, and aligned publication metadata with the current Modrinth and CurseForge APIs.
+- Added platform-aware live publication preflight checks and documented a one-mod, one-loader, one-platform release sequence.
+- Expanded the Minecraft version upgrade playbook so version bumps create provisional changelog entries that are finalized after validation.
+
+### Compatibility (tested)
+- **XP Stream / Fabric:** Minecraft `26.3`, Fabric Loader `0.19.5`
+- **XP Stream / NeoForge:** Minecraft `26.3`, NeoForge `26.3.0.16-beta`
+- **Saturation Regen / Fabric:** Minecraft `26.3`, Fabric Loader `0.19.5`
+- **Saturation Regen / NeoForge:** Minecraft `26.3`, NeoForge `26.3.0.16-beta`
+
+## [2026-06-16]
 
 ### Changed
 - Began monorepo Minecraft `26.2` release-readiness work for `xp_stream` and `saturation_regen`.

@@ -16,8 +16,8 @@ doctor:
   just --version
   ./gradlew.bat --version
 
-publish-check mod="xp_stream" loader="":
-  powershell -NoProfile -Command "if ('{{loader}}' -eq '') { powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\publish-preflight.ps1 -Mod {{mod}} } else { powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\publish-preflight.ps1 -Mod {{mod}} -Loader {{loader}} }"
+publish-check mod="xp_stream" loader="all" platform="all":
+  powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\publish-preflight.ps1 -Mod "{{mod}}" -Loader "{{loader}}" -Platform "{{platform}}"
 
 # Happy-path aliases for xp_stream
 xp-stream-fabric-client:

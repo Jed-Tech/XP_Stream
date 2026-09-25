@@ -5,7 +5,9 @@ pluginManagement {
     }
     // Loom version: keep pinned as literal per branch; do not move to version catalog yet.
     plugins {
-        id("net.fabricmc.fabric-loom") version "1.16.3"
+        id("net.fabricmc.fabric-loom") version "1.18.2"
+        id("com.modrinth.minotaur") version "2.10.0"
+        id("io.github.themrmilchmann.curseforge-publish") version "0.11.0"
     }
 }
 

@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
 
 /**
- * Minecraft 26.1.2 {@link FoodData#tick(ServerPlayer)}: exhaustion drain; then if {@code naturalRegen && saturation > 0
+ * Minecraft 26.3 {@link FoodData#tick(ServerPlayer)}: exhaustion drain; then if {@code naturalRegen && saturation > 0
  * && hurt && food >= 20}, fast sat-based heal every 10 ticks; else if {@code naturalRegen && food >= 18 && hurt}, slow
  * heal every 80 ticks (+6 exhaustion each); ...
  * <p>

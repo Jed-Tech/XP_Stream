@@ -5,6 +5,16 @@ All notable changes to **XP Stream** (the mod) are documented in this file. Entr
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.8] - 2026-09-25
+
+### Changed
+- Built and tested XP Stream against Minecraft `26.3` with Fabric Loader `0.19.5` and NeoForge `26.3.0.16-beta`.
+- Updated the NeoForge mod icon metadata for Minecraft `26.3`.
+
+### Compatibility
+- **Fabric:** Minecraft `26.3`, Fabric Loader `0.19.5`
+- **NeoForge:** Minecraft `26.3`, NeoForge `26.3.0.16-beta`
+
 ## [1.1.7] - 2026-09-11
 
 ### Changed

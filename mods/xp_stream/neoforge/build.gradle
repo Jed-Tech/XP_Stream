@@ -2,7 +2,7 @@ import io.github.themrmilchmann.gradle.publish.curseforge.GameVersion
 
 plugins {
     id 'net.neoforged.moddev' version "${moddevgradle_version}"
-    id "io.github.themrmilchmann.curseforge-publish" version "0.9.0"
+    id "io.github.themrmilchmann.curseforge-publish"
     id 'maven-publish'
 }
 
@@ -102,10 +102,10 @@ if (project.findProperty("curseforge_project_id")) {
         publications {
             named("neoForge") {
                 projectId = project.curseforge_project_id
-                gameVersions.set([
-                    new GameVersion("modloader", "neoforge"),
-                    deriveCurseForgeMinecraftVersion(project.neoforge_minecraft_version.toString())
-                ] as Set)
+                // Add to the plugin's native defaults so its required client and
+                // server environment entries remain on the upload.
+                gameVersion("modloader", "neoforge")
+                gameVersions.add(deriveCurseForgeMinecraftVersion(project.neoforge_minecraft_version.toString()))
                 artifacts.named("main") {
                     displayName = "${project.mod_name} ${project.version} (NeoForge) for ${project.neoforge_minecraft_version}"
                     releaseType = io.github.themrmilchmann.gradle.publish.curseforge.ReleaseType.RELEASE
