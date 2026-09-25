@@ -1,5 +1,5 @@
 <!-- spar-kit:start -->
-- Be aware of tools in `.spar-kit/.local/tools.yaml` and commands in `justfile`/repo scripts (read them if not already in context). Use repo-defined tools and commands as the default approach.
+- Be aware of tools in `.spar-kit/.local/tools.yaml` and commands in `justfile`/repo scripts. Use repo-defined tools and commands as the default approach.
 
 SPAR workflow:
 - This repo uses the SPAR workflow for non-trivial changes.
