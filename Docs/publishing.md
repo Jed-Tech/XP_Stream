@@ -24,13 +24,19 @@ Recommended live-release flow:
 3. Verify the released file immediately after each Gradle task succeeds.
 4. If a run fails, fix or retry only that exact platform task; do not rerun an upload that already succeeded.
 
-Example sequence for one mod:
+Recommended sequence for each mod:
 
-1. `just publish-check xp_stream fabric modrinth`
-2. `just publish xp_stream fabric modrinth`, then verify Modrinth
-3. `just publish-check xp_stream fabric curseforge`
-4. `just publish xp_stream fabric curseforge`, then verify CurseForge
-5. Repeat those steps for `neoforge`
+1. NeoForge to Modrinth
+2. Fabric to Modrinth
+3. NeoForge to CurseForge
+4. Fabric to CurseForge
+
+Run preflight immediately before each upload and verify the result immediately afterward. For `xp_stream`, the exact sequence is:
+
+1. `just publish-check xp_stream neoforge modrinth`, then `just publish xp_stream neoforge modrinth`
+2. `just publish-check xp_stream fabric modrinth`, then `just publish xp_stream fabric modrinth`
+3. `just publish-check xp_stream neoforge curseforge`, then `just publish xp_stream neoforge curseforge`
+4. `just publish-check xp_stream fabric curseforge`, then `just publish xp_stream fabric curseforge`
 
 Lower-level Gradle tasks:
 
