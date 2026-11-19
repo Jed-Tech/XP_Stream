@@ -36,14 +36,10 @@ Use this flow for one released mod.
 3. Update `mods/<mod_id>/CHANGELOG.md` so it includes a `## [<mod_version>]` section for that release.
 4. Build the mod with `just build <mod_id>`.
 5. Smoke-test the mod on the loaders you intend to publish.
-6. Run `just publish-check <mod_id> <loader> <platform>` for the first exact upload path.
+6. Run `just publish-check <mod_id> all modrinth` for the first publication group.
 7. Confirm `mods/<mod_id>/gradle.properties` contains the correct `modrinth_project_id` and `curseforge_project_id`.
-8. Publish one loader and one platform with `just publish <mod_id> <loader> <platform>`.
-9. Verify that upload, then repeat preflight and publication for each remaining loader/platform pair in this order:
-   1. NeoForge to Modrinth
-   2. Fabric to Modrinth
-   3. NeoForge to CurseForge
-   4. Fabric to CurseForge
+8. Publish both editions sequentially with `just publish <mod_id> all modrinth` (NeoForge, then Fabric).
+9. Verify both Modrinth files, then run `just publish-check <mod_id> all curseforge` and `just publish <mod_id> all curseforge`. Verify both CurseForge files after that group completes. If a loader is excluded from the release, substitute the approved loader for `all`.
 10. Confirm the completed release:
    - Fabric upload present
    - NeoForge upload present
@@ -64,8 +60,12 @@ Use this flow when releasing the full monorepo set or any intentional multi-mod 
 3. Update each released mod's `mods/<mod_id>/CHANGELOG.md` with the `## [<mod_version>]` sections needed for that release.
 4. Build and smoke-test each released mod.
 5. Confirm all required platform IDs and local tokens are configured by running platform-specific preflight checks.
-6. Publish each mod, loader, and platform separately with `just publish <mod_id> <loader> <platform>`, following the recommended per-mod order above.
-7. Verify each upload before starting the next one. Avoid aggregate publication commands for a live release train.
+6. Follow this order, running `just publish-check <mod_id> all <platform>` immediately before each `just publish <mod_id> all <platform>` group:
+   1. XP Stream NeoForge and Fabric to Modrinth
+   2. Saturation Regen NeoForge and Fabric to Modrinth
+   3. XP Stream NeoForge and Fabric to CurseForge
+   4. Saturation Regen NeoForge and Fabric to CurseForge
+7. Each group uploads NeoForge, then Fabric sequentially. Verify both files after each group before starting the next group. Omit mods or loaders outside the approved release scope.
 8. Create GitHub release metadata for any mod that uses it.
 
 ## Failure Handling
@@ -81,7 +81,8 @@ If a publish only partially succeeds:
   - NeoForge: `:mods:xp_stream:neoforge:publishNeoForgePublicationToCurseForge`
   - Fabric: `:mods:xp_stream:publishFabric:publishFabricPublicationToCurseForge`
 - If Modrinth succeeds and CurseForge fails because of game version validation, fix the CurseForge mapping issue before retrying CurseForge.
-- Use `just publish <mod> <loader>` if you only need to retry one loader path.
+- If an upload times out, check whether the file exists, including pending files in the author dashboard, before retrying.
+- Use `just publish <mod> <loader> <platform>` to retry only a confirmed-missing target.
 
 ## References
 

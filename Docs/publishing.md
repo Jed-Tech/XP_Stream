@@ -19,24 +19,26 @@ Common commands:
 
 Recommended live-release flow:
 
-1. Run preflight for the exact mod, loader, and platform you intend to publish.
-2. Publish one mod, one loader, and one platform at a time.
-3. Verify the released file immediately after each Gradle task succeeds.
-4. If a run fails, fix or retry only that exact platform task; do not rerun an upload that already succeeded.
+1. Run preflight for both loaders of one mod on the selected platform: `just publish-check <mod> all <platform>`.
+2. Publish both editions as one group: `just publish <mod> all <platform>`. The existing runner uploads NeoForge first, then Fabric sequentially.
+3. Verify both uploaded files after the group completes, before starting the next group.
+4. If a group fails, identify which uploads succeeded and retry only a confirmed-missing loader/platform target. Never rerun a successful upload.
 
-Recommended sequence for each mod:
+Recommended release sequence:
 
-1. NeoForge to Modrinth
-2. Fabric to Modrinth
-3. NeoForge to CurseForge
-4. Fabric to CurseForge
+1. XP Stream NeoForge and Fabric to Modrinth; verify both.
+2. Saturation Regen NeoForge and Fabric to Modrinth; verify both.
+3. XP Stream NeoForge and Fabric to CurseForge; verify both.
+4. Saturation Regen NeoForge and Fabric to CurseForge; verify both.
 
-Run preflight immediately before each upload and verify the result immediately afterward. For `xp_stream`, the exact sequence is:
+Run these command pairs in order, verifying both editions after each pair:
 
-1. `just publish-check xp_stream neoforge modrinth`, then `just publish xp_stream neoforge modrinth`
-2. `just publish-check xp_stream fabric modrinth`, then `just publish xp_stream fabric modrinth`
-3. `just publish-check xp_stream neoforge curseforge`, then `just publish xp_stream neoforge curseforge`
-4. `just publish-check xp_stream fabric curseforge`, then `just publish xp_stream fabric curseforge`
+1. `just publish-check xp_stream all modrinth`, then `just publish xp_stream all modrinth`
+2. `just publish-check saturation_regen all modrinth`, then `just publish saturation_regen all modrinth`
+3. `just publish-check xp_stream all curseforge`, then `just publish xp_stream all curseforge`
+4. `just publish-check saturation_regen all curseforge`, then `just publish saturation_regen all curseforge`
+
+If only one mod or loader is approved for release, omit the others and retain the platform order: Modrinth, then CurseForge.
 
 Lower-level Gradle tasks:
 
@@ -145,7 +147,7 @@ If a publish only partially succeeds:
 - retry only the missing platform or loader task when possible
 - verify whether the platform allows retrying the same version number cleanly
 - if CurseForge fails because of game version validation, fix that mapping issue before retrying CurseForge
-- if CurseForge fails with a timeout, retry only the CurseForge task before changing repo config
+- if an upload times out, verify whether the file exists (including pending files in the author dashboard) before retrying; retry only a confirmed-missing target
 
 Typical targeted retry commands:
 
