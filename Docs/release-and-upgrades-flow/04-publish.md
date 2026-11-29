@@ -18,7 +18,7 @@ Checklist: [checklists/04-publish.md](checklists/04-publish.md)
 ### Run preflight
 
 1. Run `just publish-check <mod> <loader> <platform>` for each planned target. Use `all` for the loader only when both editions of that mod are in scope on the selected platform. Preflight reads tokens and catalogs and prints the selected Gradle tasks.
-2. Compare the publication's Minecraft tag with the build target. Preflight checks that the CurseForge tag matches the Minecraft pin and exists in the catalog. Modrinth uses an exact version. CurseForge can use a family-level snapshot tag, such as `minecraft-26-snapshots` / `26-4-snapshot` for 26.4 Snapshot 10 and 26.4 pre-release 1. Preflight confirms that the tag exists in the catalog. It does not show which tag the new file received, so check the author dashboard after upload.
+2. Compare the publication's Minecraft tag with the build target. Preflight checks that the CurseForge tag matches the Minecraft pin and exists in the catalog. Modrinth uses an exact version. CurseForge can use a family-level snapshot tag, such as `minecraft-26-snapshots` / `26-4-snapshot` for 26.4 Snapshot 10.
 3. Verify the project ID, mod version, single loader JAR, release channel, environments, and matching `## [<mod_version>]` changelog entry for each upload. Preflight checks Modrinth for the same mod version and loader. Check CurseForge for existing files, including pending files if a previous attempt ran.
 
 ### Upload and verify
