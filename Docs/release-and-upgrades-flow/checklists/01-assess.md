@@ -2,7 +2,7 @@
 
 Full guide: [Assess a Minecraft upgrade](../01-assess-upgrade.md)
 
-Skip this phase for a hotfix. A hotfix only bumps `mod_version` and its `CHANGELOG.md` entry, and both Minecraft and loader pins are unchanged. Use `Path: hotfix` in the handoff.
+Skip this phase for a hotfix. A hotfix only bumps `mod_version` and its `CHANGELOG.md` entry, and both Minecraft and loader pins are unchanged.
 
 Gates:
 - [ ] Mojang notes reviewed from the current pin to the target
@@ -12,7 +12,7 @@ Gates:
 
 Commands: none required. Read-only research.
 
-Handoff fields (`reference/handoff-template.md`):
+Record in `plan.md`:
 - Versions and pins table, one row per loader
 - Declared range and validation target per loader
 - Per-mod proposed version and risks

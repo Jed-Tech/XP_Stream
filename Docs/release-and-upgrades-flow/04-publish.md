@@ -4,7 +4,7 @@ Checklist: [checklists/04-publish.md](checklists/04-publish.md)
 
 ## Inputs
 
-- The validation handoff with exact loader JARs and test results.
+- Exact loader JARs and test results from `plan.md`.
 - The intended mods, loaders, platforms, release channels, and Minecraft targets.
 - The corresponding per-mod changelog entries and configured platform project IDs.
 
@@ -23,11 +23,11 @@ Checklist: [checklists/04-publish.md](checklists/04-publish.md)
 
 ### Upload and verify
 
-Publishing requires explicit approval for the intended scope. Present the exact mod, version, loader, platform, game tag, and channel before publishing. Once Jeff approves, record one line in the publish handoff before any upload command runs:
+Publishing requires explicit approval for the intended scope. Present the exact mod, version, loader, platform, game tag, and channel before publishing. Once the user approves, record one line in `plan.md` before any upload command runs:
 
 `Approved by <name>: <mod> <version> <loader> <platform> <game tag> <channel>`
 
-For a deferred loader, publish only the loaders in scope. A deferred loader stays on the platforms at its previously published version, even though the shared `mod_version` changed. Leave its preflight out of the run, and state this in the approval line's scope.
+Run preflight for the planned loaders. Upload only the approved variants.
 
 For a hotfix, the release build must be validated and the usual preflight must pass before this approval is requested. Publishing still requires approval.
 
@@ -38,6 +38,6 @@ For a hotfix, the release build must be validated and the usual preflight must p
 
 Diagnose a failed check, make one safe correction within scope, and rerun the check once. After an upload failure or timeout, inspect the platform or author dashboard first. For a CurseForge upload that times out or returns an unclear result, check the author dashboard for the file, including pending files, before any retry. Retry the exact missing mod, loader, and platform once only when you have confirmed the upload is absent. If a second attempt fails or you cannot determine whether a file exists, report the completed uploads, the pending target, and the evidence before proceeding.
 
-## Handoff
+## Update the plan
 
-Record tool updates made, the preflight results, and the verified mod, version, loader, Minecraft tag, and channel for each platform. Include links or file IDs and distinguish successful uploads from confirmed public listings. Pass this to [GitHub release and closeout](05-github-release-and-closeout.md).
+In `plan.md`, record tool updates made, the preflight results, and the verified mod, version, loader, Minecraft tag, and channel for each platform. Include links or file IDs and distinguish successful uploads from confirmed public listings. Use these results in [GitHub release and closeout](05-github-release-and-closeout.md).

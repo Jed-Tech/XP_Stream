@@ -21,6 +21,6 @@ This guide is for Minecraft upgrades only. A hotfix skips it when only `mod_vers
 
 If a lookup fails or sources disagree, diagnose the issue, make one safe correction within scope, and repeat the check once. If the target is still unverified, report that loader as deferred. Continue assessing any unaffected loader.
 
-## Handoff
+## Update the plan
 
-Provide one row per loader with the current pin, available runtime, proposed Minecraft and loader pins, declared compatibility range, and validation target. Include each affected mod's proposed version, upstream sources, and any risks that need gameplay checks. Pass this to [Apply upgrade](02-apply-upgrade.md).
+In `plan.md`, record one row per loader with the current pin, available runtime, proposed Minecraft and loader pins, declared compatibility range, and validation target. Include each affected mod's proposed version, upstream sources, and any risks that need gameplay checks. Use these decisions in [Apply upgrade](02-apply-upgrade.md).

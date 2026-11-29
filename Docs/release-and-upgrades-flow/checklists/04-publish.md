@@ -3,9 +3,9 @@
 Full guide: [Publish to Modrinth and CurseForge](../04-publish.md)
 
 Gates:
-- [ ] Validation handoff complete, unverified variants flagged
+- [ ] Validation results recorded in `plan.md`, unverified variants flagged
 - [ ] Preflight passes per target (Modrinth duplicate and CurseForge stale-tag checks included)
-- [ ] Jeff's approval recorded as one line in the publish handoff, before any upload
+- [ ] The user's approval recorded as one line in `plan.md`, before any upload
 
 Commands:
 - `just publish-check <mod> <loader> <platform>`
@@ -21,4 +21,4 @@ CurseForge timeout or unclear result:
 
 Approval line: `Approved by <name>: <mod> <version> <loader> <platform> <game tag> <channel>`
 
-Handoff: preflight results, uploads with URLs or IDs, approval line. Next: [5. Closeout](05-closeout.md)
+Record preflight results and verified upload URLs or IDs in `plan.md`. Next: [5. Closeout](05-closeout.md)
