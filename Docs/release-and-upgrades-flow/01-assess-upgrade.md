@@ -1,5 +1,9 @@
 # Assess a Minecraft upgrade
 
+Checklist: [checklists/01-assess.md](checklists/01-assess.md)
+
+This guide is for Minecraft upgrades only. A hotfix skips it when only `mod_version` and its matching `CHANGELOG.md` entry change, and the Minecraft target and loader pins are unchanged. A release that bumps `mod_version` and also changes any pin is an upgrade, and starts here.
+
 ## Inputs
 
 - Requested Minecraft target and affected mods. The workspace contains `xp_stream` and `saturation_regen`.

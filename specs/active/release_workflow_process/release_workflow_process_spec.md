@@ -82,8 +82,9 @@ Settled by Jeff. Treat these as fixed:
 8. Tag format: `monorepo-<minecraft-target>-<YYYY-MM-DD>`.
 9. Phase handoffs live only in `specs/active/<release>/`. They move with the spec on retain.
 10. Hotfix: a release that only bumps `mod_version` and the matching `CHANGELOG.md` entry skips assessment when the Minecraft target and loader pins are unchanged. It still validates the release build and runs the usual publish preflight. Publishing still requires explicit approval.
+11. When the Fabric and NeoForge Minecraft pins differ, the `<minecraft-target>` in the tag uses both, joined, for example `monorepo-26.4-snapshot-10+26.3-<YYYY-MM-DD>`. When the pins match, use the single target.
+12. The `<YYYY-MM-DD>` in the tag is the publish date in America/Denver.
 
 ## Open Questions
 
-- Minecraft target in the tag when the pins differ. The current pins are Fabric `26.4-snapshot-10` and NeoForge `26.3`, so a commit that ships both loaders has two targets. Options: (a) Fabric pin only, (b) NeoForge pin only, (c) both, joined in the tag (for example `monorepo-26.4-snapshot-10+26.3-<date>`). Recommendation: (c), because a tag that names only one loader hides what shipped. This blocks the tag section of the closeout guide, so it is handled by plan Task 1.
-- Date in the tag. The plan assumes `<YYYY-MM-DD>` is the publish date in America/Denver, not the source commit date. Confirm, or name the other date. Handled by plan Task 1.
+None. Decisions 11 and 12 resolve the two questions from the planning round.
