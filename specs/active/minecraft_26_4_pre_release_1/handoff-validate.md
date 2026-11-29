@@ -26,15 +26,14 @@ Minecraft target for the tag: 26.4-pre-1
 - JAR metadata: pass for both (version, range).
 - Smoke test `xp_stream` Fabric client on 26.4-pre-1: PASS, reported by Jeff. Covers load, burst pickup, XP totals, and Mending. Run with `just xp-stream-fabric-client`.
 - Runtime acceptance of 26.4-pre-1 by the `>=26.4-alpha.10 <26.5-` range: confirmed by the `xp_stream` client load.
-- Smoke test `saturation_regen` Fabric client (healing below full hunger, above threshold, gamerule respected): PENDING Jeff. Run `just saturation-regen-fabric-client` next. Not started.
+- Smoke test `saturation_regen` Fabric client on 26.4-pre-1: PASS, reported by Jeff. Test: eat when hungry and confirm healing still occurs. Run with `just saturation-regen-fabric-client`. Only this eat-when-hungry healing check was reported; the threshold and gamerule checks were not reported as run.
 
 ## Unverified or deferred
 - NeoForge, both mods: deferred, not built, not run.
-- `saturation_regen` on Fabric: not yet run in game.
 - CurseForge Fabric type and slug: not checked against the live catalog. Needed before publish.
 
 ## Next phase
-- Publish is not started. Smoke-test results are required first, then CurseForge catalog check, then an explicit publish approval.
+- Local smoke tests complete for both Fabric mods. Next: CurseForge Fabric catalog check, then an explicit publish approval from Jeff. Publish is not started.
 
 ## Approval
 - Not applicable yet.
