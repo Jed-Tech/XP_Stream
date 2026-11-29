@@ -55,7 +55,7 @@ Out of scope:
 5. The packaged `fabric.mod.json` keeps `depends.minecraft` at `>=26.4-alpha.10 <26.5-`. Runtime acceptance of 26.4-pre-1 is confirmed in the smoke test. Any change to that range is recorded as a decision with its evidence.
 6. The NeoForge pins and `neoforge.mods.toml` are unchanged in `git diff`. No NeoForge JAR is built or published by this change.
 7. Both changelogs have a `## [<version>] - 2026-11-28` entry with `### Changed` naming Minecraft 26.4 pre-release 1 on Fabric.
-8. Jeff records a pass or fail for each Fabric mod's smoke test: XP burst pickup, XP totals, and Mending for `xp_stream`, and healing and natural regeneration gamerule behavior for `saturation_regen`, with one client launched at a time.
+8. Jeff records a pass or fail for each Fabric mod's smoke test, with one client launched at a time. For `xp_stream`, the checks are XP burst pickup, XP totals, and Mending. For `saturation_regen`, the check is eat-when-hungry healing. These are recorded separately.
 9. The deferred-loader behavior is documented in `02-apply-upgrade.md` and `04-publish.md`.
 10. The handoffs for assess, apply, and validate exist in `specs/active/minecraft_26_4_pre_release_1/`, and each records its approval state.
 

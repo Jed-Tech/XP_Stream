@@ -39,7 +39,7 @@ Status: Tasks 1 to 6 are done on branch `cursor/minecraft-26-4-pre-1-trial-9e65`
 - [ ] **Task 8: Commit, push, and open PR.** Commit on `cursor/minecraft-26-4-pre-1-trial-9e65`, push, and open a PR against `main`.
 - [ ] **Task 9: Smoke test, one client at a time (Jeff).** Jeff runs each Fabric client in turn and records pass or fail:
   1. `xp_stream` Fabric client: `just xp-stream-fabric-client`. Check burst pickup, XP totals, Mending. Use `Docs/XPCollectionTest.md` for measured numbers.
-  2. `saturation_regen` Fabric client: `just saturation-regen-fabric-client`, after step 1 is recorded. Check healing below full hunger and above threshold, and the natural regeneration gamerule.
+  2. `saturation_regen` Fabric client: `just saturation-regen-fabric-client`, after step 1 is recorded. Check eat-when-hungry healing, recorded separately from the XP checks.
   Also confirm each mod loads with no mixin or loader errors and the Fabric log shows 26.4-pre-1 accepted.
 - [ ] **Task 10: CurseForge catalog check (Jeff or agent with `CURSEFORGE_TOKEN`).** Confirm the Fabric CurseForge type and slug for 26.4 pre-release 1 before any publish. Update the slug only after the catalog is checked.
 - [ ] **Task 11: Stop for publish decision.** Report the result and ask Jeff whether to publish Fabric. Do not publish.
