@@ -2,9 +2,9 @@
 
 ## Summary
 
-Define the release process in `Docs/release-and-upgrades-flow` for Minecraft upgrades and hotfixes. Publishing runs locally and requires the user's explicit approval. Each phase starts from a short checklist and the release plan.
+Define the release process in `Docs/release-and-upgrades-flow` for Minecraft upgrades and hotfixes. Publishing runs locally and requires the user's explicit approval. For each assignment, the agent reads the relevant phase guide and release plan.
 
-The user can start a Minecraft upgrade or hotfix, hand each phase to an agent with a checklist and the current plan, and know exactly where their approval or smoke-test result is needed. Each published source commit ends with an annotated `monorepo-*` tag, and the publish record shows what shipped where.
+The user can assign each phase with one guide and the plan. The plan shows when a smoke-test result or publishing approval is needed and records what shipped and its annotated `monorepo-*` tag.
 
 ## Problem
 
@@ -16,7 +16,8 @@ In scope:
 
 - Update `Docs/release-and-upgrades-flow/` (README, phase guides 01 to 05, and the reference pages) to describe the process in this spec.
 - Document `main` as the default working and push branch. Use a different branch when the user specifies one.
-- Add short per-phase checklists under `Docs/release-and-upgrades-flow/`. Each covers gates, commands, and what to record in the plan, and links back to the full guide section.
+- Provide one guide per phase with a short checklist at the top and commands and details below it. The README directs agents to the guide for their assignment.
+- Use one rule for blocked work and provide commands scoped to the release's selected build and publish targets.
 - Keep release progress and results in `specs/active/<release>/plan.md`. Record shared details once and update the tasks or sections that change.
 - Define the hotfix path: skip assessment when the Minecraft target and loader pins are unchanged.
 - Document the existing preflight behavior the flow depends on: the Modrinth duplicate check by mod version and loader, and the CurseForge stale-tag check.
@@ -50,8 +51,8 @@ In scope:
 
 ## Success Criteria
 
-1. `Docs/release-and-upgrades-flow/README.md` links to one checklist per phase (1 to 5) and to the hotfix path.
-2. Each of the five phase guides links to its checklist, and each checklist lists its gates, commands, plan updates, and the approval line where publishing is involved.
+1. `Docs/release-and-upgrades-flow/README.md` indexes five guides and directs agents to read only the guide for their assigned phase.
+2. Each guide starts with a short checklist and includes the relevant commands and plan updates. The validation and publish commands select explicit targets.
 3. The hotfix path states the exact condition (only `mod_version` and the matching `CHANGELOG.md` entry change, and the Minecraft target and loader pins are unchanged) and says it still runs release-build validation and the usual publish preflight, and that publishing still needs explicit approval.
 4. The smoke-test instructions say one client is launched at a time, and the next launch waits for the user's recorded result. Routine XP checks name burst pickup, XP totals, and Mending, and point to `Docs/XPCollectionTest.md` for measured results.
 5. The publish guide states that a CurseForge upload that times out or returns an unclear result is checked on the author dashboard, including pending files, before any retry.
@@ -59,7 +60,7 @@ In scope:
 7. All phases use `specs/active/<release>/plan.md` for progress and results, including one explicit publish approval line.
 8. `git diff --name-only` for the implementation shows changes only under `Docs/release-and-upgrades-flow/` and `specs/active/release_workflow_process/`. `specs/completed/` and `scripts/` are unchanged.
 9. A relative-link check over `Docs/release-and-upgrades-flow/**/*.md` finds no broken links.
-10. The README defines the default branch and the apply checklist links to that rule.
+10. The README defines the default branch and the apply guide links to that rule.
 
 ## Decisions
 

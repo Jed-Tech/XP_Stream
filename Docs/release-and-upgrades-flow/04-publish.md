@@ -1,42 +1,34 @@
 # Publish to Modrinth and CurseForge
 
-Checklist: [checklists/04-publish.md](checklists/04-publish.md)
+## Checklist
 
-## Inputs
+- [ ] Review the publishing tools and use the validated JARs and targets from `plan.md`.
+- [ ] Run preflight for each planned upload and record explicit publishing approval.
+- [ ] Publish the approved variants, verify each result, and record links or IDs in `plan.md`.
 
-- Exact loader JARs and test results from `plan.md`.
-- The intended mods, loaders, platforms, release channels, and Minecraft targets.
-- The corresponding per-mod changelog entries and configured platform project IDs.
-
-## Actions
-
-### Review publishing tools
+## Review publishing tools
 
 1. Check the pins in root `settings.gradle` against current Minotaur and CurseForge Publish releases, and review changes to both platforms' author APIs. Use the official sources in the [publishing tools reference](reference/publishing-tools.md).
 2. Apply any needed or useful in-scope upgrade before preflight. Check that the updated Gradle tasks still select the expected JAR, project, changelog, Minecraft tag, loader, channel, and environments. Dry-run the affected Gradle upload tasks with `--dry-run` and inspect their effective publication settings. If an update changes an artifact, rebuild and return it to [Validate](03-validate.md).
 
-### Run preflight
+## Run preflight
 
 1. Run `just publish-check <mod> <loader> <platform>` for each planned target. Use `all` for the loader only when both editions of that mod are in scope on the selected platform. Preflight reads tokens and catalogs and prints the selected Gradle tasks.
 2. Compare the publication's Minecraft tag with the build target. Preflight checks that the CurseForge tag matches the Minecraft pin and exists in the catalog. Modrinth uses an exact version. CurseForge can use a family-level snapshot tag, such as `minecraft-26-snapshots` / `26-4-snapshot` for 26.4 Snapshot 10.
 3. Verify the project ID, mod version, single loader JAR, release channel, environments, and matching `## [<mod_version>]` changelog entry for each upload. Preflight checks Modrinth for the same mod version and loader. Check CurseForge for existing files, including pending files if a previous attempt ran.
 
-### Upload and verify
+## Upload and verify
 
 Publishing requires explicit approval for the intended scope. Present the exact mod, version, loader, platform, game tag, and channel before publishing. Once the user approves, record one line in `plan.md` before any upload command runs:
 
 `Approved by <name>: <mod> <version> <loader> <platform> <game tag> <channel>`
 
-Run preflight for the planned loaders. Upload only the approved variants.
-
-For a hotfix, the release build must be validated and the usual preflight must pass before this approval is requested. Publishing still requires approval.
-
-1. Use `just publish <mod> <loader> <platform>`. The runner checks the entire selected group before invoking any upload task. Publish the selected mods to **Modrinth first**, then to **CurseForge**. Within each platform, publish XP Stream before Saturation Regen when both are in scope. With `all`, the runner uploads NeoForge then Fabric for that mod.
+1. Use `just publish <mod> <loader> modrinth` for the approved Modrinth targets, then `just publish <mod> <loader> curseforge` for the approved CurseForge targets. Within each platform, publish XP Stream before Saturation Regen when both are in scope. Specify the exact loader for a single-loader release. The runner repeats preflight before upload.
 2. After each command or loader group, verify the files before starting the next. Check the filename, one JAR per mod and loader, version, platform game tag, loader, channel, environments, and changelog. Save the file or version URL or ID. If only the upload succeeded and public visibility cannot be checked, record that separately.
 
-## Stop conditions
+## Ambiguous upload
 
-Diagnose a failed check, make one safe correction within scope, and rerun the check once. After an upload failure or timeout, inspect the platform or author dashboard first. For a CurseForge upload that times out or returns an unclear result, check the author dashboard for the file, including pending files, before any retry. Retry the exact missing mod, loader, and platform once only when you have confirmed the upload is absent. If a second attempt fails or you cannot determine whether a file exists, report the completed uploads, the pending target, and the evidence before proceeding.
+After a failed or unclear upload, check whether the file reached the platform. On CurseForge, check the author dashboard, including pending files. Retry only the exact mod, loader, and platform for which you confirmed the file is absent. If the result remains unclear, record it as unresolved in `plan.md`.
 
 ## Update the plan
 
