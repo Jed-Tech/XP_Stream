@@ -30,7 +30,7 @@ Minecraft target for the tag: 26.4-pre-1
 
 ## Unverified or deferred
 - NeoForge, both mods: deferred, not built, not run.
-- CurseForge Fabric type and slug: not checked against the live catalog. Needed before publish.
+- CurseForge Fabric type and slug: public pages inconclusive. Simple Voice Chat's 26.4-pre-1 Fabric file lists `26.4-snapshot`, consistent with the current slug. Fabric API's 26.4-pre-1 file lists `26.1-snapshot`. Jeff to confirm on the dashboard before publish. Not a gate for the smoke tests.
 
 ## Next phase
 - Local smoke tests complete for both Fabric mods. Next: CurseForge Fabric catalog check, then an explicit publish approval from Jeff. Publish is not started.

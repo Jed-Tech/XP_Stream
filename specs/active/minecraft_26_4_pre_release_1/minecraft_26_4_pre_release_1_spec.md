@@ -71,4 +71,8 @@ Out of scope:
 
 ## Open Questions
 
-- **CurseForge Fabric catalog tags.** `curseforge_fabric_game_version_type` and `curseforge_fabric_game_version_slug` still point at 26.4 Snapshot 10 (`minecraft-26-snapshots` / `26-4-snapshot`). They must be checked against the live CurseForge catalog for pre-release 1 before any publish. The local preflight could not check them, because `CURSEFORGE_TOKEN` and `MODRINTH_TOKEN` are not set on this machine. This does not block the build or the smoke test.
+- **CurseForge Fabric catalog tags (not gating, check before publish).** `curseforge_fabric_game_version_type` and `curseforge_fabric_game_version_slug` still point at `minecraft-26-snapshots` / `26-4-snapshot`. Public CurseForge pages (no API key, checked 2026-11-28) are inconclusive:
+  - Simple Voice Chat `2.6.27+26.4-pre-1` (Fabric file 9792929) lists supported game version `26.4-snapshot`, which is consistent with the current slug.
+  - Fabric API `0.167.1+26.4` (Fabric file 9792808) lists supported game version `26.1-snapshot`. The 26.4 pre-release 1 file does not show a 26.4-specific tag.
+  - Fabric meta lists `26.4-pre-1` as a valid version. There is no CurseForge version string for it on the public pages.
+  - The authoritative check is the CurseForge author dashboard, or the API with `CURSEFORGE_TOKEN`. Jeff should confirm the Fabric game-version tag for 26.4-pre-1 there. The local preflight could not check it because the tokens are not set on this machine. This does not block the build or smoke tests.
