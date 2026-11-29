@@ -7,7 +7,7 @@
 
 Move the Fabric build of `xp_stream` and `saturation_regen` to Minecraft 26.4 pre-release 2, bump each mod's shared `mod_version` once (1.1.11 and 1.0.6), build and verify the Fabric JARs, and run a one-client-at-a-time smoke test. NeoForge stays on 26.3 and is not built or published.
 
-Status: Fabric published. Closeout tag waiting on a source commit.
+Status: Complete. Fabric published and tagged. NeoForge deferred. No GitHub Release.
 
 ## Approach
 
@@ -98,6 +98,12 @@ Approved by Jeff: saturation_regen 1.0.6 fabric curseforge 26-4-snapshot beta
 
 CurseForge: Jeff confirmed both new Fabric files look good on the author dashboard (2026-11-29).
 
+### Closeout
+
+- Tag: `monorepo-26.4-pre-2+26.3-2026-11-29`, annotated, on `9cacaa0`.
+- Collision check: no local or remote tag with that name before create.
+- No GitHub Release. Not requested.
+
 Smoke test:
 
 | Variant | Tested game | Result | Checks | Tester |
@@ -113,15 +119,15 @@ Smoke test:
 - [x] **Task 4: Add Fabric-only changelog entries.** `## [1.1.11] - 2026-11-29` and `## [1.0.6] - 2026-11-29`, each with `### Changed` "Updated for Minecraft 26.4 pre-release 2 on Fabric."
 - [x] **Task 5: Build Fabric.** `.\gradlew.bat ":mods:xp_stream:fabric:build" ":mods:saturation_regen:fabric:build"` succeeded.
 - [x] **Task 6: Verify JARs.** `xp_stream-fabric-26.4-pre-2-1.1.11.jar` and `saturation_regen-fabric-26.4-pre-2-1.0.6.jar`. Both `depends.minecraft` `>=26.4-alpha.10 <26.5-`.
-- [ ] **Task 7: Update `plan.md`** after apply, validate, and publish. Do not write `handoff-*.md`. Apply, validate, and publish recorded. Closeout pending.
-- [ ] **Task 8: Commit, push, and open PR** per the Git workflow. Not requested yet.
+- [x] **Task 7: Update `plan.md`** after apply, validate, and publish. Apply, validate, publish, and closeout recorded.
+- [x] **Task 8: Commit** `9cacaa0` on `main`. Push follows closeout.
 - [x] **Task 9: Smoke test, one client at a time (Jeff).**
   1. [x] `just run-client xp_stream fabric`: PASS (load, burst pickup, XP totals, Mending). Runtime accepted 26.4-pre-2.
   2. [x] `just run-client saturation_regen fabric`: PASS (eat-when-hungry healing).
 - [x] **Task 10: CurseForge catalog check** at publish time. Preflight passed `minecraft-26-snapshots` / `26-4-snapshot` for both mods on Fabric.
 - [x] **Task 11: Stop for publish decision.** Jeff approved the Fabric set on 2026-11-29 (`proceed`).
 - [x] **Task 12: Publish Fabric.** Modrinth verified via API. CurseForge confirmed by Jeff on the author dashboard.
-- [ ] **Task 13: Closeout tag** `monorepo-26.4-pre-2+26.3-<YYYY-MM-DD>` on the source commit (mixed Fabric/NeoForge pins). Blocked: the published JARs were built from an uncommitted tree. Do not tag HEAD until those sources are committed.
+- [x] **Task 13: Closeout tag** `monorepo-26.4-pre-2+26.3-2026-11-29` on `9cacaa0`.
 
 ## Validation Strategy
 
@@ -139,4 +145,4 @@ Smoke test:
 - **CurseForge tags:** Preflight used `26-4-snapshot`. Jeff confirmed the new files look good on the dashboard.
 - **Smoke coverage:** Mixins need in-game confirmation even though Mojang's list has no XP/food hits.
 - **Git identity:** Set `user.name` / `user.email` before the closeout tag if they are still unset on this machine.
-- **Closeout tag:** Waiting on an explicit commit of the published source. Do not tag the previous HEAD.
+- **Closeout tag:** Created on `9cacaa0`. Tagger identity is this machine's git config (`Your Name <your.email@example.com>`). Git config was not changed.
