@@ -7,7 +7,7 @@ Keep three values distinct: the exact development pin used to build the JAR, the
 | Fabric | `fabric_minecraft_version` and `fabric_loader_version` in root `gradle.properties` | `depends.minecraft` in `mods/<mod>/fabric/src/main/resources/fabric.mod.json` |
 | NeoForge | `neoforge_minecraft_version` and `neoforge_version` in root `gradle.properties` | Minecraft dependency in `mods/<mod>/neoforge/src/main/resources/META-INF/neoforge.mods.toml` |
 
-- **Fabric:** Choose the earliest tested build as the floor. Use Fabric's normalized version boundary. For example, Minecraft `26.4-snapshot-10` is `26.4-alpha.10`, and `>=26.4-alpha.10 <26.5-` accepts later builds of the 26.4 family. Verify the actual packaged declaration and distinguish accepted version strings from tested gameplay.
+- **Fabric:** Choose the earliest tested build as the floor. Use Fabric's normalized version boundary. For example, Minecraft `26.4-snapshot-10` is `26.4-alpha.10`, and `>=26.4-alpha.10 <26.5-` accepts later builds of the 26.4 family. `26.4-pre-1` was accepted by that same range, and the in-game load confirmed it. Verify the actual packaged declaration and distinguish accepted version strings from tested gameplay.
 - **NeoForge:** Use an open-ended Minecraft family floor, such as `versionRange = "[26.3-,)"`. Use `versionRange = "[${neoforge_dependency_minimum},)"` for the separate NeoForge runtime dependency. Set `neoforge_dependency_minimum` to the intended runtime floor independently of the exact compile pin.
 - **Common:** Keep loader compatibility metadata in the loader modules.
 

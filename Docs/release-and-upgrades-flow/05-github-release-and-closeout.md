@@ -29,6 +29,7 @@ Every published source commit gets one annotated tag, whether or not a GitHub Re
 - `<YYYY-MM-DD>` is the publish date in America/Denver.
 - Mods shipping from the same commit share the tag. Tag each later commit as it ships.
 - Before creating the tag, check for collisions with `git tag -l "monorepo-*"` and `git ls-remote --tags origin`. If the name already points to another commit, stop and ask Jeff.
+- Check that `git config user.name` and `user.email` are set to the release owner's identity. A tag made with the repo default identity is pushed as-is and cannot be rewritten without approval.
 - Create the tag as annotated: `git tag -a <tag> <commit> -m "<summary>"`. Push it only for an approved release.
 
 ## Stop conditions

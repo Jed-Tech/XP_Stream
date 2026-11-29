@@ -12,6 +12,7 @@ Tag (always, for each published source commit):
 - [ ] `<YYYY-MM-DD>`: publish date, America/Denver
 - [ ] Annotated tag on the exact release commit. Mods shipping from the same commit share it
 - [ ] Collision check first: `git tag -l "monorepo-*"` and `git ls-remote --tags origin`. If the name exists on another commit, stop and ask Jeff
+- [ ] `git config user.name` and `user.email` set to the release owner before tagging
 
 GitHub Release (only on Jeff's explicit request):
 - [ ] `just github-release-dry-run <mod>` and review title, notes, target commit
