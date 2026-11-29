@@ -103,12 +103,14 @@ function Get-PublishTasks {
     return $tasks
 }
 
-function Get-RetryCommand {
-    param([string]$TaskPath)
-    return ".\gradlew.bat ${TaskPath}"
+$tasks = Get-PublishTasks -ModId $Mod -LoaderName $Loader -PlatformName $Platform
+$preflight = Join-Path $PSScriptRoot "publish-preflight.ps1"
+& $preflight -Mod $Mod -Loader $Loader -Platform $Platform
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "Publish stopped before any Gradle upload tasks ran."
+    exit $LASTEXITCODE
 }
 
-$tasks = Get-PublishTasks -ModId $Mod -LoaderName $Loader -PlatformName $Platform
 $results = [System.Collections.Generic.List[object]]::new()
 $failedTask = $null
 
@@ -146,7 +148,7 @@ foreach ($result in $results) {
 }
 
 if ($failedTask -ne $null) {
-    $retryCommand = Get-RetryCommand -TaskPath $failedTask.Path
+    $retryCommand = "just publish $Mod $($failedTask.Loader) $($failedTask.Platform)"
     $remainingTasks = $tasks | Where-Object {
         $results.Path -notcontains $_.Path
     }
@@ -159,13 +161,8 @@ if ($failedTask -ne $null) {
         Write-Host "  Some publish tasks already succeeded. Avoid rerunning the full publish command blindly."
     }
 
-    Write-Host "  Recommended retry:"
+    Write-Host "  Retry only after confirming the file is absent:"
     Write-Host "    $retryCommand"
-
-    if ($failedTask.Platform -eq "curseforge") {
-        Write-Host "  For more CurseForge logging, rerun with:"
-        Write-Host "    $retryCommand --info"
-    }
 
     if ($remainingTasks.Count -gt 0) {
         Write-Host "  Remaining tasks were not attempted:"

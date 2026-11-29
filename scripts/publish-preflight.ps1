@@ -32,13 +32,20 @@ function Read-PropertiesFile {
 function Get-CurseForgeMinecraftVersion {
     param([string]$Version)
 
-    if ($Version -notmatch '^(\d+)\.(\d+)(?:\.(\d+))?(?:[-.].+)?$') {
+    if ($Version -notmatch '^(\d+)\.(\d+)(?:\.(\d+))?(?:-(snapshot|pre|rc)-\d+)?$') {
         throw "Unsupported CurseForge Minecraft version format: '$Version'."
     }
 
     $one = $Matches[1]
     $major = $Matches[2]
     $patch = $Matches[3]
+    if ($Matches[4]) {
+        return [pscustomobject]@{
+            Type = "minecraft-$one-snapshots"
+            Slug = "$one-$major-snapshot"
+        }
+    }
+
     $slug = if ($patch) { "$one-$major-$patch" } else { "$one-$major" }
 
     return [pscustomobject]@{
@@ -163,11 +170,8 @@ if ($checkModrinth) {
 
     if (-not [string]::IsNullOrWhiteSpace($modrinthToken)) {
         try {
-            $modrinthHeaders = @{
-                "Authorization" = $modrinthToken
-                "User-Agent" = "JedTech/XP_Stream/publish-preflight"
-            }
-            $null = Invoke-RestMethod -Uri "https://api.modrinth.com/v2/user" -Headers $modrinthHeaders -Method Get
+            $modrinthHeaders = @{ "Authorization" = $modrinthToken }
+            $null = Invoke-RestMethod -Uri "https://api.modrinth.com/v2/user" -Headers $modrinthHeaders -UserAgent "JedTech-XP_Stream/1.0" -Method Get
             $verified.Add("MODRINTH_TOKEN was accepted by Modrinth")
         } catch {
             $issues.Add("MODRINTH_TOKEN was rejected by Modrinth: $($_.Exception.Message)")
@@ -175,9 +179,8 @@ if ($checkModrinth) {
     }
 
     try {
-        $publicHeaders = @{ "User-Agent" = "JedTech/XP_Stream/publish-preflight" }
-        $modrinthVersions = @(Invoke-RestMethod -Uri "https://api.modrinth.com/v2/tag/game_version" -Headers $publicHeaders -Method Get)
-        $modrinthLoaders = @(Invoke-RestMethod -Uri "https://api.modrinth.com/v2/tag/loader" -Headers $publicHeaders -Method Get)
+        $modrinthVersions = Invoke-RestMethod -Uri "https://api.modrinth.com/v2/tag/game_version" -UserAgent "JedTech-XP_Stream/1.0" -Method Get
+        $modrinthLoaders = Invoke-RestMethod -Uri "https://api.modrinth.com/v2/tag/loader" -UserAgent "JedTech-XP_Stream/1.0" -Method Get
 
         foreach ($loaderName in $loadersToCheck) {
             $minecraftVersion = $rootProps["${loaderName}_minecraft_version"]
@@ -195,6 +198,24 @@ if ($checkModrinth) {
         }
     } catch {
         $issues.Add("Could not validate the Modrinth catalog: $($_.Exception.Message)")
+    }
+
+    if ($modrinthProjectId -and $modVersion -and $modrinthToken) {
+        try {
+            $project = [Uri]::EscapeDataString($modrinthProjectId)
+            $headers = @{ "Authorization" = $modrinthToken }
+            $published = Invoke-RestMethod -Uri "https://api.modrinth.com/v2/project/$project/version" -Headers $headers -UserAgent "JedTech-XP_Stream/1.0" -Method Get
+            foreach ($loaderName in $loadersToCheck) {
+                $existing = $published | Where-Object { $_.version_number -eq $modVersion -and $_.loaders -contains $loaderName }
+                if ($existing) {
+                    $issues.Add("Modrinth already has $modVersion for $loaderName on project '$modrinthProjectId'.")
+                } else {
+                    $verified.Add("No existing Modrinth version $modVersion for $loaderName")
+                }
+            }
+        } catch {
+            $issues.Add("Could not check existing Modrinth versions: $($_.Exception.Message)")
+        }
     }
 }
 
@@ -217,13 +238,22 @@ if ($checkCurseForge) {
             $curseForgeVersions = Invoke-RestMethod -Uri "https://minecraft.curseforge.com/api/game/versions" -Headers $curseForgeHeaders -Method Get
 
             foreach ($loaderName in $loadersToCheck) {
+                $minecraftVersion = $rootProps["${loaderName}_minecraft_version"]
+                $expectedVersion = Get-CurseForgeMinecraftVersion -Version $minecraftVersion
                 if ($loaderName -eq "fabric") {
                     $catalogType = $rootProps["curseforge_fabric_game_version_type"]
                     $catalogSlug = $rootProps["curseforge_fabric_game_version_slug"]
+                    if ($catalogType -ne $expectedVersion.Type -or $catalogSlug -ne $expectedVersion.Slug) {
+                        $issues.Add("CurseForge tag '$catalogType' / '$catalogSlug' does not match Fabric Minecraft '$minecraftVersion'. Expected '$($expectedVersion.Type)' / '$($expectedVersion.Slug)'.")
+                        continue
+                    }
                 } else {
-                    $derivedVersion = Get-CurseForgeMinecraftVersion -Version $rootProps["neoforge_minecraft_version"]
-                    $catalogType = $derivedVersion.Type
-                    $catalogSlug = $derivedVersion.Slug
+                    if ($expectedVersion.Type -like "*-snapshots") {
+                        $issues.Add("The NeoForge CurseForge tasks currently derive a stable tag for '$minecraftVersion'. Configure snapshot publishing before uploading.")
+                        continue
+                    }
+                    $catalogType = $expectedVersion.Type
+                    $catalogSlug = $expectedVersion.Slug
                 }
 
                 $matchingType = $curseForgeTypes | Where-Object { $_.slug -eq $catalogType } | Select-Object -First 1
@@ -319,3 +349,5 @@ foreach ($loaderName in $loadersToCheck) {
         Write-Host "  [$loaderName/$platformName] .\gradlew.bat $taskPath --console=plain --no-daemon"
     }
 }
+
+exit 0
