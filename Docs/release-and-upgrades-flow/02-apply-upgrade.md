@@ -1,5 +1,9 @@
 # Apply a Minecraft upgrade
 
+Checklist: [checklists/02-apply.md](checklists/02-apply.md)
+
+For a hotfix, this phase only does step 3 (the `mod_version` bump and changelog entry). Steps 1 and 2 do not apply, because the pins are unchanged.
+
 ## Inputs
 
 - Target matrix with the affected mods and loaders, development pins, declared ranges, and mod versions.

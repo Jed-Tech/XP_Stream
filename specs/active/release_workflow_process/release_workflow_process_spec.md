@@ -2,73 +2,89 @@
 
 ## Summary
 
-Define a documented, repeatable release process for this Minecraft mod monorepo, added to `Docs/release-and-upgrades-flow`. It covers Minecraft upgrades first, with a shorter path for hotfixes. The process keeps publishing manual and local, gates each step on Jeff's explicit approval, and makes each phase cheap to resume by reusing short checklists and structured handoffs instead of re-reading full guides.
+Define a documented, repeatable release process for this Minecraft mod monorepo, added to `Docs/release-and-upgrades-flow`. It covers Minecraft upgrades first, with a shorter hotfix path. Publishing stays manual and local, and each step is gated on Jeff's explicit approval. Each phase should be cheap to resume: it starts from a short checklist and a structured handoff, not from re-reading full guides.
 
-Success picture: Jeff can start a Minecraft upgrade or hotfix, hand each phase to an agent with a checklist and the prior handoff, and know exactly which step needs his approval or smoke-test result. Each release ends with a verified publish record and a git tag on the exact release commit.
+Success picture: Jeff can start a Minecraft upgrade or hotfix, hand each phase to an agent with a checklist and the prior handoff, and know exactly where his approval or smoke-test result is needed. Each published source commit ends with an annotated `monorepo-*` tag, and the publish record shows what shipped where.
+
+Preflight hardening (duplicate Modrinth versions and stale CurseForge tags) is already merged in [PR #1](https://github.com/Jed-Tech/XP_Stream/pull/1). This spec builds on it and does not change it.
 
 ## Problem
 
-The current flow in `Docs/release-and-upgrades-flow` (phases 1 to 5) describes the steps, but it leaves several things to the operator:
+The current flow in `Docs/release-and-upgrades-flow` (phases 1 to 5) describes the steps, but leaves several things to the operator:
 
 - Each phase guide must be re-read in full, which costs tokens and time on every release.
-- Phase handoffs are described in prose only, so the next phase has to re-derive the context from chat history or memory.
-- Preflight does not check for duplicate Modrinth versions, and does not catch a CurseForge tag that is valid but for the wrong game family. The 26.4 Snapshot 10 release showed that a wrong tag can pass. A duplicate-version check was recommended but not built into the committed preflight.
-- Recovery after a CurseForge timeout or unclear result is not written as a concrete procedure. There is a risk of uploading a duplicate file if an agent retries without checking first.
-- Smoke-testing multiple clients at once makes it hard to attribute results to a specific build.
-- Tag handling at closeout is not defined. Tags are shared across mods, so a version collision is possible.
+- Phase handoffs are described in prose only, so the next phase has to re-derive context from chat history or memory.
+- Recovery after an ambiguous CurseForge upload (timeout or unclear result) is not written as a concrete procedure. An agent could retry and upload a duplicate.
+- Smoke-testing several clients at once makes it hard to attribute results to a specific build.
+- Tagging at closeout is not defined. Released source commits have no consistent tag, and the existing tag list mixes `v*` and `monorepo-*` names.
 - Approval records are not captured in a consistent place.
 
 ## Scope
 
 In scope:
 
-- Update the documents in `Docs/release-and-upgrades-flow/` (README and phase guides 01 to 05, plus the reference pages) so they describe the process settled below.
-- Add short per-phase checklists under `Docs/release-and-upgrades-flow/` that cover gates, commands, and handoff fields. Each checklist links back to the full guide section.
-- Define a structured handoff format for each phase, to be stored in the release's spec folder under `specs/active/`.
+- Update `Docs/release-and-upgrades-flow/` (README, phase guides 01 to 05, and the reference pages) to describe the process in this spec.
+- Add short per-phase checklists under `Docs/release-and-upgrades-flow/`. Each covers gates, commands, and handoff fields, and links back to the full guide section.
+- Define a structured handoff format for each phase, stored only in the release's spec folder under `specs/active/<release>/`.
 - Define the hotfix path: skip assessment when the Minecraft target and loader pins are unchanged.
-- Define the working-tree preflight behavior the docs depend on: the Modrinth duplicate check by mod version and loader, and the CurseForge stale-tag check. Document these as they exist in the working tree. Do not change the preflight code as part of this spec.
-- Define recovery for CurseForge uploads that time out or return an unclear result. Verify the file is absent on the author dashboard before any retry.
-- Define the local smoke-test loop: launch one client at a time, ask Jeff to smoke-test it, and record the result before launching the next.
+- Document the existing preflight behavior the flow depends on: the Modrinth duplicate check by mod version and loader, and the CurseForge stale-tag check.
+- Define recovery for an ambiguous CurseForge upload: check the author dashboard for the file, including pending files, and confirm it is absent before any retry.
+- Define the local smoke-test loop: launch one client at a time, wait for Jeff's smoke-test result, then launch the next.
 - Define routine XP smoke-test checks (burst pickup, XP totals, Mending), and when to use `Docs/XPCollectionTest.md` for measured results.
-- Define closeout: tag the exact release commit, check for tag collisions with existing tags, and create a GitHub Release only when Jeff explicitly requests one.
-- Define approval recording: Jeff's explicit approval of the intended publish scope, recorded as one line in the release handoff with who approved and what they approved.
-- Allow an optional release-status helper under `scripts/` only if it stays credential-free. Authenticated platform checks stay with `just publish-check`.
+- Define closeout tagging: one annotated `monorepo-*` tag per published source commit, with mods shipping from the same commit sharing that tag. Tag each later commit as it ships. Check for collisions first.
+- Define the approval record: one line in the handoff naming who approved and what they approved.
 
 ## Out of Scope
 
-- Implementing any of the documented process, the checklists, the helper, or the handoff tooling. This spec only defines what to build.
-- Running a publish, creating a GitHub Release, or creating tags.
-- Changing versioning, publishing config (`settings.gradle`, publish tasks, plugin pins), tokens, or any mod code.
-- Changing the uncommitted working-tree edits in `scripts/publish-preflight.ps1`, `scripts/publish-run.ps1`, and `Docs/release-and-upgrades-flow/04-publish.md`. They are present in the main checkout but are not part of this spec's branch.
+- Implementing any documented process, checklist, helper, or handoff tooling in this spec.
+- Running a publish or any live upload, creating tags, or creating a GitHub Release.
+- Building the release-status helper. It is deferred. Use the existing build commands and `just publish-check`.
+- Changing versioning, publish config (`settings.gradle`, publish tasks, plugin pins), tokens, or mod code.
+- Changing the preflight or runner scripts. They are already merged.
 - Editing anything in `specs/completed/`. Completed specs are historic only.
 - Automating smoke tests, gameplay verdicts, or CurseForge tag selection.
 - CI or GitHub Actions publishing.
-- Changing the AGENTS.md or skill files.
+- Changing `AGENTS.md` or skill files.
 
 ## Constraints
 
-Left for spar-plan. Known constraints from `AGENTS.md`: no publish without explicit request, no changes to versioning or publishing config without approval, use the repo-configured Java toolchain.
+- No publish, upload, tag push, or GitHub Release during implementation of this spec.
+- No changes to versioning or publish config (`settings.gradle`, publish tasks, plugin pins, `gradle.properties` version fields).
+- No changes to the preflight or runner scripts in `scripts/`.
+- Keep the existing phase guide file names (`01-assess-upgrade.md` to `05-github-release-and-closeout.md`) so existing links keep working.
+- Keep the flow documentation the only documentation location for the process. Release-specific state lives in `specs/active/<release>/`.
+- Do not modify `specs/completed/`.
+- Use the repo-configured Java toolchain for any build that this process describes.
 
 ## Success Criteria
 
-Left for spar-plan.
+1. `Docs/release-and-upgrades-flow/README.md` links to one checklist per phase (1 to 5) and to the hotfix path.
+2. Each of the five phase guides links to its checklist, and each checklist lists its gates, commands, handoff fields, and the approval line where publishing is involved.
+3. The hotfix path states the exact condition (only `mod_version` and the matching `CHANGELOG.md` entry change, and the Minecraft target and loader pins are unchanged) and says it still runs release-build validation and the usual publish preflight, and that publishing still needs explicit approval.
+4. The smoke-test instructions say one client is launched at a time, and the next launch waits for Jeff's recorded result. Routine XP checks name burst pickup, XP totals, and Mending, and point to `Docs/XPCollectionTest.md` for measured results.
+5. The publish guide states that a CurseForge upload that times out or returns an unclear result is checked on the author dashboard, including pending files, before any retry.
+6. The closeout guide specifies the tag format `monorepo-<minecraft-target>-<YYYY-MM-DD>`, annotated tags, shared tags for mods from the same commit, the collision check, and that a GitHub Release is created only when Jeff explicitly requests one.
+7. The handoff template exists and defines the fields and the one-line approval record. Handoffs are documented as living only in `specs/active/<release>/`.
+8. `git diff --name-only` for the implementation shows changes only under `Docs/release-and-upgrades-flow/` and `specs/active/release_workflow_process/`. `specs/completed/` and `scripts/` are unchanged.
+9. A relative-link check over `Docs/release-and-upgrades-flow/**/*.md` finds no broken links.
 
 ## Decisions
 
-Settled by Jeff during specification. Treat these as fixed:
+Settled by Jeff. Treat these as fixed:
 
 1. Optimize for Minecraft upgrades. Hotfixes skip assessment when the Minecraft target and loader pins are unchanged.
-2. Keep working-tree preflight checks for Modrinth duplicates by mod version and loader, and for stale CurseForge tags. If a CurseForge upload times out or its result is unclear, verify the file is absent from the author dashboard before retrying.
-3. Build locally. The agent launches one client at a time, asks Jeff to smoke-test it, and records the result before launching the next.
-4. Tag the exact release commit at every closeout and check for collisions with existing tags. Create a GitHub Release only when Jeff explicitly requests one.
-5. Get Jeff's explicit approval for the intended publish scope. Record who approved and what they approved in one line in the release handoff.
-6. If a release-status helper is built, keep it credential-free under `scripts/`. Use `just publish-check` for authenticated platform checks.
-7. Routine XP smoke tests check burst pickup, XP totals, and Mending. Use `Docs/XPCollectionTest.md` when measured results are needed.
+2. Preflight duplicate checks (Modrinth, by mod version and loader) and the stale CurseForge tag check are existing merged behavior from PR #1. Keep the CurseForge dashboard check for pending files after an ambiguous upload, and verify the file is absent before any retry.
+3. Build locally. Launch one client at a time, wait for Jeff's smoke-test result, then launch the next. Routine XP checks: burst pickup, XP totals, Mending. Use `Docs/XPCollectionTest.md` when measured results are needed.
+4. One annotated `monorepo-*` tag per published source commit. Mods shipping from the same commit share that tag. Tag each later commit as it ships. Create a GitHub Release only when Jeff explicitly requests one.
+5. Explicit publish approval from Jeff, recorded as one line in the release handoff: who approved and what (mod, version, loader, platform, game tag, channel).
+6. Defer the release-status helper. Use existing build commands and `just publish-check`.
+7. Document the process in `Docs/release-and-upgrades-flow`. Historic `specs/completed` stays untouched.
+8. Tag format: `monorepo-<minecraft-target>-<YYYY-MM-DD>`.
+9. Phase handoffs live only in `specs/active/<release>/`. They move with the spec on retain.
+10. Hotfix: a release that only bumps `mod_version` and the matching `CHANGELOG.md` entry skips assessment when the Minecraft target and loader pins are unchanged. It still validates the release build and runs the usual publish preflight. Publishing still requires explicit approval.
+11. When the Fabric and NeoForge Minecraft pins differ, the `<minecraft-target>` in the tag uses both, joined, for example `monorepo-26.4-snapshot-10+26.3-<YYYY-MM-DD>`. When the pins match, use the single target.
+12. The `<YYYY-MM-DD>` in the tag is the publish date in America/Denver.
 
 ## Open Questions
 
-- Tag naming: the existing `v<mod_version>` convention is shared across mods, so two mods with the same version would collide. Keep that convention and add a collision check, or change to a per-mod tag such as `<mod>-v<mod_version>`? This changes the tag names already used and needs Jeff's decision.
-- Working-tree preflight: the duplicate-check and CurseForge tag-check edits are uncommitted in the main checkout. Should they be committed before this process is written, or documented as pending? The docs will reference their behavior either way.
-- Hotfix definition: does a hotfix that bumps only `mod_version` and changelog still count as a hotfix when the Minecraft target and loader pins are unchanged? This spec assumes yes.
-- Handoff location: should phase handoffs live as files in `specs/active/<release>/` only, or also be summarized in the release record under `Docs/`?
-- Is the release-status helper in scope for this change, or a follow-up? Decision 6 allows it but does not require it.
+None. Decisions 11 and 12 resolve the two questions from the planning round.

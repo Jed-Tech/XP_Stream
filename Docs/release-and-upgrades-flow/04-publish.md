@@ -1,5 +1,7 @@
 # Publish to Modrinth and CurseForge
 
+Checklist: [checklists/04-publish.md](checklists/04-publish.md)
+
 ## Inputs
 
 - The validation handoff with exact loader JARs and test results.
@@ -21,14 +23,18 @@
 
 ### Upload and verify
 
-Publishing requires explicit approval for the intended scope. Present the exact mod, version, loader, platform, game tag, and channel before publishing.
+Publishing requires explicit approval for the intended scope. Present the exact mod, version, loader, platform, game tag, and channel before publishing. Once Jeff approves, record one line in the publish handoff before any upload command runs:
+
+`Approved by <name>: <mod> <version> <loader> <platform> <game tag> <channel>`
+
+For a hotfix, the release build must be validated and the usual preflight must pass before this approval is requested. Publishing still requires approval.
 
 1. Use `just publish <mod> <loader> <platform>`. The runner checks the entire selected group before invoking any upload task. Publish the selected mods to **Modrinth first**, then to **CurseForge**. Within each platform, publish XP Stream before Saturation Regen when both are in scope. With `all`, the runner uploads NeoForge then Fabric for that mod.
 2. After each command or loader group, verify the files before starting the next. Check the filename, one JAR per mod and loader, version, platform game tag, loader, channel, environments, and changelog. Save the file or version URL or ID. If only the upload succeeded and public visibility cannot be checked, record that separately.
 
 ## Stop conditions
 
-Diagnose a failed check, make one safe correction within scope, and rerun the check once. After an upload failure or timeout, inspect the platform or author dashboard first. Retry the exact missing mod, loader, and platform once only when you have confirmed the upload is absent. If a second attempt fails or you cannot determine whether a file exists, report the completed uploads, the pending target, and the evidence before proceeding.
+Diagnose a failed check, make one safe correction within scope, and rerun the check once. After an upload failure or timeout, inspect the platform or author dashboard first. For a CurseForge upload that times out or returns an unclear result, check the author dashboard for the file, including pending files, before any retry. Retry the exact missing mod, loader, and platform once only when you have confirmed the upload is absent. If a second attempt fails or you cannot determine whether a file exists, report the completed uploads, the pending target, and the evidence before proceeding.
 
 ## Handoff
 
