@@ -25,7 +25,7 @@ In scope:
 
 - Update `Docs/release-and-upgrades-flow/` (README, phase guides 01 to 05, and the reference pages) to describe the process in this spec.
 - Add short per-phase checklists under `Docs/release-and-upgrades-flow/`. Each covers gates, commands, and handoff fields, and links back to the full guide section.
-- Define a structured handoff format for each phase, stored in the release's spec folder under `specs/active/`.
+- Define a structured handoff format for each phase, stored only in the release's spec folder under `specs/active/<release>/`.
 - Define the hotfix path: skip assessment when the Minecraft target and loader pins are unchanged.
 - Document the existing preflight behavior the flow depends on: the Modrinth duplicate check by mod version and loader, and the CurseForge stale-tag check.
 - Define recovery for an ambiguous CurseForge upload: check the author dashboard for the file, including pending files, and confirm it is absent before any retry.
@@ -48,11 +48,25 @@ In scope:
 
 ## Constraints
 
-Left for spar-plan. Known constraints from `AGENTS.md`: no publish without explicit request, no changes to versioning or publishing config without approval, use the repo-configured Java toolchain.
+- No publish, upload, tag push, or GitHub Release during implementation of this spec.
+- No changes to versioning or publish config (`settings.gradle`, publish tasks, plugin pins, `gradle.properties` version fields).
+- No changes to the preflight or runner scripts in `scripts/`.
+- Keep the existing phase guide file names (`01-assess-upgrade.md` to `05-github-release-and-closeout.md`) so existing links keep working.
+- Keep the flow documentation the only documentation location for the process. Release-specific state lives in `specs/active/<release>/`.
+- Do not modify `specs/completed/`.
+- Use the repo-configured Java toolchain for any build that this process describes.
 
 ## Success Criteria
 
-Left for spar-plan.
+1. `Docs/release-and-upgrades-flow/README.md` links to one checklist per phase (1 to 5) and to the hotfix path.
+2. Each of the five phase guides links to its checklist, and each checklist lists its gates, commands, handoff fields, and the approval line where publishing is involved.
+3. The hotfix path states the exact condition (only `mod_version` and the matching `CHANGELOG.md` entry change, and the Minecraft target and loader pins are unchanged) and says it still runs release-build validation and the usual publish preflight, and that publishing still needs explicit approval.
+4. The smoke-test instructions say one client is launched at a time, and the next launch waits for Jeff's recorded result. Routine XP checks name burst pickup, XP totals, and Mending, and point to `Docs/XPCollectionTest.md` for measured results.
+5. The publish guide states that a CurseForge upload that times out or returns an unclear result is checked on the author dashboard, including pending files, before any retry.
+6. The closeout guide specifies the tag format `monorepo-<minecraft-target>-<YYYY-MM-DD>`, annotated tags, shared tags for mods from the same commit, the collision check, and that a GitHub Release is created only when Jeff explicitly requests one.
+7. The handoff template exists and defines the fields and the one-line approval record. Handoffs are documented as living only in `specs/active/<release>/`.
+8. `git diff --name-only` for the implementation shows changes only under `Docs/release-and-upgrades-flow/` and `specs/active/release_workflow_process/`. `specs/completed/` and `scripts/` are unchanged.
+9. A relative-link check over `Docs/release-and-upgrades-flow/**/*.md` finds no broken links.
 
 ## Decisions
 
@@ -65,9 +79,11 @@ Settled by Jeff. Treat these as fixed:
 5. Explicit publish approval from Jeff, recorded as one line in the release handoff: who approved and what (mod, version, loader, platform, game tag, channel).
 6. Defer the release-status helper. Use existing build commands and `just publish-check`.
 7. Document the process in `Docs/release-and-upgrades-flow`. Historic `specs/completed` stays untouched.
+8. Tag format: `monorepo-<minecraft-target>-<YYYY-MM-DD>`.
+9. Phase handoffs live only in `specs/active/<release>/`. They move with the spec on retain.
+10. Hotfix: a release that only bumps `mod_version` and the matching `CHANGELOG.md` entry skips assessment when the Minecraft target and loader pins are unchanged. It still validates the release build and runs the usual publish preflight. Publishing still requires explicit approval.
 
 ## Open Questions
 
-- Tag name format: the `monorepo-*` prefix is fixed, but the suffix is not. Existing tags are `monorepo-1.21.1-2026-04-19` and `monorepo-26.1.2-2026-05-3` (the second ends in a single digit, which may be a typo). Should new tags be `monorepo-<minecraft-target>-<YYYY-MM-DD>`, or include the mod versions? This sets the tag name in the release record, so planning needs it.
-- Handoff location: should phase handoffs live only in `specs/active/<release>/` and move with the spec on retain, or also be summarized in the release record under `Docs/`?
-- Hotfix assumption to confirm: this spec treats a change to `mod_version` and `CHANGELOG.md` alone as a hotfix when the Minecraft target and loader pins are unchanged. Confirm, or name what else must count as an upgrade.
+- Minecraft target in the tag when the pins differ. The current pins are Fabric `26.4-snapshot-10` and NeoForge `26.3`, so a commit that ships both loaders has two targets. Options: (a) Fabric pin only, (b) NeoForge pin only, (c) both, joined in the tag (for example `monorepo-26.4-snapshot-10+26.3-<date>`). Recommendation: (c), because a tag that names only one loader hides what shipped. This blocks the tag section of the closeout guide, so it is handled by plan Task 1.
+- Date in the tag. The plan assumes `<YYYY-MM-DD>` is the publish date in America/Denver, not the source commit date. Confirm, or name the other date. Handled by plan Task 1.
