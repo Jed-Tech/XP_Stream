@@ -1,6 +1,6 @@
 # Implementation Plan - minecraft_26_4_pre_release_2
 
-<!-- Plan/act use specs/active/minecraft_26_4_pre_release_2/plan.md. After Retain: specs/completed/minecraft_26_4_pre_release_2/plan.md. -->
+<!-- After Retain: specs/completed/minecraft_26_4_pre_release_2/plan.md. -->
 <!-- This plan should align with minecraft_26_4_pre_release_2_spec.md in the same folder. -->
 
 ## Summary
@@ -15,7 +15,7 @@ Status: Complete. Fabric published and tagged. NeoForge deferred. No GitHub Rele
 2. Bump shared `mod_version` values and add Fabric-only changelog entries.
 3. Build the Fabric variants of both mods with targeted tasks, not `just build`, which also builds NeoForge.
 4. Verify JAR names and the packaged `fabric.mod.json`.
-5. Update `plan.md`, then commit, push, and open a PR if that is the current Git practice.
+5. Update `plan.md`, then commit and push to `origin/main`.
 6. Smoke test one client at a time with Jeff. Then publish Fabric only, with Jeff's approval, and close out with the `monorepo-*` tag.
 
 ## Execution Constraints
@@ -120,7 +120,7 @@ Smoke test:
 - [x] **Task 5: Build Fabric.** `.\gradlew.bat ":mods:xp_stream:fabric:build" ":mods:saturation_regen:fabric:build"` succeeded.
 - [x] **Task 6: Verify JARs.** `xp_stream-fabric-26.4-pre-2-1.1.11.jar` and `saturation_regen-fabric-26.4-pre-2-1.0.6.jar`. Both `depends.minecraft` `>=26.4-alpha.10 <26.5-`.
 - [x] **Task 7: Update `plan.md`** after apply, validate, and publish. Apply, validate, publish, and closeout recorded.
-- [x] **Task 8: Commit** `9cacaa0` on `main`. Push follows closeout.
+- [x] **Task 8: Commit and push.** Source `9cacaa0`; plan closeout `e40eb96`. Pushed to `origin/main`. No PR.
 - [x] **Task 9: Smoke test, one client at a time (Jeff).**
   1. [x] `just run-client xp_stream fabric`: PASS (load, burst pickup, XP totals, Mending). Runtime accepted 26.4-pre-2.
   2. [x] `just run-client saturation_regen fabric`: PASS (eat-when-hungry healing).
@@ -143,6 +143,6 @@ Smoke test:
 - **NeoForge deferred:** Same as pre-1: NeoForm exists, NeoForge runtime does not. Re-check Maven when the next NeoForge upgrade starts.
 - **Shared version with deferred NeoForge:** Source will read 1.1.11 / 1.0.6; last published NeoForge files stay at the previous published NeoForge versions.
 - **CurseForge tags:** Preflight used `26-4-snapshot`. Jeff confirmed the new files look good on the dashboard.
-- **Smoke coverage:** Mixins need in-game confirmation even though Mojang's list has no XP/food hits.
-- **Git identity:** Set `user.name` / `user.email` before the closeout tag if they are still unset on this machine.
-- **Closeout tag:** Created on `9cacaa0`. Tagger identity is this machine's git config (`Your Name <your.email@example.com>`). Git config was not changed.
+- **Smoke coverage:** Burst pickup, XP totals, Mending, and eat-when-hungry healing passed. Broader 26.4-pre-2 bug-fix surface was not retested.
+- **Git identity:** Closeout tag used this machine's existing git config (`Your Name <your.email@example.com>`). Git config was not changed.
+- **Closeout tag:** `monorepo-26.4-pre-2+26.3-2026-11-29` on `9cacaa0`, pushed. The later commit `e40eb96` only updated this plan.

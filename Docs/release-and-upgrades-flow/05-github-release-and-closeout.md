@@ -3,8 +3,15 @@
 ## Checklist
 
 - [ ] Confirm `plan.md` identifies what shipped, its test results, and any deferred targets.
+- [ ] Run `spar-retain`, then propose the release commit and push with the archived record included.
 - [ ] Create and verify one annotated tag for each published source commit.
 - [ ] Record the tag and commit in `plan.md`.
+
+## Retain the release record
+
+After verifying the publish results, run `spar-retain` as part of release closeout. Reconcile the spec and plan, note any pending Git closeout steps, and move the release folder to `specs/completed/`. Then propose the release commit and push with the archived record included.
+
+When carrying out the Git closeout, commit the retained record with the release changes if the source still needs a commit. Tag the exact commit used for the published build. If the commit or tag was pending during retain, add its details to the archived plan and include that update in the push.
 
 ## Tag the release commit
 
@@ -24,4 +31,4 @@ When the user explicitly requests a GitHub Release, create the `monorepo-*` tag 
 
 ## Update the plan
 
-Record the verified tag and source commit in `plan.md` and add the GitHub Release URL if one was created. Keep the plan with the archived spec on retain.
+In the archived `plan.md`, record the tag and source commit and add the GitHub Release URL if one was created.

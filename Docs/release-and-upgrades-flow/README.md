@@ -14,7 +14,7 @@ Work on `main` and push commits to `origin/main` by default. If the user specifi
 
 ## Release plan
 
-Keep progress and results in `specs/active/<release>/plan.md`. Record scope, pins, and versions once, then update the relevant tasks with decisions and results. On retain, archive the plan with the spec under `specs/completed/`.
+Keep progress and results in `specs/active/<release>/plan.md`. Record scope, pins, and versions once, then update the relevant tasks with decisions and results. Run `spar-retain` in [closeout](05-github-release-and-closeout.md#retain-the-release-record) before proposing the release commit and push.
 
 When blocked, record the affected target and evidence in the plan. Explain the issue and options to the user. Continue independent work.
 

@@ -1,3 +1,5 @@
+> Archived release record using an older format. Do not reuse this workflow.
+
 # Handoff: assess - minecraft_26_4_pre_release_1
 
 ## Release

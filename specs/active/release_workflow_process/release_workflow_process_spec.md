@@ -74,7 +74,7 @@ Settled by the user. Treat these as fixed:
 6. Use the repository's build commands and `just publish-check`.
 7. Document the process in `Docs/release-and-upgrades-flow`. Preserve release records under `specs/completed/`.
 8. Tag format: `monorepo-<minecraft-target>-<YYYY-MM-DD>`.
-9. Keep phase progress and results in `specs/active/<release>/plan.md`. Archive it with the spec on retain.
+9. Keep phase progress and results in `specs/active/<release>/plan.md`. After verifying publish results, run `spar-retain` to archive it with the spec before proposing the release commit and push.
 10. Hotfix: a release that only bumps `mod_version` and the matching `CHANGELOG.md` entry skips assessment when the Minecraft target and loader pins are unchanged. It still validates the release build and runs the usual publish preflight. Publishing still requires explicit approval.
 11. When the Fabric and NeoForge Minecraft pins differ, the `<minecraft-target>` in the tag uses both, joined, for example `monorepo-26.4-snapshot-10+26.3-<YYYY-MM-DD>`. When the pins match, use the single target.
 12. The `<YYYY-MM-DD>` in the tag is the publish date in America/Denver.

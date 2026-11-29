@@ -4,10 +4,10 @@
 SPAR workflow:
 - SPAR work is tracked in `specs/` (`active/` and `completed/`).
 - SPAR is the source of truth for planning, execution, and documentation.
-- When an active spec is complete, suggest running `spar-retain` to finalize documentation.
+- For completed specs, suggest running `spar-retain` as part of closeout before proposing the release commit and push.
 
 Failure handling:
-- If an approach fails or is unclear, do not switch to a less ideal approach. Stop, explain the issue, offer options and ask before proceeding.
+- If an approach fails and an ideal solution is unclear, do not switch to a less ideal approach. Stop, explain the issue, offer options and ask before proceeding.
 <!-- spar-kit:end -->
 
 ## Project Scope
@@ -18,5 +18,6 @@ Failure handling:
 
 ## Constraints
 - Do not publish unless explicitly requested
-- Do not change versioning or publishing config without approval
+- Do not change publishing config unless it is your approved task.
+- Get the user's explicit approval before changing the project guides, instructions, or workflows. If workflow changes are suggested, propose them to the user.
 - Use the repo-configured Java toolchain

@@ -39,7 +39,7 @@ Read the assigned guide and the relevant part of the release plan.
   - `02`: a hotfix updates `mod_version` and the matching changelog entry.
   - `03`: build each selected mod and loader pair locally. Test one client at a time and record the user's result before the next launch. Include the routine XP checks and the measured test reference.
   - `04`: upload approved targets with explicit platform commands. Keep publishing approval and the CurseForge dashboard check for ambiguous uploads.
-  - `05`: tag format from Task 1; one annotated tag per source commit; shared tag for same-commit mods; collision check; GitHub Release only on explicit request.
+  - `05`: retain before proposing the release commit and push. Use one annotated tag per source commit, check for collisions, and create a GitHub Release only on explicit request.
 - [x] **Task 5: Update the README.** Index the phase guides and explain the Git workflow, hotfix path, and release plan location.
 - [x] **Task 6: Validate.** Checked 20 relative links and anchors and verified the five guides, scoped commands, approval, and hotfix path. Dry-ran the client and publish recipes and checked whitespace with `git diff --check`.
 - [ ] **Task 7: Commit and report.** Use the [Git workflow](../../../Docs/release-and-upgrades-flow/README.md#git-workflow) for the commit and push.
@@ -57,4 +57,4 @@ Read the assigned guide and the relevant part of the release plan.
 
 - **Hotfix scope:** Use assessment whenever a Minecraft or loader pin changes.
 - **Guide consistency:** Keep the publish guide aligned with preflight behavior.
-- **Retain:** The plan moves to `specs/completed/` with the spec and keeps the verified tag and publication links.
+- **Retain:** Move the verified publication record to `specs/completed/` with the spec before proposing the release commit and push. Record any pending commit and tag details during Git closeout.

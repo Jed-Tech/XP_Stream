@@ -2,21 +2,23 @@
 
 ## Summary
 
-Trial upgrade of the `XP_Stream` monorepo (`xp_stream` and `saturation_regen`) to Minecraft 26.4 pre-release 2, using the merged flow in `Docs/release-and-upgrades-flow`. The target is 26.4 pre-release 2 only.
+Upgrade of the `XP_Stream` monorepo (`xp_stream` and `saturation_regen`) to Minecraft 26.4 pre-release 2, using `Docs/release-and-upgrades-flow`. The target is 26.4 pre-release 2 only.
 
-Fabric proceeds. NeoForge is deferred because no `net.neoforged:neoforge` runtime exists for 26.4 pre-release 2 (NeoForm `26.4-pre-2-1` is published; the NeoForge Maven index has no 26.4 artifacts). The NeoForge pins and its last published files stay as they are.
+Fabric shipped. NeoForge stayed deferred because no `net.neoforged:neoforge` runtime existed for 26.4 pre-release 2 (NeoForm `26.4-pre-2-1` was published; the NeoForge Maven index had no 26.4 artifacts). NeoForge pins and its last published files were left as they were.
 
-Each mod's shared `mod_version` is bumped once: `xp_stream` 1.1.11 and `saturation_regen` 1.0.6. The changelog entries say the update is for Fabric. Only the Fabric build is built, smoke-tested, and published, and only after Jeff's explicit approval.
+Each mod's shared `mod_version` was bumped once: `xp_stream` 1.1.11 and `saturation_regen` 1.0.6. Changelog entries are Fabric-only. Only Fabric was built, smoke-tested, and published.
+
+Shipped on 2026-11-29: both Fabric mods were smoke-tested and published to Modrinth and CurseForge with Jeff's approval. The release is tagged `monorepo-26.4-pre-2+26.3-2026-11-29` on `9cacaa0`. The closeout record commit is `e40eb96` on `main`.
 
 ## Problem
 
-The Fabric pin is still `26.4-pre-1`. Pre-release 2 is out and needs to be assessed, applied, built, and smoke-tested before any publish decision.
+The Fabric pin needed to move from `26.4-pre-1` to `26.4-pre-2`. Assess, apply, build, and smoke-test had to finish before publish.
 
-Known inputs from the assess:
+Known inputs from the assess, and how they settled:
 
-- Fabric Loader `0.20.1` is the current loader listed for `26.4-pre-2` on Fabric's version API.
-- Fabric API has no `26.4-pre-2` file. Latest 26.4 API is still `0.167.1+26.4`, tagged for `26.4-pre-1` only. These mods do not compile against Fabric API (`implementation` is commented out). Keep the pin and confirm client load in the smoke test.
-- Mojang's 26.4-pre-2 notes list a data pack bump to 128.2, a `#wall_side_shape_override` block tag, and 31 bug fixes. None listed touch XP orb pickup, Mending, hunger, saturation, exhaustion, or natural regeneration.
+- Fabric Loader `0.20.1` listed `26.4-pre-2`. Both Fabric clients loaded with it.
+- Fabric API had no `26.4-pre-2` file. The pin stayed `0.167.1+26.4`. These mods do not compile against Fabric API. Both clients still loaded.
+- Mojang's 26.4-pre-2 notes listed datapack 128.2, `#wall_side_shape_override`, and 31 bug fixes, none on XP, Mending, hunger, saturation, exhaustion, or natural regeneration. The XP and food smoke paths passed.
 
 ## Scope
 
@@ -69,8 +71,9 @@ Out of scope:
 6. Build, smoke-test, and publish only Fabric. Smoke tests run one client at a time, and the next launch waits for Jeff's recorded result.
 7. Keep CurseForge Fabric tags `minecraft-26-snapshots` / `26-4-snapshot` unless preflight fails.
 8. No GitHub Release unless later requested.
+9. Closeout tag uses both pins: `monorepo-26.4-pre-2+26.3-2026-11-29` on source commit `9cacaa0`. Work stayed on `main` (no PR).
+10. Phase records live in `plan.md`. No `handoff-*.md` files.
 
 ## Open Questions
 
-- **CurseForge file tags:** The 26.4-pre-1 uploads still need a dashboard check from the previous release. Re-check the catalog at publish time.
-- **Fabric API vs pre-2:** No Fabric API file lists `26.4-pre-2`. Confirm the development client still loads with `0.167.1+26.4` unused at compile, or switch if a dedicated API appears.
+None for this release. NeoForge remains deferred until a `net.neoforged:neoforge` runtime exists for the intended Minecraft target.

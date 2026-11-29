@@ -1,3 +1,5 @@
+> Archived release record using an older format. Do not reuse this workflow.
+
 # Implementation Plan - minecraft_26_4_pre_release_1
 
 <!-- Plan/act use specs/active/minecraft_26_4_pre_release_1/plan.md. After Retain: specs/completed/minecraft_26_4_pre_release_1/plan.md. -->
