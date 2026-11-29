@@ -15,6 +15,7 @@ For a hotfix, this phase only does step 3 (the `mod_version` bump and changelog 
 2. Review the affected loader builds and root property wiring so compilation and artifact naming use that loader's pin. Preserve the pins and descriptors for any deferred loader. Limit code changes to what the target requires.
 3. Bump `mod_version` in `mods/<mod>/gradle.properties` and add the matching `## [<mod_version>] - YYYY-MM-DD` entry to that mod's `CHANGELOG.md` in the same change. Under `### Changed`, state what players need to know. For example, “Updated for Minecraft 26.4 Snapshot 10 on Fabric.”
 4. Keep build output and smoke-test details in the validation handoff. The root changelog covers repository and tooling changes. Publishing tools and platform catalog tags belong in [Publish](04-publish.md).
+5. For a deferred loader, leave its pins and descriptors untouched. Its last published file stays on the platforms at the version it had before. A shared `mod_version` bump does not rebuild or republish it. The next upgrade of that loader uses the `mod_version` in effect at that time. Record the deferred variant in the handoff, so validation and publish skip it.
 
 ## Stop conditions
 

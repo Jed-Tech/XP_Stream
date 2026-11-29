@@ -14,8 +14,8 @@ Commands:
 - `just run-client <mod> <loader>` (Jeff runs or watches; agent launches one at a time)
 
 Smoke tests:
-- XP Stream: burst pickup, XP totals, Mending. For measured results use [`Docs/XPCollectionTest.md`](../../XPCollectionTest.md).
-- Saturation Regen: healing triggers below full hunger above threshold; natural regeneration gamerule respected.
+- XP Stream (routine): burst pickup, XP totals, Mending. Measured results: [`Docs/XPCollectionTest.md`](../../XPCollectionTest.md).
+- Saturation Regen (routine): eat when hungry and confirm healing still occurs. Record each check separately.
 
 Handoff fields (`reference/handoff-template.md`):
 - Exact JAR paths, mod versions, tested Minecraft and loader
