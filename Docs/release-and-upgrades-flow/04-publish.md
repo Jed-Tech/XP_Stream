@@ -27,6 +27,8 @@ Publishing requires explicit approval for the intended scope. Present the exact 
 
 `Approved by <name>: <mod> <version> <loader> <platform> <game tag> <channel>`
 
+For a deferred loader, publish only the loaders in scope. A deferred loader stays on the platforms at its previously published version, even though the shared `mod_version` changed. Leave its preflight out of the run, and state this in the approval line's scope.
+
 For a hotfix, the release build must be validated and the usual preflight must pass before this approval is requested. Publishing still requires approval.
 
 1. Use `just publish <mod> <loader> <platform>`. The runner checks the entire selected group before invoking any upload task. Publish the selected mods to **Modrinth first**, then to **CurseForge**. Within each platform, publish XP Stream before Saturation Regen when both are in scope. With `all`, the runner uploads NeoForge then Fabric for that mod.
