@@ -4,6 +4,12 @@ All notable changes to the **XP_Stream repository** (workspace, tooling, shared 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2026-11-28]
+
+### Changed
+- Consolidated release and upgrade documentation into [five phase guides](Docs/release-and-upgrades-flow/README.md), each with a handoff and a one-retry recovery rule.
+- Put publishing tool reviews, Modrinth and CurseForge preflight checks, and upload verification in the publish guide. Clarified that per-mod changelog entries are updated alongside version bumps.
+
 ## [2026-09-25]
 
 ### Changed

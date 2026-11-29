@@ -25,9 +25,7 @@ Product-facing docs live next to each mod. Workspace docs live at the repo root.
 | `mods/<mod_id>/README.md` | Player-facing mod documentation |
 | `mods/<mod_id>/CHANGELOG.md` | Per-mod release history and release note source |
 | `mods/<mod_id>/gradle.properties` | Per-mod metadata, version, and publish IDs |
-| `Docs/publishing.md` | Publishing workflow and raw task paths |
-| `Docs/release_checklist.md` | Operator release checklist |
-| `Docs/github_release.md` | GitHub release automation |
+| [Release and upgrade flow](release-and-upgrades-flow/README.md) | Upgrade, validation, publishing, and GitHub release guides |
 
 ## Build Model
 
@@ -47,27 +45,11 @@ Common commands:
 
 ## Publishing Model
 
-Publishing is manual/local.
-
-For `xp_stream`:
-
-- Modrinth publishes one version per loader.
-- CurseForge publishes one file per loader.
-- GitHub release metadata is handled separately.
-
-Current CurseForge strategy for `xp_stream`:
-
-- NeoForge uses the plugin's ModDevGradle integration.
-- Fabric uses a manual CurseForge publication that derives the Minecraft game-version metadata from `fabric_minecraft_version`.
-
-This split exists because the current Fabric Loom integration in `curseforge-publish` expects a `remapJar` task, while this repo's unobfuscated Fabric setup does not use `remapJar`.
+Publishing is manual. Each mod has one JAR per loader on each platform. See the [publishing tools reference](release-and-upgrades-flow/reference/publishing-tools.md) for platform and loader wiring.
 
 ## Release Notes Model
 
-- Before publishing or creating a GitHub release, add or update the matching `## [<mod_version>]` section in `mods/<mod_id>/CHANGELOG.md`.
-- Modrinth and CurseForge use that per-mod changelog entry as release notes.
-- `just github-release <mod>` uses the same per-mod changelog entry for the GitHub release body.
-- Root `CHANGELOG.md` is not used for mod release notes.
+Modrinth, CurseForge, and GitHub use the matching version section from the per-mod changelog. Update it when [applying an upgrade](release-and-upgrades-flow/02-apply-upgrade.md).
 
 ## Mod Status
 
@@ -86,4 +68,4 @@ This split exists because the current Fabric Loom integration in `curseforge-pub
 
 - Some CurseForge metadata may still require manual review after upload.
 - Future Minecraft version bumps should continue to update the root pins first, then mod versions and changelogs as needed.
-- See `Docs/curseforge_publish_fix_plan.md` for the reasoning behind the current mixed CurseForge setup.
+- See the [completed CurseForge plan](../specs/completed/curseforge_publish_fix_plan.md) for the history of the mixed CurseForge setup.

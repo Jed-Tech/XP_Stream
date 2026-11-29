@@ -39,7 +39,7 @@
 - Use `just publish-check <mod> [loader]` to validate publishing prerequisites without uploading anything.
 - Use `just publish <mod>` for **both** loaders (Modrinth + CurseForge for Fabric and NeoForge). Use `just publish <mod> fabric` or `just publish <mod> neoforge` for a **single-loader** publish.
 - `just saturation-regen-publish-check` / `just saturation-regen-publish` follow the same pattern as `xp_stream` once `mods/saturation_regen/gradle.properties` has Modrinth and CurseForge project IDs.
-- See `Docs/publishing.md` for publishing details and `Docs/release_checklist.md` for the operator checklist.
+- See the [publish phase](release-and-upgrades-flow/04-publish.md) for the operator workflow.
 
 ## Maintaining the justfile
 - Validate Gradle task paths before adding new wrappers.

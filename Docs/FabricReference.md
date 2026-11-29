@@ -65,19 +65,8 @@ If Fabric build or run breaks after a version bump:
 4. inspect generated sources and current loader metadata
 5. update mixin targets only when the code actually moved
 
-If Fabric publishing breaks:
-
-1. check `mods/<mod_id>/publishFabric/build.gradle`
-2. confirm `MODRINTH_TOKEN` and `CURSEFORGE_TOKEN`
-3. verify `modrinth_project_id` and `curseforge_project_id`
-4. verify the changelog has the matching `## [<mod_version>]` entry
-
 ## Publishing Note
 
 For `xp_stream`, Fabric CurseForge publishing is currently a manual publication path rather than the plugin's implicit Fabric Loom integration. That is intentional for the current unobfuscated setup.
 
-See:
-
-- `Docs/publishing.md`
-- `Docs/release_checklist.md`
-- `Docs/curseforge_publish_fix_plan.md`
+See the [publish phase](release-and-upgrades-flow/04-publish.md) for review, preflight, and troubleshooting.

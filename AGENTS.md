@@ -16,6 +16,7 @@ Failure handling:
 - Multi-mod Minecraft workspace
 - Mods: `xp_stream`, `saturation_regen`
 - Loaders: `fabric`, `neoforge`
+- Release and upgrade tasks: use the guide for your assigned phase in [Docs/release-and-upgrades-flow](Docs/release-and-upgrades-flow/README.md).
 
 ## Constraints
 - Do not publish unless explicitly requested

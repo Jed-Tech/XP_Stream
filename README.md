@@ -42,4 +42,4 @@ See [Docs/justfile.md](Docs/justfile.md) for more detail.
 - **XP Stream** -- [mods/xp_stream/CHANGELOG.md](mods/xp_stream/CHANGELOG.md).
 - **Saturation Regen** -- [mods/saturation_regen/CHANGELOG.md](mods/saturation_regen/CHANGELOG.md).
 
-Release automation and publishing are documented in [Docs/publishing.md](Docs/publishing.md), [Docs/release_checklist.md](Docs/release_checklist.md), and [Docs/github_release.md](Docs/github_release.md).
+See the [release and upgrade flow](Docs/release-and-upgrades-flow/README.md) for version upgrades, validation, and publishing.
