@@ -5,6 +5,11 @@ All notable changes to **XP Stream** (the mod) are documented in this file. Entr
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.12] - 2026-12-06
+
+### Changed
+- Updated for Minecraft 26.4 Release Candidate 1 on Fabric.
+
 ## [1.1.11] - 2026-11-29
 
 ### Changed

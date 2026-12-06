@@ -4,6 +4,11 @@ All notable changes to the **XP_Stream repository** (workspace, tooling, shared 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2026-12-06]
+
+### Changed
+- Bumped Fabric Loom to `1.19.7` and the Gradle wrapper to `9.8.2` so Fabric can set up Minecraft `26.4-rc-1` (LWJGL `3.4.3-mojang`).
+
 ## [2026-11-28]
 
 ### Changed
