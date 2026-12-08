@@ -30,9 +30,10 @@ Product-facing docs live next to each mod. Workspace docs live at the repo root.
 ## Build Model
 
 - The repo uses one shared Gradle workspace.
-- Root `gradle.properties` pins Fabric and NeoForge Minecraft versions independently for the branch. The current pins are Fabric `26.4-rc-1` and NeoForge `26.3`.
+- Root `gradle.properties` pins Fabric and NeoForge Minecraft and loader toolchain versions independently for the branch. Look there for current pins, not this brief.
 - Each mod keeps its own `mod_version` in `mods/<mod_id>/gradle.properties`.
-- `just` is the preferred command entrypoint for normal work.
+- Workspace and per-mod `CHANGELOG.md` files record what those versions were at each change.
+- `just` is the preferred command entrypoint for normal work; the justfile lists current recipes.
 
 Common commands:
 
