@@ -32,8 +32,8 @@ In scope:
 - Fabric pin moves from `26.4-pre-2` to `26.4-rc-1` (`fabric_minecraft_version`). Fabric Loader stays `0.20.1`. Fabric API moves from `0.167.1+26.4` to `0.169.0+26.4`.
 - Shared `mod_version` bump, once per mod: `xp_stream` 1.1.11 to 1.1.12, and `saturation_regen` 1.0.6 to 1.0.7.
 - Changelog entries for both mods, worded for Minecraft 26.4 Release Candidate 1 on Fabric.
-- Fabric builds of both mods on 26.4-rc-1, and a one-client-at-a-time smoke test on Fabric, with Jeff recording each result.
-- Fabric-only publish to Modrinth and CurseForge, and the closeout tag, each only after Jeff's explicit approval.
+- Fabric builds of both mods on 26.4-rc-1, and a one-client-at-a-time smoke test on Fabric, with jedtech recording each result.
+- Fabric-only publish to Modrinth and CurseForge, and the closeout tag, each only after jedtech's explicit approval.
 
 ## Out of Scope
 
@@ -46,12 +46,12 @@ In scope:
 
 ## Constraints
 
-- Publish, upload, and tag steps each need Jeff's explicit approval.
-- The shared `mod_version` bump needs Jeff's approval before apply (`AGENTS.md`).
+- Publish, upload, and tag steps each need jedtech's explicit approval.
+- The shared `mod_version` bump needs jedtech's approval before apply (`AGENTS.md`).
 - NeoForge pins (`neoforge_minecraft_version=26.3`, `neoforge_version=26.3.0.16-beta`, `neoforge_dependency_minimum`) and NeoForge metadata do not change.
 - Java 25 from the repo-configured toolchain (`org.gradle.java.home`).
 - Do not modify `specs/completed/` during the change itself (this retain archives into it).
-- Work on `main` and push to `origin/main` unless Jeff names another branch.
+- Work on `main` and push to `origin/main` unless jedtech names another branch.
 
 ## Success Criteria
 
@@ -62,21 +62,21 @@ In scope:
 5. The packaged `fabric.mod.json` keeps `depends.minecraft` at `>=26.4-alpha.10 <26.5-`. Runtime acceptance of 26.4-rc-1 is confirmed in the smoke test. Any change to that range is recorded as a decision with its evidence.
 6. The NeoForge pins and `neoforge.mods.toml` are unchanged in `git diff`. No NeoForge JAR is built or published by this change.
 7. Both changelogs have a `## [<version>] - 2026-12-06` entry with `### Changed` naming Minecraft 26.4 Release Candidate 1 on Fabric.
-8. Jeff records a pass or fail for each Fabric mod's smoke test, with one client launched at a time. For `xp_stream`, the checks are XP burst pickup, XP totals, and Mending. For `saturation_regen`, the check is eat-when-hungry healing. These are recorded separately.
+8. jedtech records a pass or fail for each Fabric mod's smoke test, with one client launched at a time. For `xp_stream`, the checks are XP burst pickup, XP totals, and Mending. For `saturation_regen`, the check is eat-when-hungry healing. These are recorded separately.
 9. Assess, apply, validate, and publish results and approval live in `plan.md`. No `handoff-*.md` files.
 10. After an approved publish: Modrinth has `xp_stream` 1.1.12 and `saturation_regen` 1.0.7 for `26.4-rc-1`, Fabric. CurseForge Fabric uploads use the catalog tags recorded in the plan.
 
 ## Decisions
 
 1. Target is Minecraft 26.4 Release Candidate 1 only (`26.4-rc-1`). Pre-release 3 is not a separate pin; its notes were reviewed as skipped upstream.
-2. Fabric proceeds on 26.4-rc-1 with Fabric Loader `0.20.1` and Fabric API `0.169.0+26.4`. Loom is `1.19.7` (required; 1.18.2 cannot set up 26.4-rc-1). Gradle wrapper is `9.8.2` (Loom 1.19.7 requires `>=9.8.0`; 9.8.2 is the 9.8 patch line). Approved by Jeff on 2026-12-06.
+2. Fabric proceeds on 26.4-rc-1 with Fabric Loader `0.20.1` and Fabric API `0.169.0+26.4`. Loom is `1.19.7` (required; 1.18.2 cannot set up 26.4-rc-1). Gradle wrapper is `9.8.2` (Loom 1.19.7 requires `>=9.8.0`; 9.8.2 is the 9.8 patch line). Approved by jedtech on 2026-12-06.
 3. NeoForge is deferred. Its pins (`26.3`, `26.3.0.16-beta`) stay unchanged. The NeoForge download stays at its previously published version.
-4. Each mod's shared `mod_version` is bumped once: `xp_stream` 1.1.12 and `saturation_regen` 1.0.7. Fabric and NeoForge share one version string in source, but NeoForge is not rebuilt, so only Fabric carries the new version. Approved by Jeff on 2026-12-06.
+4. Each mod's shared `mod_version` is bumped once: `xp_stream` 1.1.12 and `saturation_regen` 1.0.7. Fabric and NeoForge share one version string in source, but NeoForge is not rebuilt, so only Fabric carries the new version. Approved by jedtech on 2026-12-06.
 5. Changelog entries are Fabric-only and name Minecraft 26.4 Release Candidate 1.
-6. Build, smoke-test, and publish only Fabric. Smoke tests run one client at a time, and the next launch waits for Jeff's recorded result.
+6. Build, smoke-test, and publish only Fabric. Smoke tests run one client at a time, and the next launch waits for jedtech's recorded result.
 7. Keep CurseForge Fabric tags `minecraft-26-snapshots` / `26-4-snapshot` unless preflight fails.
 8. No GitHub Release unless later requested.
-9. Closeout follows `Docs/release-and-upgrades-flow/05-github-release-and-closeout.md`: one annotated `monorepo-*` tag per published source commit. Pins differ. The tag is `monorepo-26.4-rc-1+26.3-2026-12-06` on `77a5fc8`, pushed after Jeff approved. A GitHub Release is only on explicit request and was not requested. Apply work stayed on `main` (no PR). This retain is a PR because Jeff asked for one.
+9. Closeout follows `Docs/release-and-upgrades-flow/05-github-release-and-closeout.md`: one annotated `monorepo-*` tag per published source commit. Pins differ. The tag is `monorepo-26.4-rc-1+26.3-2026-12-06` on `77a5fc8`, pushed after jedtech approved. A GitHub Release is only on explicit request and was not requested. Apply work stayed on `main` (no PR). This retain is a PR because jedtech asked for one.
 10. Phase records live in `plan.md`. No `handoff-*.md` files.
 11. Modrinth listings for these files are `release` (not `beta`) and also list game version `26.4-rc-2`. The repo pin stays `26.4-rc-1`. No extra artifact was produced for RC 2.
 

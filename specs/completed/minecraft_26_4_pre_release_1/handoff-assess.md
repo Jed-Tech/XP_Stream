@@ -34,4 +34,4 @@ Minecraft target for the tag: 26.4-pre-1 (Fabric only, so single target)
 - Apply: `Docs/release-and-upgrades-flow/checklists/02-apply.md`
 
 ## Approval
-- Gate A approved by Jeff (Fabric-only version bumps, NeoForge deferred). Recorded in the spec's Decisions.
+- Gate A approved by jedtech (Fabric-only version bumps, NeoForge deferred). Recorded in the spec's Decisions.

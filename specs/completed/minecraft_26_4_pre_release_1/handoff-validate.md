@@ -24,16 +24,16 @@ Minecraft target for the tag: 26.4-pre-1
 ## Results
 - Build: pass for both (Gradle `:fabric:build`).
 - JAR metadata: pass for both (version, range).
-- Smoke test `xp_stream` Fabric client on 26.4-pre-1: PASS, reported by Jeff. Covers load, burst pickup, XP totals, and Mending. Run with `just xp-stream-fabric-client`.
+- Smoke test `xp_stream` Fabric client on 26.4-pre-1: PASS, reported by jedtech. Covers load, burst pickup, XP totals, and Mending. Run with `just xp-stream-fabric-client`.
 - Runtime acceptance of 26.4-pre-1 by the `>=26.4-alpha.10 <26.5-` range: confirmed by the `xp_stream` client load.
-- Smoke test `saturation_regen` Fabric client on 26.4-pre-1: PASS, reported by Jeff. Test: eat when hungry and confirm healing still occurs. Run with `just saturation-regen-fabric-client`. Only this eat-when-hungry healing check was reported; the threshold and gamerule checks were not reported as run.
+- Smoke test `saturation_regen` Fabric client on 26.4-pre-1: PASS, reported by jedtech. Test: eat when hungry and confirm healing still occurs. Run with `just saturation-regen-fabric-client`. Only this eat-when-hungry healing check was reported; the threshold and gamerule checks were not reported as run.
 
 ## Unverified or deferred
 - NeoForge, both mods: deferred, not built, not run.
-- CurseForge Fabric type and slug: public pages inconclusive. Simple Voice Chat's 26.4-pre-1 Fabric file lists `26.4-snapshot`, consistent with the current slug. Fabric API's 26.4-pre-1 file lists `26.1-snapshot`. Jeff to confirm on the dashboard before publish. Not a gate for the smoke tests.
+- CurseForge Fabric type and slug: public pages inconclusive. Simple Voice Chat's 26.4-pre-1 Fabric file lists `26.4-snapshot`, consistent with the current slug. Fabric API's 26.4-pre-1 file lists `26.1-snapshot`. jedtech to confirm on the dashboard before publish. Not a gate for the smoke tests.
 
 ## Next phase
-- Local smoke tests complete for both Fabric mods. Next: CurseForge Fabric catalog check, then an explicit publish approval from Jeff. Publish is not started.
+- Local smoke tests complete for both Fabric mods. Next: CurseForge Fabric catalog check, then an explicit publish approval from jedtech. Publish is not started.
 
 ## Approval
 - Not applicable yet.

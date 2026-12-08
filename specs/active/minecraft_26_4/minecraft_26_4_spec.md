@@ -10,7 +10,7 @@ This is the **next change after** shipped `minecraft_26_4_rc_1`. RC1 Fabric file
 
 **One combined 26.4 release for Fabric and NeoForge.** Both loader gates are true. One shared `mod_version` bump per mod covers both loaders: `xp_stream` **1.1.13**, `saturation_regen` **1.0.8**. There is no 1.1.14 or 1.0.9. One changelog entry per version names Minecraft 26.4 on Fabric and NeoForge. Publish is one pass per mod (Fabric, then NeoForge). One closeout tag: `monorepo-26.4-<YYYY-MM-DD>`.
 
-Both mods ship publicly on Fabric and NeoForge. Publish, upload, and tag still need Jeff's explicit approval. GitHub Releases are not requested.
+Both mods ship publicly on Fabric and NeoForge. Publish, upload, and tag still need jedtech's explicit approval. GitHub Releases are not requested.
 
 ## Problem
 
@@ -86,15 +86,15 @@ Both `xp_stream` and `saturation_regen` are public NeoForge 26.4 releases. [Docs
 - Separate Bump B versioning (`1.1.14` / `1.0.9`) or an A-then-B ship sequence.
 - Later 26.4 hotfixes, 26.5, or other Minecraft lines.
 - Gameplay, mixin, or feature work unless smoke-testing finds a regression that needs it.
-- GitHub Releases unless Jeff requests one during closeout.
+- GitHub Releases unless jedtech requests one during closeout.
 - Changing `specs/completed/`, `scripts/`, skill files, or project guides, including `Docs/technicalBrief.md`.
 - Publishing without the recorded approval line in `plan.md`.
 
 ## Constraints
 
 - Follow [Docs/release-and-upgrades-flow](../../../Docs/release-and-upgrades-flow/README.md). Assess both loaders, apply both pins in this change, validate all four pairs, then publish Fabric then NeoForge per mod. Run `spar-retain` as closeout after the combined publish and tag.
-- Git: work on `main` and push to `origin/main` unless Jeff names another branch.
-- Publish, upload, and tag each need Jeff's explicit approval. Record `Approved by <name>: <mod> <version> <loader> <platform> <game tag> <channel>` in `plan.md` before any upload command.
+- Git: work on `main` and push to `origin/main` unless jedtech names another branch.
+- Publish, upload, and tag each need jedtech's explicit approval. Record `Approved by <name>: <mod> <version> <loader> <platform> <game tag> <channel>` in `plan.md` before any upload command.
 - Shared `mod_version` is `xp_stream` **1.1.13** and `saturation_regen` **1.0.8** for both loaders.
 - Keep Fabric and NeoForge pins in independent properties; both are updated in this combined release.
 - Java 25 from the repo-configured toolchain (`org.gradle.java.home`). PowerShell-compatible commands. Prefer `just` when a recipe exists; the validate guide's per-pair Gradle build is the required build command.
@@ -125,7 +125,7 @@ Both `xp_stream` and `saturation_regen` are public NeoForge 26.4 releases. [Docs
    - `saturation_regen-neoforge-26.4-1.0.8.jar`
 
    Packaged `fabric.mod.json` has those versions and `depends.minecraft` `>=26.4-alpha.10 <26.5-` (or the range recorded as a decision). Packaged NeoForge descriptors match the NeoForge pins.
-7. **Smoke tests**, one client at a time; record Jeff's result before the next launch:
+7. **Smoke tests**, one client at a time; record jedtech's result before the next launch:
    - `just run-client xp_stream fabric`: XP burst pickup, XP totals, Mending. Runtime must accept `26.4`.
    - `just run-client saturation_regen fabric`: eat-when-hungry healing.
    - `just run-client xp_stream neoforge`: XP burst pickup, XP totals, Mending.
@@ -137,7 +137,7 @@ Both `xp_stream` and `saturation_regen` are public NeoForge 26.4 releases. [Docs
 
 1. **Relation to RC1.** Next change after shipped `minecraft_26_4_rc_1`. Do not supersede, continue, edit, or retain that spec from this folder. Baseline is RC1 on `main`.
 2. **Target.** Stable Minecraft `26.4` only. No separate RC2 pin. RC2 notes are in-scope for assess.
-3. **One combined release.** Fabric and NeoForge 26.4 ship together as one drop. Both gates were true on 2026-12-08. Jeff 2026-12-08: single version bump, one changelog entry per mod covering both loaders, one publish pass per mod (Fabric then NeoForge), one tag `monorepo-26.4-<YYYY-MM-DD>`.
+3. **One combined release.** Fabric and NeoForge 26.4 ship together as one drop. Both gates were true on 2026-12-08. jedtech 2026-12-08: single version bump, one changelog entry per mod covering both loaders, one publish pass per mod (Fabric then NeoForge), one tag `monorepo-26.4-<YYYY-MM-DD>`.
 4. **Flow.** Assess both loaders, apply both pins, validate all four pairs ([03-validate.md](../../../Docs/release-and-upgrades-flow/03-validate.md) then `just run-client`), publish with 04-publish.md (`just publish-check` / `just publish` with an explicit loader), close out with 05 (one `monorepo-26.4-<YYYY-MM-DD>` tag; GitHub Release only on request; `spar-retain` after this drop).
 5. **Fabric declared range.** Keep `>=26.4-alpha.10 <26.5-` unless `26.4` is rejected at client load.
 6. **Mappings / Loom.** No Yarn/mappings pin. Keep Loom `1.19.7` unless setup fails.
@@ -145,9 +145,9 @@ Both `xp_stream` and `saturation_regen` are public NeoForge 26.4 releases. [Docs
 8. **`saturation_regen` NeoForge is a public 26.4 release**, same as `xp_stream`. `Docs/technicalBrief.md` is stale on this. Do not edit that doc in this change.
 9. **CurseForge catalog.** If preflight requires a 26.4 release slug, changing `curseforge_fabric_game_version_type` and `curseforge_fabric_game_version_slug` is approved. Changing the NeoForge equivalent mapping (today derived from `neoforge_minecraft_version` as `minecraft-26-4` / `26-4`) is approved if preflight requires it.
 10. **Fabric API pin.** Do not pin a version in this spec. At apply, pick the build Fabric recommends then and record it in `plan.md` (`0.169.2+26.4` recorded 2026-12-08).
-11. **Git.** Apply on `main` to `origin/main` unless Jeff names another branch ([flow README](../../../Docs/release-and-upgrades-flow/README.md#git-workflow)).
-12. **No GitHub Release** unless Jeff requests one.
-13. **NeoForge runtime.** Target `net.neoforged:neoforge` **`26.4.0.0-beta`**. Jeff 2026-12-08: this artifact satisfies the NeoForge gate. Newest 26.3 build `26.3.0.119` is not the 26.4 pin.
+11. **Git.** Apply on `main` to `origin/main` unless jedtech names another branch ([flow README](../../../Docs/release-and-upgrades-flow/README.md#git-workflow)).
+12. **No GitHub Release** unless jedtech requests one.
+13. **NeoForge runtime.** Target `net.neoforged:neoforge` **`26.4.0.0-beta`**. jedtech 2026-12-08: this artifact satisfies the NeoForge gate. Newest 26.3 build `26.3.0.119` is not the 26.4 pin.
 
 ## Open Questions
 

@@ -16,16 +16,16 @@ Status: Complete for apply, Fabric build, and platform publish. NeoForge deferre
 3. Build the Fabric variants of both mods with targeted tasks, not `just build`, which also builds NeoForge.
 4. Verify JAR names and the packaged `fabric.mod.json`.
 5. Update `plan.md`, then commit and push to `origin/main`.
-6. Smoke test one client at a time with Jeff. Then publish Fabric only, with Jeff's approval, and close out with the `monorepo-*` tag.
+6. Smoke test one client at a time with jedtech. Then publish Fabric only, with jedtech's approval, and close out with the `monorepo-*` tag.
 
 ## Execution Constraints
 
-- Publish, upload, and tag steps each need Jeff's explicit approval.
+- Publish, upload, and tag steps each need jedtech's explicit approval.
 - No edits to NeoForge pins or `neoforge.mods.toml`. No NeoForge build.
 - No edits to `specs/completed/`, `scripts/`, or skill files during the change itself.
 - Use `.\gradlew.bat` with the Java 25 toolchain. PowerShell syntax only.
-- Launch one client at a time. The next launch waits for Jeff's recorded result.
-- Do not bump `mod_version` until Gate A is approved. Approved by Jeff on 2026-12-06.
+- Launch one client at a time. The next launch waits for jedtech's recorded result.
+- Do not bump `mod_version` until Gate A is approved. Approved by jedtech on 2026-12-06.
 
 ## Pins (assess)
 
@@ -58,9 +58,9 @@ Status: Complete for apply, Fabric build, and platform publish. NeoForge deferre
 
 ## Applied (2026-12-06)
 
-Approved by Jeff: Fabric-only version bumps (`xp_stream` 1.1.12, `saturation_regen` 1.0.7) and deferred NeoForge.
+Approved by jedtech: Fabric-only version bumps (`xp_stream` 1.1.12, `saturation_regen` 1.0.7) and deferred NeoForge.
 
-Applied pins: `fabric_minecraft_version=26.4-rc-1`, `fabric_loader_version=0.20.1`, `fabric_api_version=0.169.0+26.4`. Loom `1.18.2` failed Minecraft setup on 26.4-rc-1 (`NumberFormatException: "3-mojang"` in `LibraryContext.supportsJava19OrLater`). Bumped `settings.gradle` Loom pin to `1.19.7` (PR #1683, “Fixes 26.4-pre3”). Gradle wrapper bumped `9.7.1` → `9.8.2` (Jeff approved 2026-12-06). NeoForge pins unchanged. `fabric.mod.json` ranges unchanged (`>=26.4-alpha.10 <26.5-`). No NeoForge descriptor or pin edits.
+Applied pins: `fabric_minecraft_version=26.4-rc-1`, `fabric_loader_version=0.20.1`, `fabric_api_version=0.169.0+26.4`. Loom `1.18.2` failed Minecraft setup on 26.4-rc-1 (`NumberFormatException: "3-mojang"` in `LibraryContext.supportsJava19OrLater`). Bumped `settings.gradle` Loom pin to `1.19.7` (PR #1683, “Fixes 26.4-pre3”). Gradle wrapper bumped `9.7.1` → `9.8.2` (jedtech approved 2026-12-06). NeoForge pins unchanged. `fabric.mod.json` ranges unchanged (`>=26.4-alpha.10 <26.5-`). No NeoForge descriptor or pin edits.
 
 Changelogs: `mods/xp_stream/CHANGELOG.md` `## [1.1.12] - 2026-12-06`; `mods/saturation_regen/CHANGELOG.md` `## [1.0.7] - 2026-12-06`.
 
@@ -79,16 +79,16 @@ Pairs to test: `xp_stream` Fabric; `saturation_regen` Fabric. Deferred: both mod
 
 Publishing tools: Minotaur `2.10.0` and CurseForge Publish `0.11.0` (unchanged from `settings.gradle`). No plugin pin change.
 
-Jeff stated that the RC1 builds were already published to Modrinth and CurseForge before this retain. Modrinth was verified from the public API on 2026-12-08. CurseForge was not re-checked from an author dashboard in this retain.
+jedtech stated that the RC1 builds were already published to Modrinth and CurseForge before this retain. Modrinth was verified from the public API on 2026-12-08. CurseForge was not re-checked from an author dashboard in this retain.
 
 ### Smoke test
 
-Per-check pass/fail lines were not written into this plan before closeout. Jeff requested retain and stated the change is complete and the RC1 files are published. `just run-client` was not re-run during retain (no desktop client in this environment). Runtime acceptance of `26.4-rc-1` is consistent with the published Fabric files listing that game version.
+Per-check pass/fail lines were not written into this plan before closeout. jedtech requested retain and stated the change is complete and the RC1 files are published. `just run-client` was not re-run during retain (no desktop client in this environment). Runtime acceptance of `26.4-rc-1` is consistent with the published Fabric files listing that game version.
 
 | Variant | Tested game | Result | Checks | Tester |
 | --- | --- | --- | --- | --- |
-| xp_stream fabric | 26.4-rc-1 | not transcribed | load, burst pickup, XP totals, Mending | Jeff (stated complete; details not in plan) |
-| saturation_regen fabric | 26.4-rc-1 | not transcribed | eat-when-hungry healing | Jeff (stated complete; details not in plan) |
+| xp_stream fabric | 26.4-rc-1 | not transcribed | load, burst pickup, XP totals, Mending | jedtech (stated complete; details not in plan) |
+| saturation_regen fabric | 26.4-rc-1 | not transcribed | eat-when-hungry healing | jedtech (stated complete; details not in plan) |
 
 ### Preflight
 
@@ -100,21 +100,21 @@ Per-check pass/fail lines were not written into this plan before closeout. Jeff 
 | --- | --- | --- | --- |
 | xp_stream 1.1.12 | Modrinth | listed | version `Gy2BmXHN`, https://modrinth.com/project/QZqv3OuH/version/Gy2BmXHN — games `26.4-rc-1` and `26.4-rc-2`, loader fabric, **release**, file `xp_stream-fabric-26.4-rc-1-1.1.12.jar` |
 | saturation_regen 1.0.7 | Modrinth | listed | version `SuHIOmWe`, https://modrinth.com/project/tVSBFigM/version/SuHIOmWe — games `26.4-rc-1` and `26.4-rc-2`, loader fabric, **release**, file `saturation_regen-fabric-26.4-rc-1-1.0.7.jar` |
-| xp_stream 1.1.12 | CurseForge | listed (Jeff) | project 1411450; catalog tags `minecraft-26-snapshots` / `26-4-snapshot` |
-| saturation_regen 1.0.7 | CurseForge | listed (Jeff) | project 1504958; catalog tags `minecraft-26-snapshots` / `26-4-snapshot` |
+| xp_stream 1.1.12 | CurseForge | listed (jedtech) | project 1411450; catalog tags `minecraft-26-snapshots` / `26-4-snapshot` |
+| saturation_regen 1.0.7 | CurseForge | listed (jedtech) | project 1504958; catalog tags `minecraft-26-snapshots` / `26-4-snapshot` |
 
 ### Closeout
 
 Follows `Docs/release-and-upgrades-flow/05-github-release-and-closeout.md`.
 
 - Retain: this folder is archived to `specs/completed/minecraft_26_4_rc_1/` (this change).
-- Tag: `monorepo-26.4-rc-1+26.3-2026-12-06`, annotated, on `77a5fc8`. Collision check: no local or remote tag with that name before create (`git tag -l "monorepo-*"` and `git ls-remote --tags origin`). Jeff approved the tag push on 2026-12-08. Remote peeled object is `77a5fc81fe7d99af0fa52d4fb268253d0cdcd855`.
+- Tag: `monorepo-26.4-rc-1+26.3-2026-12-06`, annotated, on `77a5fc8`. Collision check: no local or remote tag with that name before create (`git tag -l "monorepo-*"` and `git ls-remote --tags origin`). jedtech approved the tag push on 2026-12-08. Remote peeled object is `77a5fc81fe7d99af0fa52d4fb268253d0cdcd855`.
 - GitHub Release: **not requested.** Not created.
-- README Git workflow: apply work stayed on `main`. This retain is a PR because Jeff asked for one.
+- README Git workflow: apply work stayed on `main`. This retain is a PR because jedtech asked for one.
 
 ## Tasks
 
-- [x] **Task 1: Gate A.** Jeff approved Fabric-only bumps and deferred NeoForge on 2026-12-06.
+- [x] **Task 1: Gate A.** jedtech approved Fabric-only bumps and deferred NeoForge on 2026-12-06.
 - [x] **Task 2: Apply Fabric pin.** Root `gradle.properties`: `fabric_minecraft_version=26.4-rc-1`. Loader `0.20.1`, API `0.169.0+26.4`. NeoForge lines unchanged.
 - [x] **Task 3: Bump shared mod versions.** `mods/xp_stream/gradle.properties` to `1.1.12`, `mods/saturation_regen/gradle.properties` to `1.0.7`.
 - [x] **Task 4: Add Fabric-only changelog entries.** `## [1.1.12] - 2026-12-06` and `## [1.0.7] - 2026-12-06`, each with `### Changed` "Updated for Minecraft 26.4 Release Candidate 1 on Fabric."
@@ -122,27 +122,27 @@ Follows `Docs/release-and-upgrades-flow/05-github-release-and-closeout.md`.
 - [x] **Task 6: Verify JARs.** `xp_stream-fabric-26.4-rc-1-1.1.12.jar` and `saturation_regen-fabric-26.4-rc-1-1.0.7.jar`. Both `depends.minecraft` `>=26.4-alpha.10 <26.5-`.
 - [x] **Task 7: Update `plan.md`** after apply, validate, and publish. Apply, publish, and retain recorded. Per-check smoke lines were never filled in before closeout.
 - [x] **Task 8: Commit and push.** Source `77a5fc8` on `main`. Retain is a separate PR.
-- [x] **Task 9: Smoke test, one client at a time (Jeff).** Not transcribed into this plan. Jeff stated the change is complete.
+- [x] **Task 9: Smoke test, one client at a time (jedtech).** Not transcribed into this plan. jedtech stated the change is complete.
   1. [x] `just run-client xp_stream fabric`: details not in plan (see Publish / Smoke test).
   2. [x] `just run-client saturation_regen fabric`: details not in plan (see Publish / Smoke test).
 - [x] **Task 10: CurseForge catalog check** at publish time. Tags remain `minecraft-26-snapshots` / `26-4-snapshot`. Not re-run during retain.
-- [x] **Task 11: Stop for publish decision.** Jeff approved and published the Fabric set.
-- [x] **Task 12: Publish Fabric.** Modrinth verified via API on 2026-12-08. CurseForge confirmed by Jeff.
-- [x] **Task 13: Closeout tag** annotated `monorepo-26.4-rc-1+26.3-2026-12-06` on `77a5fc8`. Pushed to origin after Jeff approved. GitHub Release was not requested and was not created.
+- [x] **Task 11: Stop for publish decision.** jedtech approved and published the Fabric set.
+- [x] **Task 12: Publish Fabric.** Modrinth verified via API on 2026-12-08. CurseForge confirmed by jedtech.
+- [x] **Task 13: Closeout tag** annotated `monorepo-26.4-rc-1+26.3-2026-12-06` on `77a5fc8`. Pushed to origin after jedtech approved. GitHub Release was not requested and was not created.
 
 ## Validation Strategy
 
 - Fabric builds of both mods succeeded under Java 25 (Task 5), recorded at apply time.
 - JAR names and `fabric.mod.json` values match Success Criteria 4 and 5 (Task 6). The declared range was not changed.
 - Diff of the apply commit includes Fabric pins in `gradle.properties`, Loom `1.19.7` in `settings.gradle`, Gradle wrapper `9.8.2`, version/changelog, and the root tooling changelog. No file under `mods/*/neoforge` changes (Success Criteria 1 and 6).
-- Jeff's per-check smoke results were not written into `plan.md` before retain. That gap is recorded rather than invented.
+- jedtech's per-check smoke results were not written into `plan.md` before retain. That gap is recorded rather than invented.
 - Modrinth listings were re-checked from the public API during retain (`Gy2BmXHN`, `SuHIOmWe`).
 - Retain verification: `/tmp/justbin/just --list` in this environment (just was not on PATH; the justfile still targets PowerShell). Publish and client recipes were not re-run.
 
 ## Risks / Follow-ups
 
 - **Loom bump:** `1.18.2` cannot set up 26.4-rc-1 (`NumberFormatException: "3-mojang"`). Pin is `1.19.7` for the library-processor fix that landed for 26.4-pre-3 (PR #1683, “Fixes 26.4-pre3”).
-- **Gradle wrapper:** Loom `1.19.7` requires Gradle `>=9.8.0`. Wrapper is `9.8.2` (9.8 patch line, not 9.8.0 or 9.9.x). Approved by Jeff on 2026-12-06.
+- **Gradle wrapper:** Loom `1.19.7` requires Gradle `>=9.8.0`. Wrapper is `9.8.2` (9.8 patch line, not 9.8.0 or 9.9.x). Approved by jedtech on 2026-12-06.
 - **Fabric API bump:** Dedicated `0.169.0+26.4` exists for RC 1. These mods do not depend on Fabric API at compile time.
 - **NeoForge deferred:** Same as pre-2: NeoForm exists, NeoForge runtime does not. Re-check Maven when the next NeoForge upgrade starts.
 - **Shared version with deferred NeoForge:** Source reads 1.1.12 / 1.0.7; last published NeoForge files stay at the previous published NeoForge versions.

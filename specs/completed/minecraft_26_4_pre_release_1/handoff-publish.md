@@ -19,10 +19,10 @@
 Minecraft target for the tag: 26.4-pre-1 (Fabric only, single target)
 
 ## Approval
-Approved by Jeff: xp_stream 1.1.10 fabric modrinth 26.4-pre-1 beta
-Approved by Jeff: xp_stream 1.1.10 fabric curseforge 26.4-snapshot beta
-Approved by Jeff: saturation_regen 1.0.5 fabric modrinth 26.4-pre-1 beta
-Approved by Jeff: saturation_regen 1.0.5 fabric curseforge 26.4-snapshot beta
+Approved by jedtech: xp_stream 1.1.10 fabric modrinth 26.4-pre-1 beta
+Approved by jedtech: xp_stream 1.1.10 fabric curseforge 26.4-snapshot beta
+Approved by jedtech: saturation_regen 1.0.5 fabric modrinth 26.4-pre-1 beta
+Approved by jedtech: saturation_regen 1.0.5 fabric curseforge 26.4-snapshot beta
 
 Scope note: Fabric only. No GitHub Release. NeoForge downloads remain at their previously published versions.
 
@@ -44,7 +44,7 @@ Modrinth verified via API: both versions show `26.4-pre-1`, loader `fabric`, typ
 CurseForge not independently verified:
 - The CurseForge API returned 403 with the local token, so file lookup was not possible.
 - Public CurseForge file pages were cached before the upload and did not list the new files.
-- Jeff should confirm both new Fabric files on the CurseForge dashboard, with tag `26.4-snapshot`.
+- jedtech should confirm both new Fabric files on the CurseForge dashboard, with tag `26.4-snapshot`.
 
 ## Failures
 - None in preflight or upload.
