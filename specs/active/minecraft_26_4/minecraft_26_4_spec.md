@@ -93,12 +93,12 @@ When the gate is true, run assess → apply → validate → publish → closeou
 | Dependency | Current | Intended | Condition |
 | --- | --- | --- | --- |
 | `neoforge_minecraft_version` | `26.3` | `26.4` | Gate: Maven `net.neoforged:neoforge` for 26.4 |
-| `neoforge_version` | `26.3.0.16-beta` | published 26.4 coordinate (TBD at assess) | same gate |
-| `neoforge_dependency_minimum` | `26.3.0.0-beta` | 26.4 family floor (TBD at assess) | independent of the exact compile pin |
+| `neoforge_version` | `26.3.0.16-beta` | `26.4.0.0-beta` | Jeff 2026-12-08: this artifact satisfies the Bump B gate |
+| `neoforge_dependency_minimum` | `26.3.0.0-beta` | `26.4.0.0-beta` | 26.4 family floor (first published 26.4 runtime) |
 | Minecraft `versionRange` in both `neoforge.mods.toml` | `[26.3-,)` | `[26.4-,)` or the MDK/assess range | apply with the pin |
 | ModDevGradle | `2.0.147` | keep unless the 26.4 NeoForge runtime requires newer (upstream latest at research: `2.0.149`) | only if Bump B proceeds |
 
-Bump B also patch-bumps each mod's shared `mod_version` and adds a NeoForge changelog section. If Bump A already shipped, that is a **second** patch: `xp_stream` **1.1.14**, `saturation_regen` **1.0.9**. Fabric pins stay on `26.4` unless assess finds a Fabric-side tool change is required for the NeoForge toolchain.
+Bump B also patch-bumps each mod's shared `mod_version` and adds a NeoForge changelog section. If Bump A already shipped, that is a **second** patch: `xp_stream` **1.1.14**, `saturation_regen` **1.0.9**. Jeff 2026-12-08 approved coding Bump B now with those versions even though Bump A has not published yet (Decision 15). Fabric pins stay on `26.4` unless assess finds a Fabric-side tool change is required for the NeoForge toolchain.
 
 Both `xp_stream` and `saturation_regen` are public NeoForge 26.4 releases. [Docs/technicalBrief.md](../../../Docs/technicalBrief.md) is **stale** where it says `saturation_regen` NeoForge is not an active public release target. Do not edit that doc in this change.
 
@@ -197,6 +197,8 @@ Each bump is successful on its own. Substitute pins and versions recorded in `pl
 11. **Fabric API pin.** Do not pin a version in this spec. At Bump A apply, pick the build Fabric recommends then and record it in `plan.md`.
 12. **Git.** Apply on `main` to `origin/main` unless Jeff names another branch ([flow README](../../../Docs/release-and-upgrades-flow/README.md#git-workflow)).
 13. **No GitHub Release** unless Jeff requests one.
+14. **Bump B NeoForge runtime.** Target `net.neoforged:neoforge` **`26.4.0.0-beta`**. Jeff 2026-12-08: this artifact satisfies the Bump B gate. Newest 26.3 build `26.3.0.119` is not the 26.4 pin.
+15. **Code both bumps before A publishes.** Jeff 2026-12-08: apply Bump A and Bump B pins, versions, changelogs, and any 26.4 code fixes now. Keep the plan versions (A: 1.1.13 / 1.0.8; B: 1.1.14 / 1.0.9). Shared `mod_version` means the tree ends at B's versions after both applies. Publish, client test, and tags stay separate and pending Jeff. This is a sequencing conflict with “A ships before B,” not a new versioning scheme.
 
 ## Open Questions
 
