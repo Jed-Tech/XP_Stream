@@ -4,21 +4,24 @@
 
 ## Summary
 
-Upgrade of the `XP_Stream` monorepo (`xp_stream` and `saturation_regen`) to Minecraft 26.4 full release, using `Docs/release-and-upgrades-flow`. The target is stable `26.4` only.
+Move every mod under `mods/` (`xp_stream` and `saturation_regen`) from the shipped 26.4 RC1 baseline to Minecraft **26.4 full release**, using [Docs/release-and-upgrades-flow](../../../Docs/release-and-upgrades-flow/README.md).
 
-This is the **next change after** shipped `minecraft_26_4_rc_1`. RC1 Fabric builds are already published to Modrinth and CurseForge. Do not continue, edit, or retain that spec from this folder. Treat current `main` pins as the baseline: Fabric `26.4-rc-1`, NeoForge still on `26.3`.
+This is the **next change after** shipped `minecraft_26_4_rc_1`. RC1 Fabric files are already on Modrinth and CurseForge. Do not edit, continue, or retain that spec from this folder.
 
-Fabric proceeds if a resolvable Fabric runtime exists for `26.4`. NeoForge proceeds only if a `net.neoforged:neoforge` runtime exists for `26.4`; otherwise NeoForge stays deferred on its 26.3 pins and last published files.
+**Fabric 26.4 and NeoForge 26.4 are separate bumps.** Each has its own gate and runs the flow (assess → apply → validate → publish → closeout) on its own. Do not assume they land the same day. Do not combine them into one apply or one publish.
 
-Each in-scope mod gets one shared `mod_version` bump. Changelog and metadata name Minecraft 26.4 and the loaders that actually ship. Publish waits for Jeff's explicit approval.
+- **Fabric bump** starts when stable `26.4` is listed on Fabric meta.
+- **NeoForge bump** starts when a `net.neoforged:neoforge` artifact for Minecraft 26.4 is on Maven.
+
+Publish, upload, and tag still need Jeff's explicit approval. GitHub Releases are not requested.
 
 ## Problem
 
-Minecraft 26.4 full release is expected 2026-12-09. The monorepo still builds Fabric against Release Candidate 1 (`26.4-rc-1`) and NeoForge against 26.3. Players on stable 26.4 need matching development pins, built JARs, and changelog entries. RC1 already covered the RC pin, versions `xp_stream` 1.1.12 / `saturation_regen` 1.0.7, and Fabric publish. This change starts from that shipped baseline and moves the intended pin to stable `26.4`.
+Mojang's official date for 26.4 is **2026-12-08**. Research checked around 07:34 UTC that day: the latest game version out is **`26.4-rc-2`**. This repo still builds Fabric against shipped **`26.4-rc-1`** and NeoForge against **26.3**. Players on stable 26.4 need matching development pins, JARs, changelogs, and platform tags. This spec does not add a separate RC2 pin; assess still reviews Mojang notes from RC1 through stable 26.4 (including RC2).
 
-Current baseline (after RC1):
+### Shipped baseline (after RC1)
 
-| Pin | Current value |
+| Pin | Value |
 | --- | --- |
 | `fabric_minecraft_version` | `26.4-rc-1` |
 | `fabric_loader_version` | `0.20.1` |
@@ -35,125 +38,166 @@ Current baseline (after RC1):
 | NeoForge Minecraft `versionRange` | `[26.3-,)` |
 | CurseForge Fabric catalog | `minecraft-26-snapshots` / `26-4-snapshot` |
 
-**Loader availability risk.** Fabric Loader, Fabric API, Loom, and NeoForge for stable `26.4` may not be published on release day. Across the whole 26.4 preview line, Fabric usually had a usable runtime; NeoForge did not (`net.neoforged:neoforge` never appeared for snapshot 10, pre-1, pre-2, or RC1 — only NeoForm). The same split is likely on GA day. Assess each loader independently. Do not block Fabric on NeoForge. Do not change a loader's pins without a resolvable runtime for `26.4`. Placeholder pins below stay placeholders until assess records the published versions.
+Keep three values distinct ([minecraft-compatibility.md](../../../Docs/release-and-upgrades-flow/reference/minecraft-compatibility.md)): the development pin, the JAR's declared runtime range, and the game-version tags on Modrinth/CurseForge.
+
+### Research (2026-12-08 ~07:34 UTC) — re-check at each assess
+
+**Fabric.** Loader `0.20.1` and Loom `1.19.7` already support the 26.4 versions. Newest Fabric API is `0.169.2+26.4`, still tagged for RC1, with **no build for stable 26.4**. These mods do not compile against Fabric API. No Yarn or other mappings line: Fabric is unobfuscated on this branch. `fabric.mod.json` already allows `>=26.4-alpha.10 <26.5-`.
+
+**NeoForge.** No 26.4 `net.neoforged:neoforge` on Maven. The 26.4 port is draft PR #3748. NeoForm `26.4-rc-2-1` exists and is **not** a NeoForge runtime. For 26.2 and 26.3, the first NeoForge betas shipped the same day as the Minecraft release. ModDevGradle latest is `2.0.149`; this repo pins `2.0.147`.
+
+**CurseForge.** Stable 26.4 will probably need a release-line slug instead of `minecraft-26-snapshots` / `26-4-snapshot`. That is **not verified**. Confirm in the publish-phase catalog check.
+
+### Loader availability risk
+
+Do not assume Fabric meta lists stable `26.4` on Mojang's release day, or that NeoForge publishes a 26.4 runtime that day. The 26.4 preview line had Fabric runtimes and no NeoForge runtime (NeoForm only). 26.2 and 26.3 NeoForge betas did appear on Minecraft release day, so NeoForge might land the same day as 26.4 **or** lag. Each bump waits on its own gate. Fabric never waits on NeoForge. NeoForge never starts because Fabric is ready. NeoForm alone is not a NeoForge pin.
 
 ## Scope
 
-### Mods
+Every current mod under `mods/`: `xp_stream` and `saturation_regen`. If another mod is added under `mods/` before a bump applies, it follows that bump's loader gate.
 
-Every mod under `mods/` is in scope. Today that is:
+Work is recorded in this folder's `plan.md` ([flow README](../../../Docs/release-and-upgrades-flow/README.md)). Each bump is a Minecraft upgrade, not a hotfix: pins change. Each bump runs the five phases independently.
 
-- `xp_stream`
-- `saturation_regen`
+### Bump A — Fabric 26.4 (both mods)
 
-If another mod is added under `mods/` before apply, it follows the same per-loader rules.
+**Gate:** stable Minecraft `26.4` is listed on Fabric meta. Re-check at assess. Do not apply while the latest listed game version is still an RC.
 
-### Per loader
+When the gate is true, run:
 
-**Fabric (both mods), if a Fabric runtime for `26.4` exists:**
+1. [Assess](../../../Docs/release-and-upgrades-flow/01-assess-upgrade.md) Fabric only. Review Mojang notes from `26.4-rc-1` through `26.4` (including `26.4-rc-2`). Check Fabric Loader/API/Loom independently of NeoForge. Mark XP pickup, Mending, hunger, saturation, exhaustion, natural regeneration, and mixin targets as no impact, smoke-test, or likely code change. Record one Fabric row in `plan.md`.
+2. [Apply](../../../Docs/release-and-upgrades-flow/02-apply-upgrade.md) Fabric pins and descriptors only. Keep `fabric_minecraft_version` independent of `neoforge_minecraft_version`. Leave all NeoForge pins and `neoforge.mods.toml` unchanged. Patch-bump each mod's shared `mod_version` and add the matching changelog section in the same change. Proposed first Fabric bump: `xp_stream` **1.1.13**, `saturation_regen` **1.0.8**, pending Jeff before apply.
+3. [Validate](../../../Docs/release-and-upgrades-flow/03-validate.md) the Fabric pairs only.
+4. [Publish](../../../Docs/release-and-upgrades-flow/04-publish.md) Fabric only, after recorded approval.
+5. [Closeout](../../../Docs/release-and-upgrades-flow/05-github-release-and-closeout.md) for the Fabric-published source commit (tag required; GitHub Release only if Jeff asks). Do not `spar-retain` this folder until Bump B has either shipped or been explicitly deferred with no remaining NeoForge work in this spec.
 
-- Move `fabric_minecraft_version` from `26.4-rc-1` to `26.4`.
-- Set Fabric Loader to the first stable loader listed for game version `26.4` on the Fabric meta API. Keep `0.20.1` if it is still listed first.
-- Set Fabric API to a dedicated `26.4` GA artifact when one is published; otherwise keep `0.169.0+26.4` if it still resolves (these mods do not compile against Fabric API).
-- Keep Loom `1.19.7` unless assess shows a newer Loom is required to set up `26.4`.
-- Keep official/unobfuscated Minecraft (no Yarn / mappings line), matching the current Fabric loader scripts.
-- Keep Gradle wrapper `9.8.2` unless a required tool bump needs a different 9.8+ wrapper.
-- Keep `depends.minecraft` at `>=26.4-alpha.10 <26.5-` unless client load on `26.4` rejects it. Any range change needs evidence recorded as a decision.
-- Build and smoke-test Fabric for both mods on `26.4`.
-- Changelog entries name Minecraft 26.4 on Fabric (and NeoForge too if that loader also ships).
+**Fabric pins when applying**
 
-**NeoForge (both mods), if a `net.neoforged:neoforge` runtime for `26.4` exists:**
-
-- Move `neoforge_minecraft_version` from `26.3` to `26.4`.
-- Set `neoforge_version` to the published 26.4 NeoForge runtime recorded at assess (placeholder until then).
-- Set `neoforge_dependency_minimum` to the intended 26.4 family floor (placeholder until assess).
-- Bump `moddevgradle_version` only if that NeoForge runtime requires a newer ModDevGradle than `2.0.147`.
-- Update `neoforge.mods.toml` Minecraft `versionRange` from `[26.3-,)` to `[26.4-,)` (or the range assess records).
-- Build and smoke-test NeoForge for both mods on `26.4`.
-
-**NeoForge deferred (expected default if no 26.4 NeoForge runtime):**
-
-- No change to NeoForge Minecraft pin, loader pin, ModDevGradle, or `neoforge.mods.toml`.
-- No NeoForge 26.4 JAR, no NeoForge 26.4 publish. Last published NeoForge files stay on 26.3.
-
-### Shared version, changelog, and metadata
-
-- One shared `mod_version` bump per mod, pending Jeff's approval before apply. Proposed placeholders: `xp_stream` 1.1.12 → **1.1.13**, `saturation_regen` 1.0.7 → **1.0.8**.
-- Matching `## [<mod_version>] - YYYY-MM-DD` changelog entries under `### Changed`, naming Minecraft 26.4 and the loaders that ship.
-- Root `CHANGELOG.md` only if Loom, Gradle wrapper, or other repo tooling actually changes.
-- CurseForge / Modrinth game-version tags for stable `26.4` are checked at publish time. Changing `curseforge_fabric_game_version_type` / `curseforge_fabric_game_version_slug` is publish config and needs Jeff's approval.
-- Fabric-only or both-loader publish to Modrinth and CurseForge, and the closeout tag, each only after Jeff's explicit approval.
-
-### Dependency pin matrix (placeholders where unpublished)
-
-| Dependency | Current | Proposed for 26.4 GA | Condition |
+| Dependency | Current | Intended | Condition |
 | --- | --- | --- | --- |
-| Minecraft (Fabric) | `26.4-rc-1` | `26.4` | Fabric game list includes `26.4` |
-| Fabric Loader | `0.20.1` | `0.20.1`, or first stable listed for `26.4` | Fabric meta for `26.4` |
-| Fabric API | `0.169.0+26.4` | dedicated `26.4` GA version if published, else keep if it resolves | Maven / Modrinth / CurseForge for game `26.4` |
-| Fabric Loom | `1.19.7` | `1.19.7` unless setup of `26.4` fails | Loom release notes / setup error |
+| `fabric_minecraft_version` | `26.4-rc-1` | `26.4` | Gate: Fabric meta lists stable `26.4` |
+| Fabric Loader | `0.20.1` | `0.20.1` (already supports 26.4 versions); else first stable listed for game `26.4` | Fabric meta for `26.4` |
+| Fabric API | `0.169.0+26.4` | do not block on a stable-26.4 API; optional move to latest 26.4-line API that resolves (research: `0.169.2+26.4`, still RC1-tagged) | mods do not compile against Fabric API |
+| Loom | `1.19.7` | keep (`1.19.7` already supports 26.4 versions) unless setup of `26.4` fails | Loom / Minecraft setup |
 | Mappings | none (unobfuscated) | none | no Yarn pin |
-| Gradle wrapper | `9.8.2` | `9.8.2` unless a required plugin needs another 9.8+ | plugin requirement |
-| Minecraft (NeoForge) | `26.3` | `26.4` or unchanged | only if `net.neoforged:neoforge` exists for 26.4 |
-| NeoForge runtime | `26.3.0.16-beta` | published 26.4 coordinate (TBD) or unchanged | NeoForge Maven, not NeoForm alone |
-| `neoforge_dependency_minimum` | `26.3.0.0-beta` | 26.4 family floor (TBD) or unchanged | same as NeoForge proceed/defer |
-| ModDevGradle | `2.0.147` | keep unless 26.4 NeoForge requires newer | only if NeoForge proceeds |
+| Gradle wrapper | `9.8.2` | keep unless a required plugin needs another 9.8+ | plugin requirement |
+| `depends.minecraft` | `>=26.4-alpha.10 <26.5-` | keep unless client load on `26.4` rejects it | evidence before any range change |
+
+### Bump B — NeoForge 26.4 (both mods)
+
+**Gate:** a `net.neoforged:neoforge` artifact for Minecraft 26.4 is published on Maven. NeoForm (`26.4-rc-2-1` or later) and draft PR #3748 are not the gate.
+
+When the gate is true, run assess → apply → validate → publish → closeout for NeoForge only, even if that is days after Bump A. Do not start Bump B apply because Bump A is in progress.
+
+**NeoForge pins when applying**
+
+| Dependency | Current | Intended | Condition |
+| --- | --- | --- | --- |
+| `neoforge_minecraft_version` | `26.3` | `26.4` | Gate: Maven `net.neoforged:neoforge` for 26.4 |
+| `neoforge_version` | `26.3.0.16-beta` | published 26.4 coordinate (TBD at assess) | same gate |
+| `neoforge_dependency_minimum` | `26.3.0.0-beta` | 26.4 family floor (TBD at assess) | independent of the exact compile pin |
+| Minecraft `versionRange` in both `neoforge.mods.toml` | `[26.3-,)` | `[26.4-,)` or the MDK/assess range | apply with the pin |
+| ModDevGradle | `2.0.147` | keep unless the 26.4 NeoForge runtime requires newer (upstream latest at research: `2.0.149`) | only if Bump B proceeds |
+
+Bump B also patch-bumps each mod's shared `mod_version` and adds a NeoForge changelog section. If Bump A already shipped, that is a **second** patch (proposed placeholders: `xp_stream` **1.1.14**, `saturation_regen` **1.0.9`), pending Jeff before apply. Fabric pins stay on `26.4` unless assess finds a Fabric-side tool change is required for the NeoForge toolchain.
+
+`xp_stream` is the intended public NeoForge release ([technicalBrief.md](../../../Docs/technicalBrief.md)). `saturation_regen` must still **build and validate** on NeoForge 26.4 when Bump B runs; public NeoForge publish for `saturation_regen` is not the current focus unless Jeff says otherwise.
+
+While the NeoForge gate is false: no NeoForge pin, descriptor, build-for-publish, or 26.4 NeoForge upload. Last published NeoForge files stay on 26.3.
+
+### Version, changelog, and metadata (each bump)
+
+From [02-apply-upgrade.md](../../../Docs/release-and-upgrades-flow/02-apply-upgrade.md) and [technicalBrief.md](../../../Docs/technicalBrief.md):
+
+- Compatibility-only update → patch bump. Fabric and NeoForge **share** each mod's `mod_version` in source, so each shipping bump bumps it again.
+- Same change: `## [<mod_version>] - YYYY-MM-DD` in `mods/<mod>/CHANGELOG.md`, `### Changed` naming Minecraft 26.4 and **that bump's loader** (for example “Updated for Minecraft 26.4 on Fabric.”).
+- Root `CHANGELOG.md` only for repo/tooling (Loom, wrapper, ModDevGradle, publish plugins).
+- Platform tags are not the development pin. Confirm at publish preflight. Changing `curseforge_fabric_game_version_type` / `curseforge_fabric_game_version_slug` is publish config and needs Jeff's approval.
 
 ## Out of Scope
 
-- Editing, continuing, or retaining `specs/active/minecraft_26_4_rc_1` (or its later `specs/completed/` location). A separate agent owns that closeout.
-- Re-publishing or replacing the already-shipped RC1 Fabric files.
-- Other Minecraft targets (later 26.4 hotfixes, 26.5, snapshots).
-- Gameplay, mixin, or feature changes unless smoke-testing finds a regression that needs one.
-- GitHub Releases, unless later requested.
-- Changing CurseForge / Modrinth catalog tags or other publishing config without Jeff's approval.
+- Editing, continuing, or retaining `minecraft_26_4_rc_1` (active or completed). A separate agent owns that closeout.
+- Re-publishing or replacing shipped RC1 Fabric files.
+- A separate `26.4-rc-2` pin or artifact.
+- Combining Fabric and NeoForge into one apply, one validation matrix, or one publish because they happened to become ready close together.
+- Later 26.4 hotfixes, 26.5, or other Minecraft lines.
+- Gameplay, mixin, or feature work unless a bump's smoke test finds a regression that needs it.
+- GitHub Releases unless Jeff requests one during closeout.
 - Changing `specs/completed/`, `scripts/`, skill files, or project guides.
-- Publishing without Jeff's explicit approval.
+- Publishing without the recorded approval line in `plan.md`.
 
 ## Constraints
 
-- Publish, upload, and tag steps each need Jeff's explicit approval.
-- The shared `mod_version` bump needs Jeff's approval before apply (`AGENTS.md`).
-- Use `Docs/release-and-upgrades-flow` for assess → apply → validate → publish → closeout.
-- Java 25 from the repo-configured toolchain (`org.gradle.java.home`).
-- PowerShell-compatible commands. Prefer `just` recipes over raw Gradle when a recipe exists.
-- Do not use `just build` / `just build-all` as the Fabric-only validation command: those recipes compile NeoForge too. Use `just jar <mod> fabric` when NeoForge is deferred.
+- Follow [Docs/release-and-upgrades-flow](../../../Docs/release-and-upgrades-flow/README.md). Start each bump at assess. Do not skip validate before publish. Run `spar-retain` only as part of closeout for this folder, after remaining loader work is shipped or explicitly dropped.
+- Git: work on `main` and push to `origin/main` unless Jeff names another branch.
+- Publish, upload, and tag each need Jeff's explicit approval. Record `Approved by <name>: <mod> <version> <loader> <platform> <game tag> <channel>` in `plan.md` before any upload command.
+- Shared `mod_version` bumps need Jeff's approval before apply (`AGENTS.md`).
+- Keep Fabric and NeoForge pins independent. Preserve the other loader's pins and descriptors during a one-loader bump.
+- Java 25 from the repo-configured toolchain (`org.gradle.java.home`). PowerShell-compatible commands. Prefer `just` when a recipe exists; the validate guide's per-pair Gradle build is the required build command.
+- Do not treat `just build` / `just build-all` / `just xp-stream-build` as proof of a one-loader bump: those compile both loaders.
 - Do not modify the RC1 spec folder.
-- Work on `main` and push to `origin/main` unless Jeff names another branch.
+- `just publish <mod>` without a loader publishes **both** loaders; a one-loader bump must use `just publish <mod> fabric` or `just publish <mod> neoforge`.
 
 ## Success Criteria
 
-Verification uses the repo `justfile` recipes. Substitute the recorded pins and versions after assess.
+Each bump is successful on its own. Substitute pins and versions recorded in `plan.md` after that bump's assess.
 
-1. **Toolchain.** `just doctor` succeeds with the repo Java 25 toolchain, Just, and Gradle (wrapper `9.8.2` unless assess recorded a required wrapper bump).
-2. **Fabric pins.** Root `gradle.properties` shows `fabric_minecraft_version=26.4`. `fabric_loader_version` and `fabric_api_version` match the versions recorded at assess. `settings.gradle` still pins Loom `1.19.7` unless assess recorded a required Loom bump. Confirmed by reading those files after apply.
-3. **NeoForge pins.** If NeoForge proceeds: `neoforge_minecraft_version=26.4` and `neoforge_version` / `neoforge_dependency_minimum` match assess. If deferred: those three NeoForge pins and both `neoforge.mods.toml` files are unchanged in `git diff`.
-4. **Mod versions.** After Jeff approves the bumps, `mods/xp_stream/gradle.properties` shows the approved `mod_version` (proposed `1.1.13`) and `mods/saturation_regen/gradle.properties` shows the approved `mod_version` (proposed `1.0.8`).
-5. **Fabric builds.** `just jar xp_stream fabric` and `just jar saturation_regen fabric` succeed. JARs are named `*-fabric-26.4-<version>.jar`. Packaged `fabric.mod.json` has the approved `mod_version` and `depends.minecraft` `>=26.4-alpha.10 <26.5-` (or the range recorded as a decision).
-6. **NeoForge builds.** If NeoForge proceeds: `just jar xp_stream neoforge` and `just jar saturation_regen neoforge` succeed, and JARs are named `*-neoforge-26.4-<version>.jar` with the assessed Minecraft range in `neoforge.mods.toml`. If deferred: no 26.4 NeoForge JAR is produced; optional `just jar <mod> neoforge` may only confirm the unchanged 26.3 pins still resolve.
-7. **Both loaders in scope.** Only if Fabric and NeoForge both proceed for both mods: `just build-all` (or `just build xp_stream` and `just build saturation_regen`) succeeds in addition to the per-loader `just jar` checks.
-8. **Changelogs.** Both mod changelogs have a `## [<version>] - YYYY-MM-DD` entry with `### Changed` naming Minecraft 26.4 and each loader that shipped.
-9. **Smoke tests.** Jeff records pass or fail per in-scope pair, one client at a time, using `just run-client <mod> <loader>`. Next launch waits for that result.
-   - `just run-client xp_stream fabric` (and NeoForge if in scope): XP burst pickup, XP totals, Mending. Runtime must accept `26.4`.
-   - `just run-client saturation_regen fabric` (and NeoForge if in scope): eat-when-hungry healing.
-10. **Records.** Assess, apply, validate, and any publish approval live in this change's `plan.md`. No `handoff-*.md` files.
-11. **Publish (only after Jeff's explicit approval).** In-scope loader JARs appear on Modrinth (and CurseForge with the catalog tags recorded in the plan). `just publish-check <mod> <loader>` is the preflight recipe; `just publish` is not success of this spec until that approval exists. Closeout tag names the pins that actually shipped (for example `monorepo-26.4-2026-12-09` if both loaders are on 26.4, or `monorepo-26.4+26.3-<YYYY-MM-DD>` if NeoForge stays on 26.3).
+### Shared (both bumps)
+
+1. **Toolchain.** `just doctor` succeeds with Java 25, Just, and the Gradle wrapper (`9.8.2` unless assess recorded a required wrapper change).
+2. **Plan.** That bump's assess, apply, validate, and publish results live in `plan.md`. No `handoff-*.md`. Loader rows match [01-assess-upgrade.md](../../../Docs/release-and-upgrades-flow/01-assess-upgrade.md) (current pin, runtime available, proposed pins, declared range, validation target).
+3. **Other loader untouched.** `git diff` for that bump does not change the other loader's Minecraft/runtime pins or descriptors.
+4. **Changelogs.** Each affected mod has `## [<mod_version>] - YYYY-MM-DD` with `### Changed` naming Minecraft 26.4 and the loader that shipped in that bump.
+
+### Bump A (Fabric) — after its gate is true
+
+5. **Pins.** `fabric_minecraft_version=26.4`. Loader and API match the Fabric assess row. Loom stays `1.19.7` unless assess recorded a required bump.
+6. **Versions.** After Jeff approves: proposed `xp_stream` `1.1.13` and `saturation_regen` `1.0.8` (or the approved pair).
+7. **Pair builds** ([03-validate.md](../../../Docs/release-and-upgrades-flow/03-validate.md)), not `just build-all`:
+
+   ```text
+   .\gradlew.bat ":mods:xp_stream:fabric:build"
+   .\gradlew.bat ":mods:saturation_regen:fabric:build"
+   ```
+
+   JARs under `mods/<mod>/fabric/build/libs/` are named `*-fabric-26.4-<version>.jar`. Packaged `fabric.mod.json` has the approved version and `depends.minecraft` `>=26.4-alpha.10 <26.5-` (or the range recorded as a decision).
+8. **Smoke tests**, one client at a time; record Jeff's result before the next launch:
+   - `just run-client xp_stream fabric` (alias `just xp-stream-fabric-client`): XP burst pickup, XP totals, Mending. Runtime must accept `26.4`. Use [XPCollectionTest.md](../../../Docs/XPCollectionTest.md) if measured results are needed.
+   - `just run-client saturation_regen fabric` (alias `just saturation-regen-fabric-client`): eat-when-hungry healing, recorded separately.
+9. **Publish** (only after approval lines). Review Minotaur and CurseForge Publish pins ([publishing-tools.md](../../../Docs/release-and-upgrades-flow/reference/publishing-tools.md)). For each upload: `just publish-check <mod> fabric <platform>`, then `just publish <mod> fabric modrinth` and `just publish <mod> fabric curseforge`. XP Stream before Saturation Regen. Preflight must confirm the CurseForge tag exists and matches the Minecraft pin (likely a 26.4 **release** slug; still unverified). Modrinth uses exact `26.4`. Closeout tag on the published source commit, America/Denver date: `monorepo-26.4+26.3-<YYYY-MM-DD>` while NeoForge remains on 26.3.
+
+### Bump B (NeoForge) — after its gate is true
+
+10. **Pins.** `neoforge_minecraft_version=26.4`; `neoforge_version` and `neoforge_dependency_minimum` match the NeoForge assess row. Both `neoforge.mods.toml` Minecraft ranges match assess.
+11. **Versions.** After Jeff approves the Bump B patch (proposed `1.1.14` / `1.0.9` if Bump A already shipped).
+12. **Pair builds:**
+
+    ```text
+    .\gradlew.bat ":mods:xp_stream:neoforge:build"
+    .\gradlew.bat ":mods:saturation_regen:neoforge:build"
+    ```
+
+    JARs named `*-neoforge-26.4-<version>.jar`.
+13. **Smoke tests**, one client at a time:
+    - `just run-client xp_stream neoforge` (`just xp-stream-neoforge-client`): XP burst pickup, XP totals, Mending.
+    - `just run-client saturation_regen neoforge` (`just saturation-regen-neoforge-client`): eat-when-hungry healing.
+14. **Publish** (only after approval lines). `just publish-check` / `just publish` with loader `neoforge`. Default public target is `xp_stream` NeoForge. `saturation_regen` NeoForge is uploaded only if Jeff approves it despite [technicalBrief.md](../../../Docs/technicalBrief.md). Closeout: a **new** annotated tag on that published source commit (`monorepo-26.4-<YYYY-MM-DD>` if both loader pins are then `26.4`).
 
 ## Decisions
 
-1. **Relation to RC1.** This spec is the **next change after** shipped `minecraft_26_4_rc_1`. It does not supersede, continue, edit, or retain that spec. RC1 Fabric files stay published. Baseline is the RC1 pins and versions already on `main`.
-2. **Target.** Minecraft 26.4 full release only (`26.4`). Not RC1, not a later hotfix.
-3. **Per-loader proceed/defer.** Fabric proceeds when a Fabric runtime for `26.4` resolves. NeoForge proceeds only when `net.neoforged:neoforge` exists for `26.4`. NeoForm alone is not enough. Deferred loaders keep pins, metadata, and last published files.
-4. **Fabric declared range.** Keep `>=26.4-alpha.10 <26.5-` unless `26.4` is rejected at client load. Snapshot 10 chose that range so stable 26.4 would satisfy it.
-5. **Versioning.** Compatibility-only patch bump, once per mod, shared across loaders. Proposed `1.1.13` / `1.0.8`, pending Jeff before apply.
-6. **Validation commands.** Prefer `just` recipes listed in Success Criteria. Do not treat `just build` / `just build-all` as Fabric-only proof while NeoForge is deferred.
-7. **Phase records.** Live in `plan.md` in this folder. No `handoff-*.md`.
-8. **No GitHub Release** unless later requested.
+1. **Relation to RC1.** Next change after shipped `minecraft_26_4_rc_1`. Do not supersede, continue, edit, or retain that spec from this folder. Baseline is RC1 on `main`.
+2. **Target.** Stable Minecraft `26.4` only. No separate RC2 pin. RC2 notes are in-scope for assess.
+3. **Two bumps, two gates.** Fabric bump ↔ Fabric meta lists stable `26.4`. NeoForge bump ↔ published `net.neoforged:neoforge` for 26.4. Not the same day, not one apply.
+4. **Flow.** Each bump uses assess → apply → validate → publish → closeout. Validate uses the per-pair Gradle `build` in 03-validate.md, then `just run-client`. Publish uses 04-publish.md (`just publish-check` / `just publish` with an explicit loader). Closeout uses 05 (annotated `monorepo-*` tag; GitHub Release only on request; `spar-retain` when this folder is done).
+5. **Fabric declared range.** Keep `>=26.4-alpha.10 <26.5-` unless `26.4` is rejected at client load.
+6. **Fabric API / mappings / Loom.** Do not block Fabric on a stable-26.4 Fabric API. No Yarn/mappings pin. Keep Loom `1.19.7` unless setup fails.
+7. **Versioning.** Each shipping bump is a compatibility patch of the shared `mod_version`. Proposed A: 1.1.13 / 1.0.8. Proposed B after A: 1.1.14 / 1.0.9. Jeff approves before each apply.
+8. **Git.** Apply on `main` to `origin/main` unless Jeff names another branch ([flow README](../../../Docs/release-and-upgrades-flow/README.md#git-workflow)).
+9. **No GitHub Release** unless Jeff requests one.
 
 ## Open Questions
 
-1. **Approve the proposed version bumps** (`xp_stream` 1.1.13, `saturation_regen` 1.0.8) before apply?
-2. **If NeoForge publishes a 26.4 runtime during this change, ship NeoForge in the same drop as Fabric, or Fabric-first then a follow-up?** Default in this spec: same drop when the runtime exists at assess; if it appears later, record it and ask before expanding scope.
-3. **CurseForge Fabric catalog for stable 26.4.** Keep `minecraft-26-snapshots` / `26-4-snapshot`, or switch to a release-line type/slug once the catalog lists 26.4? Changing those properties is publish config.
-4. **GitHub Release** for this drop, or tag-only closeout as with recent 26.4 previews?
-5. **Implementation git workflow.** Recent Minecraft drops worked on `main` with no PR. This specify change used a spec-only PR. Does apply still go straight to `main`?
+1. **Approve Bump A versions** (`xp_stream` 1.1.13, `saturation_regen` 1.0.8) when the Fabric gate is true?
+2. **Approve Bump B versions** (proposed 1.1.14 / 1.0.9 if A already shipped) when the NeoForge gate is true?
+3. **`saturation_regen` NeoForge public publish** for 26.4, or build-and-validate only per technicalBrief?
+4. **CurseForge catalog for stable 26.4.** Preflight will check; research expects a release slug instead of `minecraft-26-snapshots` / `26-4-snapshot`. Approve the property change if the catalog requires it?
+5. **Fabric API pin on Bump A:** keep `0.169.0+26.4`, move to `0.169.2+26.4`, or wait for an API tagged for stable `26.4`? (Does not block the Fabric gate.)
