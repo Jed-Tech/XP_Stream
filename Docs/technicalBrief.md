@@ -30,7 +30,7 @@ Product-facing docs live next to each mod. Workspace docs live at the repo root.
 ## Build Model
 
 - The repo uses one shared Gradle workspace.
-- Root `gradle.properties` pins the active Minecraft and loader toolchain versions for the branch.
+- Root `gradle.properties` pins Fabric and NeoForge Minecraft versions independently for the branch. The current pins are Fabric `26.4-rc-1` and NeoForge `26.3`.
 - Each mod keeps its own `mod_version` in `mods/<mod_id>/gradle.properties`.
 - `just` is the preferred command entrypoint for normal work.
 
@@ -42,6 +42,10 @@ Common commands:
 - `just xp-stream-neoforge-client`
 - `just xp-stream-publish`
 - `just github-release xp_stream`
+- `just saturation-regen-build`
+- `just saturation-regen-fabric-client`
+- `just saturation-regen-neoforge-client`
+- `just saturation-regen-publish`
 
 ## Publishing Model
 
@@ -55,14 +59,12 @@ Modrinth, CurseForge, and GitHub use the matching version section from the per-m
 
 `xp_stream`
 
-- current intended public release target
-- supports Fabric and NeoForge
+- public on Fabric and NeoForge (Modrinth and CurseForge)
 
 `saturation_regen`
 
-- Fabric gameplay is implemented
-- NeoForge is not an active public release target yet
-- publishing wiring exists, but normal public publishing is not the current focus
+- public on Fabric and NeoForge (Modrinth and CurseForge)
+- NeoForge module, publish tasks, and changelog entries are first-class, same as `xp_stream`
 
 ## Notes
 
