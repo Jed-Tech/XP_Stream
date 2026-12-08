@@ -7,7 +7,7 @@
 
 Move the Fabric build of `xp_stream` and `saturation_regen` to Minecraft 26.4 Release Candidate 1, bump each mod's shared `mod_version` once (1.1.12 and 1.0.7), build and verify the Fabric JARs, and run a one-client-at-a-time smoke test. NeoForge stays on 26.3 and is not built or published.
 
-Status: Complete for apply, Fabric build, and platform publish. NeoForge deferred. No GitHub Release. Closeout tag not created.
+Status: Complete for apply, Fabric build, and platform publish. NeoForge deferred. No GitHub Release. Closeout tag `monorepo-26.4-rc-1+26.3-2026-12-06` on `77a5fc8`.
 
 ## Approach
 
@@ -108,8 +108,8 @@ Per-check pass/fail lines were not written into this plan before closeout. Jeff 
 Follows `Docs/release-and-upgrades-flow/05-github-release-and-closeout.md`.
 
 - Retain: this folder is archived to `specs/completed/minecraft_26_4_rc_1/` (this change).
-- Tag: **not created.** Guide: every published source commit gets one annotated `monorepo-*` tag, whether or not a GitHub Release is requested. Format when pins differ: `monorepo-26.4-rc-1+26.3-<YYYY-MM-DD>` with the publish date in America/Denver. Published source commit is `77a5fc8` on 2026-12-06, so the intended tag is `monorepo-26.4-rc-1+26.3-2026-12-06`. Collision check during retain: no local or remote tag with that name. Do not create or push the tag until Jeff asks.
-- GitHub Release: **not requested.** Guide: create only when the user explicitly asks; then tag first and use `just github-release-dry-run` / `just github-release`.
+- Tag: `monorepo-26.4-rc-1+26.3-2026-12-06`, annotated, on `77a5fc8`. Collision check: no local or remote tag with that name before create (`git tag -l "monorepo-*"` and `git ls-remote --tags origin`). Jeff approved the tag push on 2026-12-08. Remote peeled object is `77a5fc81fe7d99af0fa52d4fb268253d0cdcd855`.
+- GitHub Release: **not requested.** Not created.
 - README Git workflow: apply work stayed on `main`. This retain is a PR because Jeff asked for one.
 
 ## Tasks
@@ -128,7 +128,7 @@ Follows `Docs/release-and-upgrades-flow/05-github-release-and-closeout.md`.
 - [x] **Task 10: CurseForge catalog check** at publish time. Tags remain `minecraft-26-snapshots` / `26-4-snapshot`. Not re-run during retain.
 - [x] **Task 11: Stop for publish decision.** Jeff approved and published the Fabric set.
 - [x] **Task 12: Publish Fabric.** Modrinth verified via API on 2026-12-08. CurseForge confirmed by Jeff.
-- [ ] **Task 13: Closeout tag** annotated `monorepo-26.4-rc-1+26.3-2026-12-06` on `77a5fc8` (`git tag -a`, then `git push origin <tag>` only after Jeff approves). Not created. Follow-up after retain. GitHub Release is separate and was not requested.
+- [x] **Task 13: Closeout tag** annotated `monorepo-26.4-rc-1+26.3-2026-12-06` on `77a5fc8`. Pushed to origin after Jeff approved. GitHub Release was not requested and was not created.
 
 ## Validation Strategy
 
@@ -151,6 +151,6 @@ Follows `Docs/release-and-upgrades-flow/05-github-release-and-closeout.md`.
 - **Modrinth channel and extra game version:** Listings are `release` and include `26.4-rc-2` in addition to `26.4-rc-1`. Repo pin stays RC 1. No RC 2 JAR was built.
 - **CurseForge tags:** Expected `26-4-snapshot`. Dashboard was not re-opened during retain.
 - **Smoke coverage:** Per-check results were not transcribed. Broader RC 1 / pre-3 bug-fix surface was not retested.
-- **Closeout tag:** Still outstanding on `77a5fc8`. Per 05, create `monorepo-26.4-rc-1+26.3-2026-12-06` as annotated, after collision check, and push only for an approved release. Do not create it until Jeff asks.
-- **GitHub Release:** Not requested. Do not run `just github-release`.
+- **Closeout tag:** `monorepo-26.4-rc-1+26.3-2026-12-06` on `77a5fc8`, pushed to origin.
+- **GitHub Release:** Not requested. Not created.
 - **just on this Linux agent:** `just` is not on PATH; recipes expect PowerShell (`justfile` `set shell`). Retain used a local just binary only for `--list`.

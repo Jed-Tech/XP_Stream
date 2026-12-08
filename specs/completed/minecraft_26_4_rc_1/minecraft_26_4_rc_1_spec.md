@@ -10,7 +10,7 @@ Fabric shipped. NeoForge stayed deferred because no `net.neoforged:neoforge` run
 
 Each mod's shared `mod_version` was bumped once: `xp_stream` 1.1.12 and `saturation_regen` 1.0.7. Changelog entries are Fabric-only. Only Fabric was built and published.
 
-Shipped on 2026-12-06: Fabric JARs were published to Modrinth and CurseForge. Source commit is `77a5fc8` on `main`. The `monorepo-26.4-rc-1+26.3-<date>` closeout tag was not created at publish time.
+Shipped on 2026-12-06: Fabric JARs were published to Modrinth and CurseForge. Source commit is `77a5fc8` on `main`. The closeout tag is `monorepo-26.4-rc-1+26.3-2026-12-06` on that commit.
 
 ## Problem
 
@@ -76,10 +76,10 @@ In scope:
 6. Build, smoke-test, and publish only Fabric. Smoke tests run one client at a time, and the next launch waits for Jeff's recorded result.
 7. Keep CurseForge Fabric tags `minecraft-26-snapshots` / `26-4-snapshot` unless preflight fails.
 8. No GitHub Release unless later requested.
-9. Closeout follows `Docs/release-and-upgrades-flow/05-github-release-and-closeout.md`: one annotated `monorepo-*` tag per published source commit. Pins differ, so the intended tag is `monorepo-26.4-rc-1+26.3-2026-12-06` on `77a5fc8`. That tag was not created at publish time; it remains a follow-up. A GitHub Release is only on explicit request and was not requested. Apply work stayed on `main` (no PR). This retain is a PR because Jeff asked for one.
+9. Closeout follows `Docs/release-and-upgrades-flow/05-github-release-and-closeout.md`: one annotated `monorepo-*` tag per published source commit. Pins differ. The tag is `monorepo-26.4-rc-1+26.3-2026-12-06` on `77a5fc8`, pushed after Jeff approved. A GitHub Release is only on explicit request and was not requested. Apply work stayed on `main` (no PR). This retain is a PR because Jeff asked for one.
 10. Phase records live in `plan.md`. No `handoff-*.md` files.
 11. Modrinth listings for these files are `release` (not `beta`) and also list game version `26.4-rc-2`. The repo pin stays `26.4-rc-1`. No extra artifact was produced for RC 2.
 
 ## Open Questions
 
-None for this release. NeoForge remains deferred until a `net.neoforged:neoforge` runtime exists for the intended Minecraft target. The closeout tag is deferred (see plan follow-ups).
+None for this release. NeoForge remains deferred until a `net.neoforged:neoforge` runtime exists for the intended Minecraft target.
