@@ -5,15 +5,10 @@ All notable changes to **Saturation Regen** are documented in this file. Entries
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.0.9] - 2026-12-08
-
-### Changed
-- Updated for Minecraft 26.4 on NeoForge.
-
 ## [1.0.8] - 2026-12-08
 
 ### Changed
-- Updated for Minecraft 26.4 on Fabric.
+- Updated for Minecraft 26.4 on Fabric and NeoForge.
 
 ## [1.0.7] - 2026-12-06
 
