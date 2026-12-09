@@ -16,16 +16,16 @@ Status: Complete. Fabric published and tagged. NeoForge deferred. No GitHub Rele
 3. Build the Fabric variants of both mods with targeted tasks, not `just build`, which also builds NeoForge.
 4. Verify JAR names and the packaged `fabric.mod.json`.
 5. Update `plan.md`, then commit and push to `origin/main`.
-6. Smoke test one client at a time with Jeff. Then publish Fabric only, with Jeff's approval, and close out with the `monorepo-*` tag.
+6. Smoke test one client at a time with jedtech. Then publish Fabric only, with jedtech's approval, and close out with the `monorepo-*` tag.
 
 ## Execution Constraints
 
-- Publish, upload, and tag steps each need Jeff's explicit approval.
+- Publish, upload, and tag steps each need jedtech's explicit approval.
 - No edits to NeoForge pins or `neoforge.mods.toml`. No NeoForge build.
 - No edits to `specs/completed/`, `scripts/`, or skill files.
 - Use `.\gradlew.bat` with the Java 25 toolchain. PowerShell syntax only.
-- Launch one client at a time. The next launch waits for Jeff's recorded result.
-- Do not bump `mod_version` until Gate A is approved. Approved by Jeff on 2026-11-29.
+- Launch one client at a time. The next launch waits for jedtech's recorded result.
+- Do not bump `mod_version` until Gate A is approved. Approved by jedtech on 2026-11-29.
 
 ## Pins (assess)
 
@@ -57,7 +57,7 @@ Status: Complete. Fabric published and tagged. NeoForge deferred. No GitHub Rele
 
 ## Applied (2026-11-29)
 
-Approved by Jeff: Fabric-only version bumps (`xp_stream` 1.1.11, `saturation_regen` 1.0.6) and deferred NeoForge.
+Approved by jedtech: Fabric-only version bumps (`xp_stream` 1.1.11, `saturation_regen` 1.0.6) and deferred NeoForge.
 
 Applied pins: `fabric_minecraft_version=26.4-pre-2`, `fabric_loader_version=0.20.1`, `fabric_api_version=0.167.1+26.4`. NeoForge pins unchanged. `fabric.mod.json` ranges unchanged (`>=26.4-alpha.10 <26.5-`). No NeoForge descriptor or pin edits.
 
@@ -78,10 +78,10 @@ Pairs to test: `xp_stream` Fabric; `saturation_regen` Fabric. Deferred: both mod
 
 Publishing tools: Minotaur `2.10.0` and CurseForge Publish `0.11.0` match current Plugin Portal latest. No plugin pin change.
 
-Approved by Jeff: xp_stream 1.1.11 fabric modrinth 26.4-pre-2 beta
-Approved by Jeff: xp_stream 1.1.11 fabric curseforge 26-4-snapshot beta
-Approved by Jeff: saturation_regen 1.0.6 fabric modrinth 26.4-pre-2 beta
-Approved by Jeff: saturation_regen 1.0.6 fabric curseforge 26-4-snapshot beta
+Approved by jedtech: xp_stream 1.1.11 fabric modrinth 26.4-pre-2 beta
+Approved by jedtech: xp_stream 1.1.11 fabric curseforge 26-4-snapshot beta
+Approved by jedtech: saturation_regen 1.0.6 fabric modrinth 26.4-pre-2 beta
+Approved by jedtech: saturation_regen 1.0.6 fabric curseforge 26-4-snapshot beta
 
 ### Preflight
 
@@ -93,10 +93,10 @@ Approved by Jeff: saturation_regen 1.0.6 fabric curseforge 26-4-snapshot beta
 | --- | --- | --- | --- |
 | xp_stream 1.1.11 | Modrinth | listed | version `vOMM6bto`, https://modrinth.com/project/QZqv3OuH/version/vOMM6bto — game `26.4-pre-2`, loader fabric, beta, file `xp_stream-fabric-26.4-pre-2-1.1.11.jar` |
 | saturation_regen 1.0.6 | Modrinth | listed | version `6nC9bWHN`, https://modrinth.com/project/tVSBFigM/version/6nC9bWHN — game `26.4-pre-2`, loader fabric, beta, file `saturation_regen-fabric-26.4-pre-2-1.0.6.jar` |
-| xp_stream 1.1.11 | CurseForge | listed (Jeff, dashboard) | project 1411450 |
-| saturation_regen 1.0.6 | CurseForge | listed (Jeff, dashboard) | project 1504958 |
+| xp_stream 1.1.11 | CurseForge | listed (jedtech, dashboard) | project 1411450 |
+| saturation_regen 1.0.6 | CurseForge | listed (jedtech, dashboard) | project 1504958 |
 
-CurseForge: Jeff confirmed both new Fabric files look good on the author dashboard (2026-11-29).
+CurseForge: jedtech confirmed both new Fabric files look good on the author dashboard (2026-11-29).
 
 ### Closeout
 
@@ -108,12 +108,12 @@ Smoke test:
 
 | Variant | Tested game | Result | Checks | Tester |
 | --- | --- | --- | --- | --- |
-| xp_stream fabric | 26.4-pre-2 | PASS | load, burst pickup, XP totals, Mending | Jeff, 2026-11-29 |
-| saturation_regen fabric | 26.4-pre-2 | PASS | eat-when-hungry healing | Jeff, 2026-11-29 |
+| xp_stream fabric | 26.4-pre-2 | PASS | load, burst pickup, XP totals, Mending | jedtech, 2026-11-29 |
+| saturation_regen fabric | 26.4-pre-2 | PASS | eat-when-hungry healing | jedtech, 2026-11-29 |
 
 ## Tasks
 
-- [x] **Task 1: Gate A.** Jeff approved Fabric-only bumps and deferred NeoForge on 2026-11-29.
+- [x] **Task 1: Gate A.** jedtech approved Fabric-only bumps and deferred NeoForge on 2026-11-29.
 - [x] **Task 2: Apply Fabric pin.** Root `gradle.properties`: `fabric_minecraft_version=26.4-pre-2`. Loader `0.20.1`, API `0.167.1+26.4`, and NeoForge lines unchanged.
 - [x] **Task 3: Bump shared mod versions.** `mods/xp_stream/gradle.properties` to `1.1.11`, `mods/saturation_regen/gradle.properties` to `1.0.6`.
 - [x] **Task 4: Add Fabric-only changelog entries.** `## [1.1.11] - 2026-11-29` and `## [1.0.6] - 2026-11-29`, each with `### Changed` "Updated for Minecraft 26.4 pre-release 2 on Fabric."
@@ -121,12 +121,12 @@ Smoke test:
 - [x] **Task 6: Verify JARs.** `xp_stream-fabric-26.4-pre-2-1.1.11.jar` and `saturation_regen-fabric-26.4-pre-2-1.0.6.jar`. Both `depends.minecraft` `>=26.4-alpha.10 <26.5-`.
 - [x] **Task 7: Update `plan.md`** after apply, validate, and publish. Apply, validate, publish, and closeout recorded.
 - [x] **Task 8: Commit and push.** Source `9cacaa0`; plan closeout `e40eb96`. Pushed to `origin/main`. No PR.
-- [x] **Task 9: Smoke test, one client at a time (Jeff).**
+- [x] **Task 9: Smoke test, one client at a time (jedtech).**
   1. [x] `just run-client xp_stream fabric`: PASS (load, burst pickup, XP totals, Mending). Runtime accepted 26.4-pre-2.
   2. [x] `just run-client saturation_regen fabric`: PASS (eat-when-hungry healing).
 - [x] **Task 10: CurseForge catalog check** at publish time. Preflight passed `minecraft-26-snapshots` / `26-4-snapshot` for both mods on Fabric.
-- [x] **Task 11: Stop for publish decision.** Jeff approved the Fabric set on 2026-11-29 (`proceed`).
-- [x] **Task 12: Publish Fabric.** Modrinth verified via API. CurseForge confirmed by Jeff on the author dashboard.
+- [x] **Task 11: Stop for publish decision.** jedtech approved the Fabric set on 2026-11-29 (`proceed`).
+- [x] **Task 12: Publish Fabric.** Modrinth verified via API. CurseForge confirmed by jedtech on the author dashboard.
 - [x] **Task 13: Closeout tag** `monorepo-26.4-pre-2+26.3-2026-11-29` on `9cacaa0`.
 
 ## Validation Strategy
@@ -134,7 +134,7 @@ Smoke test:
 - Fabric builds of both mods succeed under Java 25 (Task 5).
 - JAR names and `fabric.mod.json` values match Success Criteria 4 and 5 (Task 6). Runtime acceptance of 26.4-pre-2 by `>=26.4-alpha.10 <26.5-` is confirmed by client load (Task 9).
 - Diff changes only Fabric lines in `gradle.properties` plus version/changelog. No file under `mods/*/neoforge` changes (Success Criteria 1 and 6).
-- Jeff's recorded smoke-test results for both mods on Fabric (Task 9).
+- jedtech's recorded smoke-test results for both mods on Fabric (Task 9).
 - Results and approval are in `plan.md` (Task 7, Success Criteria 9).
 
 ## Risks / Follow-ups
@@ -142,7 +142,7 @@ Smoke test:
 - **Fabric API gap:** No API build lists `26.4-pre-2`. These mods do not depend on Fabric API at compile time. Both Fabric clients loaded on 26.4-pre-2.
 - **NeoForge deferred:** Same as pre-1: NeoForm exists, NeoForge runtime does not. Re-check Maven when the next NeoForge upgrade starts.
 - **Shared version with deferred NeoForge:** Source will read 1.1.11 / 1.0.6; last published NeoForge files stay at the previous published NeoForge versions.
-- **CurseForge tags:** Preflight used `26-4-snapshot`. Jeff confirmed the new files look good on the dashboard.
+- **CurseForge tags:** Preflight used `26-4-snapshot`. jedtech confirmed the new files look good on the dashboard.
 - **Smoke coverage:** Burst pickup, XP totals, Mending, and eat-when-hungry healing passed. Broader 26.4-pre-2 bug-fix surface was not retested.
 - **Git identity:** Closeout tag used this machine's existing git config (`Your Name <your.email@example.com>`). Git config was not changed.
 - **Closeout tag:** `monorepo-26.4-pre-2+26.3-2026-11-29` on `9cacaa0`, pushed. The later commit `e40eb96` only updated this plan.

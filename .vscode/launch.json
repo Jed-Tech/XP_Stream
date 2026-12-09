@@ -12,11 +12,11 @@
       "projectName": "xp_stream-neoforge",
       "mainClass": "net.neoforged.devlaunch.Main",
       "args": [
-        "@C:\\Users\\jedde\\GithubRepos\\Minecraft\\XP_Stream\\mods\\xp_stream\\neoforge\\build\\moddev\\clientRunProgramArgs.txt"
+        "@${workspaceFolder}/mods/xp_stream/neoforge/build/moddev/clientRunProgramArgs.txt"
       ],
       "vmArgs": [
-        "@C:\\Users\\jedde\\GithubRepos\\Minecraft\\XP_Stream\\mods\\xp_stream\\neoforge\\build\\moddev\\clientRunVmArgs.txt",
-        "-Dfml.modFolders\u003dxp_stream%%C:\\Users\\jedde\\GithubRepos\\Minecraft\\XP_Stream\\mods\\xp_stream\\neoforge\\bin\\main"
+        "@${workspaceFolder}/mods/xp_stream/neoforge/build/moddev/clientRunVmArgs.txt",
+        "-Dfml.modFolders=xp_stream%%${workspaceFolder}/mods/xp_stream/neoforge/bin/main"
       ],
       "cwd": "${workspaceFolder}\\mods\\xp_stream\\neoforge\\run",
       "env": {},
@@ -34,11 +34,11 @@
       "projectName": "xp_stream-neoforge",
       "mainClass": "net.neoforged.devlaunch.Main",
       "args": [
-        "@C:\\Users\\jedde\\GithubRepos\\Minecraft\\XP_Stream\\mods\\xp_stream\\neoforge\\build\\moddev\\serverRunProgramArgs.txt"
+        "@${workspaceFolder}/mods/xp_stream/neoforge/build/moddev/serverRunProgramArgs.txt"
       ],
       "vmArgs": [
-        "@C:\\Users\\jedde\\GithubRepos\\Minecraft\\XP_Stream\\mods\\xp_stream\\neoforge\\build\\moddev\\serverRunVmArgs.txt",
-        "-Dfml.modFolders\u003dxp_stream%%C:\\Users\\jedde\\GithubRepos\\Minecraft\\XP_Stream\\mods\\xp_stream\\neoforge\\bin\\main"
+        "@${workspaceFolder}/mods/xp_stream/neoforge/build/moddev/serverRunVmArgs.txt",
+        "-Dfml.modFolders=xp_stream%%${workspaceFolder}/mods/xp_stream/neoforge/bin/main"
       ],
       "cwd": "${workspaceFolder}\\mods\\xp_stream\\neoforge\\run",
       "env": {},
