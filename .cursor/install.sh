@@ -27,3 +27,5 @@ export PATH="$JAVA_HOME/bin:$PATH"
 
 [ ! -d '/agent/repos/XP_Stream' ] || cd '/agent/repos/XP_Stream' || exit $?
 ./gradlew --version
+# Shared NFRT cache for both NeoForge modules; skip Fabric and full :build.
+./gradlew :mods:xp_stream:neoforge:createMinecraftArtifacts
