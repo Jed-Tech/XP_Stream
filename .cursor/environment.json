@@ -1,0 +1,5 @@
+{
+  "name": "Jed-Tech/XP_Stream",
+  "install": "[ ! -d '/agent/repos/XP_Stream' ] || cd '/agent/repos/XP_Stream' || exit $?\nbash .cursor/install.sh",
+  "start": ""
+}
