@@ -9,7 +9,7 @@ One combined Minecraft 26.4 release of `xp_stream` and `saturation_regen` on Fab
 - Versions: `xp_stream` **1.1.13**, `saturation_regen` **1.0.8** (both loaders). No 1.1.14 or 1.0.9.
 - Pins applied. Cloud pair builds re-run after the version collapse.
 - One publish pass per mod (Fabric, then NeoForge). One tag `monorepo-26.4-<YYYY-MM-DD>`.
-- Client smoke tests passed 2026-12-09 (jedtech, all four pairs). Preflight passed after the approved Fabric CurseForge slug change. All eight `just publish` commands ran 2026-12-09 as **release**. Modrinth and CurseForge are listed. Closeout tag `monorepo-26.4-2026-12-09`. No GitHub Release.
+- Client smoke tests passed 2026-12-09 (jedtech, all four pairs). Preflight passed after the approved Fabric CurseForge slug change. All eight `just publish` commands ran 2026-12-09 as **release**. Modrinth and CurseForge are listed. Closeout tag `monorepo-26.4-2026-12-09` on `642bd77a4d4599b384235070d99964336d7d90e1`. No GitHub Release.
 
 ## Approach
 
@@ -82,7 +82,7 @@ One combined Minecraft 26.4 release of `xp_stream` and `saturation_regen` on Fab
   | saturation_regen 1.0.8 neoforge curseforge | succeeded | listed, `release` (type 1), game `26.4`, Client/Server/NeoForge, file `saturation_regen-neoforge-26.4-1.0.8.jar` | file `10157571` https://www.curseforge.com/minecraft/mc-mods/saturation-regen/files/10157571 |
 
   jedtech confirmed CurseForge 2026-12-09. Public files API later listed all four. Did not retry any CurseForge upload.
-- [ ] **14. Closeout tag.** `monorepo-26.4-2026-12-09` (America/Denver). No GitHub Release. Collision check: name is unused locally and on origin.
+- [x] **14. Closeout tag.** Annotated `monorepo-26.4-2026-12-09` (America/Denver) on `642bd77a4d4599b384235070d99964336d7d90e1`. Collision check: name was unused locally and on origin. No GitHub Release.
 - [x] **15. Retain — 2026-12-09.** `spar-retain`: spec and plan reconciled; folder archived to `specs/completed/minecraft_26_4/`. No broader doc edits (`Docs/technicalBrief.md` remains stale on `saturation_regen` NeoForge; out of scope).
 
 ## Pins — filled 2026-12-08
@@ -106,7 +106,7 @@ Fabric API: **`0.169.2+26.4`**. NeoForge runtime: **`26.4.0.0-beta`**.
 - **Builds:** four pair `build` tasks (task 7). JAR names 1.1.13 / 1.0.8, declared ranges.
 - **Smoke:** all four clients PASS (jedtech 2026-12-09, task 9).
 - **Publish:** eight `just publish` commands ran as `release` (task 13). Modrinth listed. CurseForge listed after jedtech confirmed (file IDs in task 13).
-- **Tag:** `monorepo-26.4-2026-12-09` (task 14).
+- **Tag:** annotated `monorepo-26.4-2026-12-09` on `642bd77a4d4599b384235070d99964336d7d90e1` (task 14). No GitHub Release.
 
 ## Risks / Follow-ups
 

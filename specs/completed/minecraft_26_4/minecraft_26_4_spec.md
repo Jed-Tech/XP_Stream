@@ -8,7 +8,7 @@ One combined Minecraft **26.4** release of `xp_stream` and `saturation_regen` on
 
 This is the **next change after** shipped `minecraft_26_4_rc_1`. RC1 Fabric files were already on Modrinth and CurseForge and were not replaced.
 
-**Shipped 2026-12-09.** Both loader gates were true. One shared `mod_version` bump per mod covers both loaders: `xp_stream` **1.1.13**, `saturation_regen` **1.0.8**. There is no 1.1.14 or 1.0.9. One changelog entry per version names Minecraft 26.4 on Fabric and NeoForge. All four clients were smoke-tested. All eight files uploaded as **release** (Modrinth then CurseForge; XP Stream before Saturation Regen; Fabric then NeoForge). Fabric CurseForge catalog is `minecraft-26-4` / `26-4`. GitHub Releases were not requested. Closeout tag: `monorepo-26.4-2026-12-09` (see `plan.md` for the tagged commit).
+**Shipped 2026-12-09.** Both loader gates were true. One shared `mod_version` bump per mod covers both loaders: `xp_stream` **1.1.13**, `saturation_regen` **1.0.8**. There is no 1.1.14 or 1.0.9. One changelog entry per version names Minecraft 26.4 on Fabric and NeoForge. All four clients were smoke-tested. All eight files uploaded as **release** (Modrinth then CurseForge; XP Stream before Saturation Regen; Fabric then NeoForge). Fabric CurseForge catalog is `minecraft-26-4` / `26-4`. GitHub Releases were not requested. Closeout tag: `monorepo-26.4-2026-12-09` on `642bd77a4d4599b384235070d99964336d7d90e1`.
 
 ## Problem
 
