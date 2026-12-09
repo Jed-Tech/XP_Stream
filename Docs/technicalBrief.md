@@ -48,6 +48,8 @@ Common commands:
 - `just saturation-regen-neoforge-client`
 - `just saturation-regen-publish`
 
+Linux cloud agents compile with `./gradlew :mods:<mod>:<loader>:build` (see `.cursor/environment.json`). Gameplay smoke tests and publishing stay on jedtech's computer.
+
 ## Update Workflow
 
 Minecraft and loader version bumps, and the releases that follow them, go through the [release and upgrade flow](release-and-upgrades-flow/README.md). That folder is the source of truth. The steps are assess, apply, validate, publish, then GitHub release and closeout. A hotfix that does not change Minecraft or loader pins starts at apply. Current pins and changelog text are updated in those steps, not in this brief.
