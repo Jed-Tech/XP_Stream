@@ -47,7 +47,7 @@ if (modrinthProjectId) {
         projectId = modrinthProjectId
         versionNumber = modVersion
         versionName = "${modName} ${modVersion} (Fabric) for ${mcVersion}"
-        versionType = "beta"
+        versionType = "release"
         environment = "server_only"
         changelog = getChangelogSection()
         uploadFile = project(":mods:${modId}:fabric").tasks.jar
@@ -72,7 +72,7 @@ if (curseforgeProjectId) {
                 artifacts.register("main") {
                     from(project(":mods:${modId}:fabric").tasks.named("jar"))
                     displayName = "${modName} ${modVersion} (Fabric) for ${mcVersion}"
-                    releaseType = ReleaseType.BETA
+                    releaseType = ReleaseType.RELEASE
                     changelog {
                         format = ChangelogFormat.MARKDOWN
                         from(getChangelogSection())

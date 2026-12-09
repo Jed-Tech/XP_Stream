@@ -1,16 +1,14 @@
 # minecraft_26_4 - Intent and Specifications
 
-<!-- Plan/act use specs/active/minecraft_26_4/. After Retain: specs/completed/minecraft_26_4/. -->
+<!-- Archived at specs/completed/minecraft_26_4/. -->
 
 ## Summary
 
-Move every mod under `mods/` (`xp_stream` and `saturation_regen`) from the shipped 26.4 RC1 baseline to Minecraft **26.4 full release**, using [Docs/release-and-upgrades-flow](../../../Docs/release-and-upgrades-flow/README.md).
+One combined Minecraft **26.4** release of `xp_stream` and `saturation_regen` on Fabric and NeoForge, using [Docs/release-and-upgrades-flow](../../../Docs/release-and-upgrades-flow/README.md).
 
-This is the **next change after** shipped `minecraft_26_4_rc_1`. RC1 Fabric files are already on Modrinth and CurseForge. Do not edit, continue, or retain that spec from this folder.
+This is the **next change after** shipped `minecraft_26_4_rc_1`. RC1 Fabric files were already on Modrinth and CurseForge and were not replaced.
 
-**One combined 26.4 release for Fabric and NeoForge.** Both loader gates are true. One shared `mod_version` bump per mod covers both loaders: `xp_stream` **1.1.13**, `saturation_regen` **1.0.8**. There is no 1.1.14 or 1.0.9. One changelog entry per version names Minecraft 26.4 on Fabric and NeoForge. Publish is one pass per mod (Fabric, then NeoForge). One closeout tag: `monorepo-26.4-<YYYY-MM-DD>`.
-
-Both mods ship publicly on Fabric and NeoForge. Publish, upload, and tag still need jedtech's explicit approval. GitHub Releases are not requested.
+**Shipped 2026-12-09.** Both loader gates were true. One shared `mod_version` bump per mod covers both loaders: `xp_stream` **1.1.13**, `saturation_regen` **1.0.8**. There is no 1.1.14 or 1.0.9. One changelog entry per version names Minecraft 26.4 on Fabric and NeoForge. All four clients were smoke-tested. All eight files uploaded as **release** (Modrinth then CurseForge; XP Stream before Saturation Regen; Fabric then NeoForge). Fabric CurseForge catalog is `minecraft-26-4` / `26-4`. GitHub Releases were not requested. Closeout tag: `monorepo-26.4-2026-12-09` (see `plan.md` for the tagged commit).
 
 ## Problem
 
@@ -146,8 +144,10 @@ Both `xp_stream` and `saturation_regen` are public NeoForge 26.4 releases. [Docs
 9. **CurseForge catalog.** If preflight requires a 26.4 release slug, changing `curseforge_fabric_game_version_type` and `curseforge_fabric_game_version_slug` is approved. Changing the NeoForge equivalent mapping (today derived from `neoforge_minecraft_version` as `minecraft-26-4` / `26-4`) is approved if preflight requires it.
 10. **Fabric API pin.** Do not pin a version in this spec. At apply, pick the build Fabric recommends then and record it in `plan.md` (`0.169.2+26.4` recorded 2026-12-08).
 11. **Git.** Apply on `main` to `origin/main` unless jedtech names another branch ([flow README](../../../Docs/release-and-upgrades-flow/README.md#git-workflow)).
-12. **No GitHub Release** unless jedtech requests one.
+12. **No GitHub Release** unless jedtech requests one. None was requested at closeout.
 13. **NeoForge runtime.** Target `net.neoforged:neoforge` **`26.4.0.0-beta`**. jedtech 2026-12-08: this artifact satisfies the NeoForge gate. Newest 26.3 build `26.3.0.119` is not the 26.4 pin.
+14. **Fabric CurseForge catalog.** Preflight required the 26.4 release slug. Applied `curseforge_fabric_game_version_type=minecraft-26-4` and `curseforge_fabric_game_version_slug=26-4` (decision 9).
+15. **Release channel.** jedtech 2026-12-09: all eight uploads as `release`. Fabric Minotaur `versionType` and CurseForge `ReleaseType` were changed from `beta` to `release` before upload. NeoForge was already `release`.
 
 ## Open Questions
 
