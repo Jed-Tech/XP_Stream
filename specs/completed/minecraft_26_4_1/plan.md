@@ -9,7 +9,7 @@ One combined Minecraft **26.4.1** compatibility release of `xp_stream` and `satu
 - Versions: `xp_stream` **1.1.14**, `saturation_regen` **1.0.9** (both loaders).
 - Pins **applied**: Fabric `26.4.1` / loader `0.20.1` / API `0.170.0+26.4.1`; NeoForge MC `26.4.1` / `26.4.1.3-beta` / min **`26.4.0.0-beta`** / MDG `2.0.151`; Loom `1.19.7`.
 - Declared ranges unchanged: Fabric `>=26.4-alpha.10 <26.5-` (+ `fabricloader` `>=0.18.4`); NeoForge Minecraft `[26.4-,)` (+ `loaderVersion` `[1,)`).
-- Java 25 unchanged. Cloud pair builds **PASS** (2026-12-19). Local pair builds **PASS**. `jedtech` smoke tests **PASS** (task 9). Preflight **PASS** after Fabric CurseForge slug `26-4-1`. All eight `just publish` commands ran 2026-12-19 as **release**. Modrinth and CurseForge listed. Closeout tag `monorepo-26.4.1-2026-12-19` on the retain/closeout commit (pair-build source `b45cab0075a29751f0eb3d2979b919eb80ecbd56`). No GitHub Release.
+- Java 25 unchanged. Cloud pair builds **PASS** (2026-12-19). Local pair builds **PASS**. `jedtech` smoke tests **PASS** (task 9). Preflight **PASS** after Fabric CurseForge slug `26-4-1`. All eight `just publish` commands ran 2026-12-19 as **release**. Modrinth and CurseForge listed. Closeout tag `monorepo-26.4.1-2026-12-19` on `a276a285c3f922598b1afb579e732ddace8b1ad5`. No GitHub Release.
 
 ## Approach
 
@@ -122,7 +122,7 @@ CurseForge Fabric applied: `minecraft-26-4` / `26-4-1` (Decision 8; preflight re
   | saturation_regen 1.0.9 neoforge curseforge | succeeded | listed, `release` (type 1), game `26.4`/`26.4.1`, Client/Server/NeoForge, file `saturation_regen-neoforge-26.4.1-1.0.9.jar` | file `10451519` https://www.curseforge.com/minecraft/mc-mods/saturation-regen/files/10451519 |
 
   `jedtech` confirmed CurseForge 2026-12-19. Public files API lists all four. Did not retry any CurseForge upload.
-- [x] **14. Closeout tag.** Annotated `monorepo-26.4.1-2026-12-19` (America/Denver) on the retain/closeout commit that includes Fabric CurseForge slug `26-4-1` and this archived record. Pair-build/publish JAR source: `b45cab0075a29751f0eb3d2979b919eb80ecbd56`. Collision check: name unused locally and on origin. No GitHub Release.
+- [x] **14. Closeout tag.** Annotated `monorepo-26.4.1-2026-12-19` (America/Denver) on `a276a285c3f922598b1afb579e732ddace8b1ad5` (retain/closeout; pair-build JAR source `b45cab0075a29751f0eb3d2979b919eb80ecbd56`). Collision check: name unused locally and on origin. No GitHub Release.
 - [x] **15. Retain — 2026-12-19.** `spar-retain`: spec and plan reconciled; folder archived to `specs/completed/minecraft_26_4_1/`. No broader doc edits (`Docs/technicalBrief.md` remains stale on `saturation_regen` NeoForge; out of scope).
 
 ## Validation Strategy
@@ -132,7 +132,7 @@ CurseForge Fabric applied: `minecraft-26-4` / `26-4-1` (Decision 8; preflight re
 - **Builds:** Four pair `build` tasks (task 8) **PASS** on cloud 2026-12-19; JAR names and packaged ranges match Pins.
 - **Smoke:** Four clients **PASS** on `jedtech` 2026-12-19 (task 9).
 - **Publish:** Eight `just publish` commands ran as `release` (task 13). Modrinth listed. CurseForge listed after `jedtech` confirmed (file IDs in task 13).
-- **Tag / retain:** annotated `monorepo-26.4.1-2026-12-19` on the retain/closeout commit (task 14); pair-build source `b45cab0075a29751f0eb3d2979b919eb80ecbd56`; `spar-retain` archived to `specs/completed/minecraft_26_4_1/` (task 15). No GitHub Release.
+- **Tag / retain:** annotated `monorepo-26.4.1-2026-12-19` on `a276a285c3f922598b1afb579e732ddace8b1ad5` (task 14); `spar-retain` archived to `specs/completed/minecraft_26_4_1/` (task 15). No GitHub Release.
 
 ## Risks / Follow-ups
 

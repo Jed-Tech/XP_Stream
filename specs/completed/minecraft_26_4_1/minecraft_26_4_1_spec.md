@@ -8,7 +8,7 @@ Compatibility-only Minecraft **26.4.1** upgrade of `xp_stream` and `saturation_r
 
 This is the **next change after** shipped `minecraft_26_4` (closeout tag `monorepo-26.4-2026-12-09`). Assess (2026-12-19) found usable runtimes on **both** loaders. Shared patch bumps: `xp_stream` **1.1.14**, `saturation_regen` **1.0.9**. No gameplay or mixin feature work unless smoke tests force a fix.
 
-**Shipped 2026-12-19.** Gate 1 approved by `jedtech` with `neoforge_dependency_minimum=26.4.0.0-beta` kept. Gate 2 approved; pins applied; all four pair builds and clients **PASS**. All eight files uploaded as **release**. Fabric CurseForge catalog is `minecraft-26-4` / `26-4-1`. GitHub Releases were not requested. Closeout tag: `monorepo-26.4.1-2026-12-19` on the retain/closeout commit (pair-build source `b45cab0075a29751f0eb3d2979b919eb80ecbd56`).
+**Shipped 2026-12-19.** Gate 1 approved by `jedtech` with `neoforge_dependency_minimum=26.4.0.0-beta` kept. Gate 2 approved; pins applied; all four pair builds and clients **PASS**. All eight files uploaded as **release**. Fabric CurseForge catalog is `minecraft-26-4` / `26-4-1`. GitHub Releases were not requested. Closeout tag: `monorepo-26.4.1-2026-12-19` on `a276a285c3f922598b1afb579e732ddace8b1ad5`.
 
 ## Problem
 
@@ -90,7 +90,7 @@ One Minecraft **26.4.1** compatibility upgrade: both loaders (gates true), one s
 5. **Pair builds** succeed for all four `mods/<mod>/<loader>` targets against the 26.4.1 pins (cloud: `./gradlew :mods:<mod>:<loader>:build`).
 6. **Smoke tests** (`jedtech`, one client at a time): XP burst pickup, XP totals, Mending; saturation_regen eat-when-hungry healing — on Fabric and NeoForge at runtime `26.4.1`.
 7. **Publish** (after approval lines): Modrinth exact `26.4.1`; CurseForge catalog confirmed in preflight; update Fabric slug to `26-4-1` if preflight requires it; all uploads as `release`.
-8. **Closeout.** Annotated tag `monorepo-26.4.1-2026-12-19` (America/Denver) on the retain/closeout commit; pair-build source `b45cab0075a29751f0eb3d2979b919eb80ecbd56`; no GitHub Release; then `spar-retain`.
+8. **Closeout.** Annotated tag `monorepo-26.4.1-2026-12-19` (America/Denver) on `a276a285c3f922598b1afb579e732ddace8b1ad5`; no GitHub Release; then `spar-retain`.
 
 ## Decisions
 
@@ -105,7 +105,7 @@ Fixed by Gate 1 (`jedtech`, 2026-12-19):
 7. **Java.** Stay on Java 25; no cloud JDK bump.
 8. **CurseForge.** Preflight required the 26.4.1 Fabric slug. Applied `curseforge_fabric_game_version_type=minecraft-26-4` and `curseforge_fabric_game_version_slug=26-4-1`. NeoForge derivation for pin `26.4.1` is the same pair.
 9. **Publish channel.** All eight uploads as `release` (2026-12-19).
-10. **Closeout.** Annotated tag `monorepo-26.4.1-2026-12-19` on the retain/closeout commit; pair-build source `b45cab0075a29751f0eb3d2979b919eb80ecbd56`; no GitHub Release.
+10. **Closeout.** Annotated tag `monorepo-26.4.1-2026-12-19` on `a276a285c3f922598b1afb579e732ddace8b1ad5`; no GitHub Release.
 11. **Upstream impact.** Mojang 26.4.1 notes list no XP orb, Mending, hunger, saturation, exhaustion, or natural-regen changes. Mixin targets treated as **no known impact**; smoke-test those paths anyway.
 12. **Git.** Spec/plan work continues on the feature branch / PR until Apply; flow default for apply commits remains `main` unless `jedtech` names another branch.
 
