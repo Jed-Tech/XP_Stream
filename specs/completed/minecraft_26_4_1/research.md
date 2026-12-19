@@ -58,8 +58,8 @@ Assess snapshot for Gate 1. Sources checked independently per loader. Do not tre
 
 - Modrinth lists game version **`26.4.1`** (`version_type: release`, `major: true`).
 - CurseForge browse/files for other mods already show **`26.4.1`** as a game version.
-- Fabric publish properties today: `curseforge_fabric_game_version_type=minecraft-26-4`, `curseforge_fabric_game_version_slug=26-4`.
-- NeoForge CurseForge derivation (`deriveCurseForgeMinecraftVersion`): pin `26.4.1` → type `minecraft-26-4`, slug **`26-4-1`**. Confirm both Fabric and NeoForge catalog pairs at publish preflight; changing Fabric type/slug needs Gate 1 / publish approval if preflight requires it.
+- Fabric publish properties at assess: `curseforge_fabric_game_version_type=minecraft-26-4`, `curseforge_fabric_game_version_slug=26-4`.
+- NeoForge CurseForge derivation (`deriveCurseForgeMinecraftVersion`): pin `26.4.1` → type `minecraft-26-4`, slug **`26-4-1`**. Publish preflight required the Fabric slug change; applied `26-4-1` (Decision 8).
 
 ## Approved pins (Gate 1 — `jedtech` 2026-12-19)
 

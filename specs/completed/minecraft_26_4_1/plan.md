@@ -1,7 +1,6 @@
 # Implementation Plan - minecraft_26_4_1
 
-<!-- Plan/act use specs/active/minecraft_26_4_1/plan.md. After Retain: specs/completed/minecraft_26_4_1/plan.md. -->
-<!-- Aligns with minecraft_26_4_1_spec.md in this folder. Gates 1–2 approved; cloud Apply + pair builds done; awaiting jedtech smoke/publish. -->
+<!-- Archived at specs/completed/minecraft_26_4_1/. Aligns with minecraft_26_4_1_spec.md in this folder. -->
 
 ## Summary
 
@@ -10,8 +9,7 @@ One combined Minecraft **26.4.1** compatibility release of `xp_stream` and `satu
 - Versions: `xp_stream` **1.1.14**, `saturation_regen` **1.0.9** (both loaders).
 - Pins **applied**: Fabric `26.4.1` / loader `0.20.1` / API `0.170.0+26.4.1`; NeoForge MC `26.4.1` / `26.4.1.3-beta` / min **`26.4.0.0-beta`** / MDG `2.0.151`; Loom `1.19.7`.
 - Declared ranges unchanged: Fabric `>=26.4-alpha.10 <26.5-` (+ `fabricloader` `>=0.18.4`); NeoForge Minecraft `[26.4-,)` (+ `loaderVersion` `[1,)`).
-- Java 25 unchanged. Cloud pair builds **PASS** (2026-12-19). Next: `jedtech` smoke tests (task 9), then publish/closeout.
-- Publish as `release`. Closeout tag `monorepo-26.4.1-<YYYY-MM-DD>`. No GitHub Release unless requested.
+- Java 25 unchanged. Cloud pair builds **PASS** (2026-12-19). Local pair builds **PASS**. `jedtech` smoke tests **PASS** (task 9). Preflight **PASS** after Fabric CurseForge slug `26-4-1`. All eight `just publish` commands ran 2026-12-19 as **release**. Modrinth and CurseForge listed. Closeout tag `monorepo-26.4.1-2026-12-19` on the retain/closeout commit (pair-build source `b45cab0075a29751f0eb3d2979b919eb80ecbd56`). No GitHub Release.
 
 ## Approach
 
@@ -45,7 +43,7 @@ One combined Minecraft **26.4.1** compatibility release of `xp_stream` and `satu
 | xp_stream | 1.1.13 | 1.1.14 |
 | saturation_regen | 1.0.8 | 1.0.9 |
 
-CurseForge Fabric today: `minecraft-26-4` / `26-4`. Update slug to `26-4-1` if preflight requires it (spec Decision 8). NeoForge derivation for pin `26.4.1` → `minecraft-26-4` / `26-4-1`.
+CurseForge Fabric applied: `minecraft-26-4` / `26-4-1` (Decision 8; preflight required the slug change). NeoForge derivation for pin `26.4.1` → `minecraft-26-4` / `26-4-1`.
 
 ## Tasks
 
@@ -75,48 +73,71 @@ CurseForge Fabric today: `minecraft-26-4` / `26-4`. Update slug to `26-4-1` if p
   | xp_stream neoforge | `mods/xp_stream/neoforge/build/libs/xp_stream-neoforge-26.4.1-1.1.14.jar` (`1.1.14`) | minecraft `[26.4-,)`; neoforge `[26.4.0.0-beta,)`; `loaderVersion` `[1,)` | **BUILD SUCCESSFUL** |
   | saturation_regen neoforge | `mods/saturation_regen/neoforge/build/libs/saturation_regen-neoforge-26.4.1-1.0.9.jar` (`1.0.9`) | minecraft `[26.4-,)`; neoforge `[26.4.0.0-beta,)`; `loaderVersion` `[1,)` | **BUILD SUCCESSFUL** |
 
-- [ ] **9. Smoke tests — `jedtech`, one client at a time** (`just run-client <mod> <loader>`):
+- [x] **9. Smoke tests — passed `jedtech` 2026-12-19.** One client at a time:
 
   | # | Command | Checks | Result |
   | --- | --- | --- | --- |
-  | 1 | `just run-client xp_stream fabric` | Load on `26.4.1`; burst pickup; XP totals; Mending | _pending_ |
-  | 2 | `just run-client saturation_regen fabric` | Eat-when-hungry healing | _pending_ |
-  | 3 | `just run-client xp_stream neoforge` | Load on `26.4.1`; burst pickup; XP totals; Mending | _pending_ |
-  | 4 | `just run-client saturation_regen neoforge` | Eat-when-hungry healing | _pending_ |
+  | 1 | `just run-client xp_stream fabric` | Load on `26.4.1`; burst pickup; XP totals; Mending | **PASS** |
+  | 2 | `just run-client saturation_regen fabric` | Eat-when-hungry healing | **PASS** |
+  | 3 | `just run-client xp_stream neoforge` | Load on `26.4.1`; burst pickup; XP totals; Mending | **PASS** |
+  | 4 | `just run-client saturation_regen neoforge` | Eat-when-hungry healing | **PASS** |
+- [x] **10. Publish-tool review — 2026-12-19.** Minotaur `2.10.0` is still latest (GitHub 2026-09-17, Plugin Portal latest). CurseForge Publish `0.11.0` is still latest (GitHub 2026-08-04, Plugin Portal latest). No plugin pin change. NeoForge CurseForge mapping for pin `26.4.1` is `minecraft-26-4` / `26-4-1`. Author APIs: Modrinth v2 version-create and CurseForge upload endpoints used by these plugin versions are unchanged.
+- [x] **11. Preflight — passed `jedtech` 2026-12-19.** First Fabric CurseForge pass failed: tag `minecraft-26-4` / `26-4` did not match pin `26.4.1`. Applied Decision 8 in root `gradle.properties`: `curseforge_fabric_game_version_slug=26-4-1` (type stayed `minecraft-26-4`). Re-ran both mods; all eight checks then passed.
 
-  Record each result here before the next launch.
-- [ ] **10. Publish-tool review ([04-publish.md](../../../Docs/release-and-upgrades-flow/04-publish.md)).** Check Minotaur / CurseForge Publish pins in `settings.gradle` vs current releases. Note only; upgrade plugins only if in-scope and needed.
-- [ ] **11. Preflight — `jedtech`.** `just publish-check <mod> <loader> <platform>` for each of eight targets. If Fabric CurseForge fails on slug `26-4`, apply approved change to `curseforge_fabric_game_version_slug=26-4-1` (type stays `minecraft-26-4` unless catalog requires otherwise). Re-run failed checks. Record PASS/FAIL table here.
-- [ ] **12. Stop for publish approval.** Present exact mod / version / loader / platform / game tag / channel. After `jedtech` approves, record lines before any upload:
+  | Check | Result |
+  | --- | --- |
+  | `xp_stream` fabric modrinth | PASS — Modrinth lists `26.4.1` / fabric; no existing `1.1.14` |
+  | `xp_stream` fabric curseforge | PASS after slug change — catalog `minecraft-26-4` / `26-4-1` |
+  | `xp_stream` neoforge modrinth | PASS — Modrinth lists `26.4.1` / neoforge; no existing `1.1.14` |
+  | `xp_stream` neoforge curseforge | PASS — catalog `minecraft-26-4` / `26-4-1`; NeoForge `26.4.1.3-beta` listed |
+  | `saturation_regen` fabric modrinth | PASS — Modrinth lists `26.4.1` / fabric; no existing `1.0.9` |
+  | `saturation_regen` fabric curseforge | PASS after slug change — catalog `minecraft-26-4` / `26-4-1` |
+  | `saturation_regen` neoforge modrinth | PASS — Modrinth lists `26.4.1` / neoforge; no existing `1.0.9` |
+  | `saturation_regen` neoforge curseforge | PASS — catalog `minecraft-26-4` / `26-4-1`; NeoForge `26.4.1.3-beta` listed |
+
+  Tokens accepted. Changelogs `## [1.1.14]` and `## [1.0.9]` present. No uploads run.
+- [x] **12. Stop for publish approval.** `jedtech` 2026-12-19: all eight uploads as **release**, in 04-publish order (Modrinth then CurseForge; XP Stream before Saturation Regen; Fabric then NeoForge). Approval lines recorded before any upload:
 
   ```text
   Approved by jedtech: xp_stream 1.1.14 fabric modrinth 26.4.1 release
   Approved by jedtech: xp_stream 1.1.14 neoforge modrinth 26.4.1 release
   Approved by jedtech: saturation_regen 1.0.9 fabric modrinth 26.4.1 release
   Approved by jedtech: saturation_regen 1.0.9 neoforge modrinth 26.4.1 release
-  Approved by jedtech: xp_stream 1.1.14 fabric curseforge <slug> release
-  Approved by jedtech: xp_stream 1.1.14 neoforge curseforge <slug> release
-  Approved by jedtech: saturation_regen 1.0.9 fabric curseforge <slug> release
-  Approved by jedtech: saturation_regen 1.0.9 neoforge curseforge <slug> release
+  Approved by jedtech: xp_stream 1.1.14 fabric curseforge 26-4-1 release
+  Approved by jedtech: xp_stream 1.1.14 neoforge curseforge 26-4-1 release
+  Approved by jedtech: saturation_regen 1.0.9 fabric curseforge 26-4-1 release
+  Approved by jedtech: saturation_regen 1.0.9 neoforge curseforge 26-4-1 release
   ```
+- [x] **13. Publish — uploads ran `jedtech` 2026-12-19.** Order: Modrinth then CurseForge; XP Stream before Saturation Regen; Fabric then NeoForge.
 
-  Replace `<slug>` with the preflight-confirmed CurseForge game version slug (expected `26-4-1`).
-- [ ] **13. Publish — `jedtech`.** Order: Modrinth then CurseForge; XP Stream before Saturation Regen; within each mod, Fabric then NeoForge. Use `just publish <mod> <loader> <platform>`. Verify each listing; record URLs/IDs here.
-- [ ] **14. Closeout tag.** Annotated `monorepo-26.4.1-<YYYY-MM-DD>` (America/Denver) on the published source commit. Collision-check local and remote tags first. No GitHub Release unless requested.
-- [ ] **15. Retain.** Run `spar-retain`; move folder to `specs/completed/minecraft_26_4_1/`; propose release commit/push with archived record.
+  | Target | Gradle | Public listing | Reference |
+  | --- | --- | --- | --- |
+  | xp_stream 1.1.14 fabric modrinth | succeeded | listed, `release`, game `26.4.1`, file `xp_stream-fabric-26.4.1-1.1.14.jar`, env `server_only` | version `SymWYY1G` https://modrinth.com/project/QZqv3OuH/version/SymWYY1G |
+  | xp_stream 1.1.14 neoforge modrinth | succeeded | listed, `release`, game `26.4.1`, file `xp_stream-neoforge-26.4.1-1.1.14.jar`, env `server_only` | version `ZRpSw6IF` https://modrinth.com/project/QZqv3OuH/version/ZRpSw6IF |
+  | saturation_regen 1.0.9 fabric modrinth | succeeded | listed, `release`, game `26.4.1`, file `saturation_regen-fabric-26.4.1-1.0.9.jar`, env `server_only` | version `67vdUmn1` https://modrinth.com/project/tVSBFigM/version/67vdUmn1 |
+  | saturation_regen 1.0.9 neoforge modrinth | succeeded | listed, `release`, game `26.4.1`, file `saturation_regen-neoforge-26.4.1-1.0.9.jar`, env `server_only` | version `Tk4ET5eO` https://modrinth.com/project/tVSBFigM/version/Tk4ET5eO |
+  | xp_stream 1.1.14 fabric curseforge | succeeded | listed, `release` (type 1), game `26.4`/`26.4.1`, Client/Server/Fabric, file `xp_stream-fabric-26.4.1-1.1.14.jar` | file `10451514` https://www.curseforge.com/minecraft/mc-mods/xp-stream/files/10451514 |
+  | xp_stream 1.1.14 neoforge curseforge | succeeded | listed, `release` (type 1), game `26.4`/`26.4.1`, Client/Server/NeoForge, file `xp_stream-neoforge-26.4.1-1.1.14.jar` | file `10451515` https://www.curseforge.com/minecraft/mc-mods/xp-stream/files/10451515 |
+  | saturation_regen 1.0.9 fabric curseforge | succeeded | listed, `release` (type 1), game `26.4`/`26.4.1`, Client/Server/Fabric, file `saturation_regen-fabric-26.4.1-1.0.9.jar` | file `10451517` https://www.curseforge.com/minecraft/mc-mods/saturation-regen/files/10451517 |
+  | saturation_regen 1.0.9 neoforge curseforge | succeeded | listed, `release` (type 1), game `26.4`/`26.4.1`, Client/Server/NeoForge, file `saturation_regen-neoforge-26.4.1-1.0.9.jar` | file `10451519` https://www.curseforge.com/minecraft/mc-mods/saturation-regen/files/10451519 |
+
+  `jedtech` confirmed CurseForge 2026-12-19. Public files API lists all four. Did not retry any CurseForge upload.
+- [x] **14. Closeout tag.** Annotated `monorepo-26.4.1-2026-12-19` (America/Denver) on the retain/closeout commit that includes Fabric CurseForge slug `26-4-1` and this archived record. Pair-build/publish JAR source: `b45cab0075a29751f0eb3d2979b919eb80ecbd56`. Collision check: name unused locally and on origin. No GitHub Release.
+- [x] **15. Retain — 2026-12-19.** `spar-retain`: spec and plan reconciled; folder archived to `specs/completed/minecraft_26_4_1/`. No broader doc edits (`Docs/technicalBrief.md` remains stale on `saturation_regen` NeoForge; out of scope).
 
 ## Validation Strategy
 
 - **Gates:** Fabric and NeoForge recorded 2026-12-19 (tasks 1–2); Gate 1 approved with floor `26.4.0.0-beta`.
 - **Toolchain:** Java 25; no `.cursor` JDK bump. Cloud `./gradlew`; `jedtech` uses `.\gradlew.bat` / `just`.
 - **Builds:** Four pair `build` tasks (task 8) **PASS** on cloud 2026-12-19; JAR names and packaged ranges match Pins.
-- **Smoke:** Four clients PASS on `jedtech` (task 9) before publish.
-- **Publish:** Eight preflight checks; eight approval lines; eight uploads as `release` (tasks 11–13).
-- **Tag / retain:** `monorepo-26.4.1-<YYYY-MM-DD>` then `spar-retain` (tasks 14–15).
+- **Smoke:** Four clients **PASS** on `jedtech` 2026-12-19 (task 9).
+- **Publish:** Eight `just publish` commands ran as `release` (task 13). Modrinth listed. CurseForge listed after `jedtech` confirmed (file IDs in task 13).
+- **Tag / retain:** annotated `monorepo-26.4.1-2026-12-19` on the retain/closeout commit (task 14); pair-build source `b45cab0075a29751f0eb3d2979b919eb80ecbd56`; `spar-retain` archived to `specs/completed/minecraft_26_4_1/` (task 15). No GitHub Release.
 
 ## Risks / Follow-ups
 
-- **CurseForge Fabric slug.** Pin `26.4.1` likely needs `26-4-1`. Decision 8 authorizes the change when preflight requires it; record the applied type/slug in task 11.
+- **CurseForge Fabric slug.** Applied 2026-12-19 after preflight: `minecraft-26-4` / `26-4-1` (Decision 8). Type unchanged.
+- **CurseForge public listing.** Confirmed 2026-12-19 by `jedtech`; public files API lists all four 1.1.14 / 1.0.9 files with game `26.4`/`26.4.1` and release type 1.
 - **NeoForge dependency floor kept at `26.4.0.0-beta`.** JARs compiled against `26.4.1.3-beta` may still load on older 26.4 NeoForge by metadata. Smoke tests validate the 26.4.1 runtime only; loading on older 26.4 NeoForge is compatibility intent, not a separate smoke matrix in this plan.
 - **Protocol 779.** Players must match game patch for multiplayer; mod metadata still accepts the 26.4 family.
 - **ModDevGradle `2.0.151`.** Prefer this pin for the 26.4.1 version list. If setup fails, stop and ask (do not silently downgrade without recording).
