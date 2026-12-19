@@ -61,16 +61,16 @@ Assess snapshot for Gate 1. Sources checked independently per loader. Do not tre
 - Fabric publish properties today: `curseforge_fabric_game_version_type=minecraft-26-4`, `curseforge_fabric_game_version_slug=26-4`.
 - NeoForge CurseForge derivation (`deriveCurseForgeMinecraftVersion`): pin `26.4.1` → type `minecraft-26-4`, slug **`26-4-1`**. Confirm both Fabric and NeoForge catalog pairs at publish preflight; changing Fabric type/slug needs Gate 1 / publish approval if preflight requires it.
 
-## Proposed pins (pending Gate 1)
+## Approved pins (Gate 1 — `jedtech` 2026-12-19)
 
-| Loader | Start pin | Runtime available | Proposed pin | Declared range | Validation target |
+| Loader | Start pin | Runtime available | Approved pin | Declared range | Validation target |
 | --- | --- | --- | --- | --- | --- |
-| fabric | `26.4`, loader `0.20.1`, API `0.169.2+26.4` | Yes: meta `26.4.1` stable; API `0.170.0+26.4.1` | `26.4.1`; loader `0.20.1`; API `0.170.0+26.4.1`; Loom `1.19.7` | keep `>=26.4-alpha.10 <26.5-` | Fabric client on `26.4.1` |
-| neoforge | `26.4` / `26.4.0.0-beta` | Yes: `26.4.1.3-beta` | `26.4.1` / `26.4.1.3-beta`; min `26.4.1.0-beta`; MDG `2.0.151` | keep `[26.4-,)` | NeoForge client on `26.4.1` |
+| fabric | `26.4`, loader `0.20.1`, API `0.169.2+26.4` | Yes: meta `26.4.1` stable; API `0.170.0+26.4.1` | `26.4.1`; loader `0.20.1`; API `0.170.0+26.4.1`; Loom `1.19.7` | keep `>=26.4-alpha.10 <26.5-`; `fabricloader` `>=0.18.4` | Fabric client on `26.4.1` |
+| neoforge | `26.4` / `26.4.0.0-beta` | Yes: `26.4.1.3-beta` | `26.4.1` / `26.4.1.3-beta`; **min `26.4.0.0-beta`** (Gate 1: do not raise); MDG `2.0.151` | keep `[26.4-,)`; `loaderVersion` `[1,)` | NeoForge client on `26.4.1` |
 
 | Mod | From | To (both loaders) |
 | --- | --- | --- |
 | xp_stream | 1.1.13 | **1.1.14** |
 | saturation_regen | 1.0.8 | **1.0.9** |
 
-No loader deferred. Java remains 25.
+No loader deferred. Java remains 25. Gate 1 change vs assess proposal: keep `neoforge_dependency_minimum=26.4.0.0-beta` for compatibility with all NeoForge editions of 26.4.
