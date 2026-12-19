@@ -8,7 +8,7 @@ Compatibility-only Minecraft **26.4.1** upgrade of `xp_stream` and `saturation_r
 
 This is the **next change after** shipped `minecraft_26_4` (closeout tag `monorepo-26.4-2026-12-09`). Assess (2026-12-19) found usable runtimes on **both** loaders. Shared patch bumps: `xp_stream` **1.1.14**, `saturation_regen` **1.0.9**. No gameplay or mixin feature work unless smoke tests force a fix.
 
-**Gate 1:** Approved by `jedtech` (2026-12-19), with one change from the assess proposal: keep `neoforge_dependency_minimum=26.4.0.0-beta` so NeoForge JARs remain loadable on all 26.4 NeoForge editions. **Gate 2:** Plan ready for `jedtech` approval before Apply (`spar-act`).
+**Gate 1:** Approved by `jedtech` (2026-12-19), with one change from the assess proposal: keep `neoforge_dependency_minimum=26.4.0.0-beta` so NeoForge JARs remain loadable on all 26.4 NeoForge editions. **Gate 2:** Approved; cloud Apply + pair builds complete (2026-12-19). Next: `jedtech` smoke tests and publish (plan tasks 9–15).
 
 ## Problem
 

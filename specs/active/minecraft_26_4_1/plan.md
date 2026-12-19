@@ -1,17 +1,17 @@
 # Implementation Plan - minecraft_26_4_1
 
 <!-- Plan/act use specs/active/minecraft_26_4_1/plan.md. After Retain: specs/completed/minecraft_26_4_1/plan.md. -->
-<!-- Aligns with minecraft_26_4_1_spec.md in this folder. Gate 1 approved; waiting on Gate 2 before Apply. -->
+<!-- Aligns with minecraft_26_4_1_spec.md in this folder. Gates 1–2 approved; cloud Apply + pair builds done; awaiting jedtech smoke/publish. -->
 
 ## Summary
 
 One combined Minecraft **26.4.1** compatibility release of `xp_stream` and `saturation_regen` on Fabric and NeoForge, using [Docs/release-and-upgrades-flow](../../../Docs/release-and-upgrades-flow/README.md).
 
 - Versions: `xp_stream` **1.1.14**, `saturation_regen` **1.0.9** (both loaders).
-- Pins: Fabric `26.4.1` / loader `0.20.1` / API `0.170.0+26.4.1`; NeoForge MC `26.4.1` / `26.4.1.3-beta` / min **`26.4.0.0-beta`** / MDG `2.0.151`.
+- Pins **applied**: Fabric `26.4.1` / loader `0.20.1` / API `0.170.0+26.4.1`; NeoForge MC `26.4.1` / `26.4.1.3-beta` / min **`26.4.0.0-beta`** / MDG `2.0.151`; Loom `1.19.7`.
 - Declared ranges unchanged: Fabric `>=26.4-alpha.10 <26.5-` (+ `fabricloader` `>=0.18.4`); NeoForge Minecraft `[26.4-,)` (+ `loaderVersion` `[1,)`).
-- Java 25 unchanged. Publish as `release`. Closeout tag `monorepo-26.4.1-<YYYY-MM-DD>`. No GitHub Release unless requested.
-- **Gate 2:** Plan ready for `jedtech` approval. Do not apply pins or edit mod code until Gate 2.
+- Java 25 unchanged. Cloud pair builds **PASS** (2026-12-19). Next: `jedtech` smoke tests (task 9), then publish/closeout.
+- Publish as `release`. Closeout tag `monorepo-26.4.1-<YYYY-MM-DD>`. No GitHub Release unless requested.
 
 ## Approach
 
@@ -31,11 +31,11 @@ One combined Minecraft **26.4.1** compatibility release of `xp_stream` and `satu
 - One client at a time when `jedtech` smoke-tests. Approval lines in this file before any upload.
 - Publish with an explicit loader. Per mod: Fabric, then NeoForge. Do not raise `neoforge_dependency_minimum` above `26.4.0.0-beta`.
 - Do not edit `Docs/technicalBrief.md`, `specs/completed/`, skills, or project guides.
-- Stop for Gate 2 before Apply; stop for publish approval before any upload.
+- Stop for publish approval before any upload.
 
-## Pins — approved Gate 1 (2026-12-19)
+## Pins — applied (Gate 2 / Apply 2026-12-19)
 
-| Loader | Start pin | Runtime available | Approved pin | Declared range | Validation target |
+| Loader | Start pin | Runtime available | Applied pin | Declared range | Validation target |
 | --- | --- | --- | --- | --- | --- |
 | fabric | `26.4`; loader `0.20.1`; API `0.169.2+26.4` | Yes: meta `26.4.1` stable; API `0.170.0+26.4.1` | `26.4.1`; loader `0.20.1`; API `0.170.0+26.4.1`; Loom `1.19.7` | `minecraft` `>=26.4-alpha.10 <26.5-`; `fabricloader` `>=0.18.4` | Fabric client on `26.4.1` |
 | neoforge | `26.4` / `26.4.0.0-beta`; min `26.4.0.0-beta`; MDG `2.0.147` | Yes: `26.4.1.3-beta` | `26.4.1` / `26.4.1.3-beta`; **min `26.4.0.0-beta`**; MDG `2.0.151` | Minecraft `[26.4-,)`; `loaderVersion` `[1,)` | NeoForge client on `26.4.1` |
@@ -52,14 +52,14 @@ CurseForge Fabric today: `minecraft-26-4` / `26-4`. Update slug to `26-4-1` if p
 - [x] **1. Fabric gate (01-assess).** 2026-12-19: Fabric meta lists `"version": "26.4.1", "stable": true`. Loader `0.20.1`. API `0.170.0+26.4.1` resolves.
 - [x] **2. NeoForge gate (01-assess).** Maven has `net.neoforged:neoforge` through `26.4.1.3-beta` (POM neoform `26.4.1-1`).
 - [x] **3. Assess + Gate 1.** Upstream: no listed XP/Mending/hunger/saturation/exhaustion/regen mixin impact; smoke-test those paths. Java 25 unchanged. Gate 1 approved by `jedtech` with `neoforge_dependency_minimum=26.4.0.0-beta` kept. Spec + research locked.
-- [x] **4. Plan (this file).** Loader matrix, apply/validate/publish/closeout tasks. **Stop for Gate 2.**
-- [ ] **5. Apply pins ([02-apply-upgrade.md](../../../Docs/release-and-upgrades-flow/02-apply-upgrade.md))** — only after Gate 2:
-  - Root `gradle.properties`: `fabric_minecraft_version=26.4.1`, `fabric_loader_version=0.20.1`, `fabric_api_version=0.170.0+26.4.1`, `neoforge_minecraft_version=26.4.1`, `neoforge_version=26.4.1.3-beta`, `neoforge_dependency_minimum=26.4.0.0-beta`, `moddevgradle_version=2.0.151`. Leave Loom `1.19.7` unless setup fails (record if bumped).
-  - Confirm descriptors: Fabric `depends.minecraft` / `fabricloader` unchanged; NeoForge Minecraft `[26.4-,)` and `loaderVersion` `[1,)` unchanged; NeoForge `versionRange` for neoforge uses `${neoforge_dependency_minimum}` → `26.4.0.0-beta`.
-  - Do not change `.cursor/environment.json` / `.cursor/install.sh` (Java still 25).
-- [ ] **6. Apply versions + changelogs.** `mods/xp_stream/gradle.properties` → `1.1.14`; `mods/saturation_regen/gradle.properties` → `1.0.9`. Each mod `CHANGELOG.md`: `## [<version>] - YYYY-MM-DD` with `### Changed` naming Minecraft 26.4.1 on Fabric and NeoForge. Root `CHANGELOG.md` only if Loom/wrapper/MDG/publish plugins actually change beyond the planned MDG bump (record MDG in root changelog if the project convention requires it).
-- [ ] **7. Review diff / record apply.** Update this plan's Pins section with applied values. Commit/push per Gate 2 git instructions.
-- [ ] **8. Pair builds ([03-validate.md](../../../Docs/release-and-upgrades-flow/03-validate.md))** — cloud preferred:
+- [x] **4. Plan (this file).** Loader matrix, apply/validate/publish/closeout tasks. Gate 2 approved by `jedtech` 2026-12-19.
+- [x] **5. Apply pins ([02-apply-upgrade.md](../../../Docs/release-and-upgrades-flow/02-apply-upgrade.md))** — 2026-12-19 cloud:
+  - Root `gradle.properties` applied: `fabric_minecraft_version=26.4.1`, `fabric_loader_version=0.20.1`, `fabric_api_version=0.170.0+26.4.1`, `neoforge_minecraft_version=26.4.1`, `neoforge_version=26.4.1.3-beta`, `neoforge_dependency_minimum=26.4.0.0-beta`, `moddevgradle_version=2.0.151`. Loom stayed `1.19.7`.
+  - Descriptors unchanged in source; packaged JARs confirmed in task 8.
+  - `.cursor/environment.json` / `.cursor/install.sh` and root `org.gradle.java.home` untouched (Java 25).
+- [x] **6. Apply versions + changelogs.** `xp_stream` `1.1.14`, `saturation_regen` `1.0.9`. Mod changelogs: `## [1.1.14] - 2026-12-19` / `## [1.0.9] - 2026-12-19` with `### Changed` naming Minecraft 26.4.1 on Fabric and NeoForge. Root `CHANGELOG.md` `[2026-12-19]`: ModDevGradle `2.0.151`.
+- [x] **7. Review diff / record apply.** Pins section updated to Applied. Commit/push on feature branch for PR #11.
+- [x] **8. Pair builds ([03-validate.md](../../../Docs/release-and-upgrades-flow/03-validate.md))** — cloud Linux JDK 25 (`Temurin-25.0.5.1`), `./gradlew`, 2026-12-19:
 
   ```text
   ./gradlew :mods:xp_stream:fabric:build
@@ -68,16 +68,13 @@ CurseForge Fabric today: `minecraft-26-4` / `26-4`. Update slug to `26-4-1` if p
   ./gradlew :mods:saturation_regen:neoforge:build
   ```
 
-  On `jedtech`'s machine, equivalent: `.\gradlew.bat ":mods:<mod>:<loader>:build"` or `just` recipes (`just jar <mod> <loader>`, `just build <mod>` builds both loaders for that mod). Record JAR paths, versions, and packaged ranges:
+  | Pair | JAR | Packaged ranges | Result |
+  | --- | --- | --- | --- |
+  | xp_stream fabric | `mods/xp_stream/fabric/build/libs/xp_stream-fabric-26.4.1-1.1.14.jar` (`1.1.14`) | `minecraft` `>=26.4-alpha.10 <26.5-`; `fabricloader` `>=0.18.4` | **BUILD SUCCESSFUL** |
+  | saturation_regen fabric | `mods/saturation_regen/fabric/build/libs/saturation_regen-fabric-26.4.1-1.0.9.jar` (`1.0.9`) | `minecraft` `>=26.4-alpha.10 <26.5-`; `fabricloader` `>=0.18.4` | **BUILD SUCCESSFUL** |
+  | xp_stream neoforge | `mods/xp_stream/neoforge/build/libs/xp_stream-neoforge-26.4.1-1.1.14.jar` (`1.1.14`) | minecraft `[26.4-,)`; neoforge `[26.4.0.0-beta,)`; `loaderVersion` `[1,)` | **BUILD SUCCESSFUL** |
+  | saturation_regen neoforge | `mods/saturation_regen/neoforge/build/libs/saturation_regen-neoforge-26.4.1-1.0.9.jar` (`1.0.9`) | minecraft `[26.4-,)`; neoforge `[26.4.0.0-beta,)`; `loaderVersion` `[1,)` | **BUILD SUCCESSFUL** |
 
-  | Pair | Expected JAR (name pattern) | Result |
-  | --- | --- | --- |
-  | xp_stream fabric | `xp_stream-fabric-26.4.1-1.1.14.jar` | _pending_ |
-  | saturation_regen fabric | `saturation_regen-fabric-26.4.1-1.0.9.jar` | _pending_ |
-  | xp_stream neoforge | `xp_stream-neoforge-26.4.1-1.1.14.jar` | _pending_ |
-  | saturation_regen neoforge | `saturation_regen-neoforge-26.4.1-1.0.9.jar` | _pending_ |
-
-  Verify packaged Fabric `depends.minecraft` `>=26.4-alpha.10 <26.5-` and NeoForge minecraft `[26.4-,)`, neoforge `[26.4.0.0-beta,)`.
 - [ ] **9. Smoke tests — `jedtech`, one client at a time** (`just run-client <mod> <loader>`):
 
   | # | Command | Checks | Result |
@@ -112,7 +109,7 @@ CurseForge Fabric today: `minecraft-26-4` / `26-4`. Update slug to `26-4-1` if p
 
 - **Gates:** Fabric and NeoForge recorded 2026-12-19 (tasks 1–2); Gate 1 approved with floor `26.4.0.0-beta`.
 - **Toolchain:** Java 25; no `.cursor` JDK bump. Cloud `./gradlew`; `jedtech` uses `.\gradlew.bat` / `just`.
-- **Builds:** Four pair `build` tasks (task 8); JAR names and declared ranges match Pins.
+- **Builds:** Four pair `build` tasks (task 8) **PASS** on cloud 2026-12-19; JAR names and packaged ranges match Pins.
 - **Smoke:** Four clients PASS on `jedtech` (task 9) before publish.
 - **Publish:** Eight preflight checks; eight approval lines; eight uploads as `release` (tasks 11–13).
 - **Tag / retain:** `monorepo-26.4.1-<YYYY-MM-DD>` then `spar-retain` (tasks 14–15).
